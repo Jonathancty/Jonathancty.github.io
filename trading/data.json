@@ -1,100 +1,50 @@
 {
-  "updated_at": "2026-11-27T21:49:03.827549+00:00",
+  "updated_at": "2026-11-28T20:45:06.604105+00:00",
   "top_trending": {
-    "ticker": "LULU",
-    "name": "lululemon athletica inc.",
+    "ticker": "MDB",
+    "name": "MongoDB, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 50492,
-    "price": 108.01,
-    "change_pct": "+0.53%",
+    "tweet_volume": 21905,
+    "price": 320.12,
+    "change_pct": "+2.10%",
     "key_topics": [
-      "Market",
-      "AI",
-      "Guidance"
+      "Earnings"
     ]
   },
   "trending_list": [
     {
-      "ticker": "XPEV",
-      "name": "XPeng Inc.",
+      "ticker": "RBRK",
+      "name": "Rubrik, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 57110,
-      "price": 9.28,
-      "change_pct": "+3.23%",
+      "tweet_volume": 6498,
+      "price": 112.89,
+      "change_pct": "+4.56%",
       "key_topics": [
+        "Growth",
         "Chips",
-        "Update",
-        "Launch"
+        "Earnings"
       ]
     },
     {
-      "ticker": "KHC",
-      "name": "The Kraft Heinz Company",
+      "ticker": "FRVO",
+      "name": "Fervo Energy Company",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 16298,
-      "price": 26.49,
-      "change_pct": "-0.08%",
+      "tweet_volume": 2125,
+      "price": 10.24,
+      "change_pct": "+7.00%",
       "key_topics": [
-        "Revenue",
-        "Market",
-        "Growth"
-      ]
-    },
-    {
-      "ticker": "ALM",
-      "name": "Almonty Industries Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 1395,
-      "price": 7.34,
-      "change_pct": "+8.26%",
-      "key_topics": [
-        "Tungsten",
-        "Mining",
-        "Geopolitics"
-      ]
-    },
-    {
-      "ticker": "FLUT",
-      "name": "Flutter Entertainment plc",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2069,
-      "price": 71.43,
-      "change_pct": "+0.95%",
-      "key_topics": [
-        "Market",
-        "Guidance",
-        "Growth"
-      ]
-    },
-    {
-      "ticker": "KODK",
-      "name": "Eastman Kodak Company",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 37216,
-      "price": 8.24,
-      "change_pct": "+0.86%",
-      "key_topics": [
-        "Market",
-        "Price Target",
-        "Update"
+        "Google_vignette",
+        "Lfid",
+        "Aof"
       ]
     },
     {
@@ -104,74 +54,123 @@
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 19942,
+      "tweet_volume": 19993,
       "price": 1.37,
       "change_pct": "+28.04%",
       "key_topics": [
+        "Growth",
+        "AI",
+        "Revenue"
+      ]
+    },
+    {
+      "ticker": "VYM",
+      "name": "Vanguard High Dividend Yield ET",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 7389,
+      "price": 160.37,
+      "change_pct": "+1.27%",
+      "key_topics": [
+        "Growth",
         "Chips",
-        "Market",
-        "Growth"
+        "Update"
       ]
     },
     {
-      "ticker": "KORU",
-      "name": "Direxion Daily South Korea Bull",
-      "sentiment_delta": 0.857,
-      "current_sentiment": 0.857,
+      "ticker": "SCHD",
+      "name": "Schwab US Dividend Equity ETF",
+      "sentiment_delta": 0.882,
+      "current_sentiment": 0.882,
       "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 3896,
-      "price": 6.01,
-      "change_pct": "+14.04%",
-      "key_topics": [
-        "Pennion"
-      ]
-    },
-    {
-      "ticker": "SNDK",
-      "name": "Sandisk Corporation",
-      "sentiment_delta": 0.857,
-      "current_sentiment": 0.857,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 41882,
-      "price": 85.36,
-      "change_pct": "+15.96%",
-      "key_topics": [
-        "Revenue",
-        "Market",
-        "Price Target"
-      ]
-    },
-    {
-      "ticker": "XRPN",
-      "name": "Evernorth Holdings Inc.",
-      "sentiment_delta": 0.833,
-      "current_sentiment": 0.833,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 2215,
-      "price": 7.78,
-      "change_pct": "+8.21%",
-      "key_topics": [
-        "Nasdaq",
-        "Xrp",
-        "Sol"
-      ]
-    },
-    {
-      "ticker": "SOXL",
-      "name": "Direxion Daily Semiconductor Bu",
-      "sentiment_delta": 0.833,
-      "current_sentiment": 0.833,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 44251,
-      "price": 36.57,
-      "change_pct": "+14.21%",
+      "bullish_pct": 94,
+      "tweet_volume": 24961,
+      "price": 35.67,
+      "change_pct": "+1.08%",
       "key_topics": [
         "Market",
-        "AI"
+        "AI",
+        "Chips"
+      ]
+    },
+    {
+      "ticker": "VRTX",
+      "name": "Vertex Pharmaceuticals Incorpor",
+      "sentiment_delta": 0.714,
+      "current_sentiment": 0.714,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 86,
+      "tweet_volume": 13065,
+      "price": 534.57,
+      "change_pct": "-5.24%",
+      "key_topics": [
+        "FDA",
+        "Update",
+        "Launch"
+      ]
+    },
+    {
+      "ticker": "TGT",
+      "name": "Target Corporation",
+      "sentiment_delta": 0.714,
+      "current_sentiment": 0.714,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 86,
+      "tweet_volume": 50235,
+      "price": 171.97,
+      "change_pct": "-0.15%",
+      "key_topics": [
+        "Notmything",
+        "Retail",
+        "Thanksgiving"
+      ]
+    },
+    {
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 83,
+      "tweet_volume": 25356,
+      "price": 207.46,
+      "change_pct": "+2.82%",
+      "key_topics": [
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "NTNX",
+      "name": "Nutanix, Inc.",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 83,
+      "tweet_volume": 14859,
+      "price": 46.5,
+      "change_pct": "+0.43%",
+      "key_topics": [
+        "Growth",
+        "Chips",
+        "Update"
+      ]
+    },
+    {
+      "ticker": "SBUX",
+      "name": "Starbucks Corporation",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 83,
+      "tweet_volume": 118423,
+      "price": 108.8,
+      "change_pct": "+0.98%",
+      "key_topics": [
+        "Growth",
+        "Earnings",
+        "CEO"
       ]
     }
   ]

@@ -23,6 +23,7 @@ const DEFAULT_SETTINGS = {
 };
 
 /* ---------------- state ---------------- */
+let readOnly = false;
 let state = load();
 let ui = {
   view: 'today',
@@ -34,14 +35,21 @@ let ui = {
 };
 
 function blankState() {
-  return { version: 1, settings: { ...DEFAULT_SETTINGS }, flows: [], trades: [], snapshots: [], pause: null };
+  return { version: 1, settings: { ...DEFAULT_SETTINGS }, flows: [], trades: [], snapshots: [], pause: null, fxRate: null, fxHistory: {} };
 }
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return blankState();
     return normalise(JSON.parse(raw));
-  } catch (e) { console.error(e); return blankState(); }
+  } catch (e) {
+    // never silently start empty over saved data: keep a copy and stop saving until the user decides
+    console.error(e);
+    try { localStorage.setItem(KEY + '.recovery', localStorage.getItem(KEY)); } catch (_) {}
+    alert('Your saved data could not be read. A copy was kept in this browser; nothing will be overwritten until you reload.');
+    readOnly = true;
+    return blankState();
+  }
 }
 function normalise(s) {
   const b = blankState();
@@ -52,9 +60,12 @@ function normalise(s) {
     trades: Array.isArray(s.trades) ? s.trades.map(t => ({ closes: {}, ...t })) : [],
     snapshots: Array.isArray(s.snapshots) ? s.snapshots : [],
     pause: s.pause || null,
+    fxRate: typeof s.fxRate === 'number' && s.fxRate > 0 ? s.fxRate : null,
+    fxHistory: s.fxHistory && typeof s.fxHistory === 'object' ? s.fxHistory : {},
   };
 }
 function save() {
+  if (readOnly) { toast('Not saved — saved data could not be read. Reload the page.'); return; }
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { toast('Could not save — storage full or blocked'); }
 }
@@ -76,6 +87,15 @@ const gbp0 = v => gbp(v, 0);
 function pct(v, dp = 1) { return isNum(v) ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(dp) + '%' : '—'; }
 function rfmt(v, dp = 2) { return isNum(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp) + 'R' : '—'; }
 function px(v) { return isNum(v) ? (+v.toFixed(4)).toLocaleString('en-GB', { maximumFractionDigits: 4 }) : '—'; }
+/* currency: US shares are priced in $, everything else in £. fx = US$ per £1 (GBP/USD, e.g. 1.27) */
+const isUSD = t => t && t.ccy === 'USD';
+const sym = t => (isUSD(t) ? '$' : '£');
+function pxc(t, v) { return isNum(v) ? (v < 0 ? '−' : '') + sym(t) + px(Math.abs(v)) : '—'; }
+const fxNow = () => (isNum(state.fxRate) && state.fxRate > 0 ? state.fxRate : 1);
+const rateNow = t => (isUSD(t) ? fxNow() : 1);           // divide $ by this to get £ today
+const rateEntry = t => (isUSD(t) ? (t.fx || fxNow()) : 1); // rate when bought
+const rateExit = t => (isUSD(t) ? (t.exit?.fx || t.fx || fxNow()) : 1);
+const costGBP = t => t.shares * t.entry / rateEntry(t);
 function shareFmt(v) { return isNum(v) ? (+v.toFixed(4)).toLocaleString('en-GB', { maximumFractionDigits: 4 }) : '—'; }
 const cls = v => (isNum(v) && v > 0 ? 'pos' : isNum(v) && v < 0 ? 'neg' : '');
 function numVal(v) { if (v === '' || v == null) return NaN; const n = parseFloat(String(v).replace(/[£,\s]/g, '')); return isFinite(n) ? n : NaN; }
@@ -126,24 +146,26 @@ function swingCalc(t) {
   const close = lastClose(t);
   const target = t.entry + rr * R1;
   const basis = S().openRiskBasis === 'entry' ? t.entry : Math.min(t.entry, close);
-  const openRisk = Math.max(0, t.shares * (basis - stop));
-  const mv = t.shares * close;
-  const pnl = t.shares * (close - t.entry) - (t.fees || 0);
+  const fx = rateNow(t);
+  const openRisk = Math.max(0, t.shares * (basis - stop)) / fx;
+  const mv = t.shares * close / fx;
+  const pnl = mv - costGBP(t) - (t.fees || 0);
   const pnlR = R1 > 0 ? (close - t.entry) / R1 : NaN;
   const asOf = lastCloseDate(t) || t.date;
   const days = tradingDaysBetween(t.date, maxDate(asOf, todayISO()));
-  return { R1, trigger, gap, stop, hi, trailOn, raised: stop > t.stop, close, target, openRisk, mv, pnl, pnlR, days, rr, trailAtr, trigR };
+  return { R1, trigger, gap, stop, hi, trailOn, raised: stop > t.stop, close, target, openRisk, mv, pnl, pnlR, days, rr, trailAtr, trigR, fx };
 }
 function maxDate(a, b) { return !a ? b : !b ? a : (a > b ? a : b); }
 
 function longCalc(t) {
   const close = lastClose(t);
-  const mv = t.shares * close;
-  const cost = t.shares * t.entry;
+  const fx = rateNow(t);
+  const mv = t.shares * close / fx;
+  const cost = costGBP(t);
   const pnl = mv - cost - (t.fees || 0);
-  return { close, mv, cost, pnl, pnlPct: cost ? (close / t.entry - 1) * 100 : NaN };
+  return { close, mv, cost, pnl, pnlPct: cost ? (mv / cost - 1) * 100 : NaN, fx };
 }
-function mvOf(t) { return t.shares * lastClose(t); }
+function mvOf(t) { return t.shares * lastClose(t) / rateNow(t); }
 
 function netFlows(upTo) {
   return state.flows.filter(f => !upTo || f.date <= upTo).reduce((a, f) => a + (f.type === 'deposit' ? f.amount : -f.amount), 0);
@@ -151,14 +173,14 @@ function netFlows(upTo) {
 function cashNow() {
   let c = (S().startBalance || 0) + netFlows();
   for (const t of state.trades) {
-    if (!t.pre) c -= t.shares * t.entry + (t.fees || 0);
-    if (t.status === 'closed' && t.exit) c += t.shares * t.exit.price - (t.exit.fees || 0);
+    if (!t.pre) c -= costGBP(t) + (t.fees || 0);
+    if (t.status === 'closed' && t.exit) c += t.shares * t.exit.price / rateExit(t) - (t.exit.fees || 0);
   }
   return c;
 }
 function contributed() { // money put in, at cost
   let c = (S().startBalance || 0) + netFlows();
-  for (const t of state.trades) if (t.pre) c += t.shares * t.entry;
+  for (const t of state.trades) if (t.pre) c += costGBP(t);
   return c;
 }
 
@@ -250,11 +272,11 @@ function gradeFromPts(p) { return p >= 4 ? 'A' : p === 3 ? 'B' : p === 2 ? 'C' :
 
 function badgesFor(t, c) {
   const s = S(), b = [];
-  if (c.close < c.stop) b.push(['bad', 'EXIT: close below stop', `Latest close ${px(c.close)} < current stop ${px(c.stop)}`]);
-  if (c.trailOn) b.push(c.raised ? ['good', 'Trail active', `Highest close ${px(c.hi)} ≥ trigger ${px(c.trigger)} (entry + ${c.trigR}R). Stop = max(prev stop, highest − ${c.trailAtr}×ATR) = ${px(c.stop)}`]
-    : ['info', 'Trail active (stop not raised yet)', `Trail switched on, but highest − ${c.trailAtr}×ATR = ${px(c.hi - c.gap)} is still below the stop ${px(c.stop)}, so the stop stays put.`]);
-  else b.push(['', 'Trail not yet active', `Activates when highest close ≥ ${px(c.trigger)} (entry + ${c.trigR}R)`]);
-  if (isNum(c.hi) && c.hi >= c.target) b.push(['good', s.targetMode === 'exit' ? 'Target hit — exit' : 'Target hit — trailing', `Highest close ${px(c.hi)} ≥ target ${px(c.target)} (entry + ${c.rr}R)`]);
+  if (c.close < c.stop) b.push(['bad', 'EXIT: close below stop', `Latest close ${pxc(t, c.close)} < current stop ${pxc(t, c.stop)}`]);
+  if (c.trailOn) b.push(c.raised ? ['good', 'Trail active', `Highest close ${pxc(t, c.hi)} ≥ trigger ${pxc(t, c.trigger)} (entry + ${c.trigR}R). Stop = max(prev stop, highest − ${c.trailAtr}×ATR) = ${pxc(t, c.stop)}`]
+    : ['info', 'Trail active (stop not raised yet)', `Trail switched on, but highest − ${c.trailAtr}×ATR = ${pxc(t, c.hi - c.gap)} is still below the stop ${pxc(t, c.stop)}, so the stop stays put.`]);
+  else b.push(['', 'Trail not yet active', `Activates when highest close ≥ ${pxc(t, c.trigger)} (entry + ${c.trigR}R)`]);
+  if (isNum(c.hi) && c.hi >= c.target) b.push(['good', s.targetMode === 'exit' ? 'Target hit — exit' : 'Target hit — trailing', `Highest close ${pxc(t, c.hi)} ≥ target ${pxc(t, c.target)} (entry + ${c.rr}R)`]);
   if (c.days >= s.timeStopDays) b.push(['bad', `Time stop: day ${c.days}`, `${c.days} trading days held ≥ ${s.timeStopDays}`]);
   else if (c.days >= s.timeStopDays - 5) b.push(['warn', `Time stop in ${s.timeStopDays - c.days}d`, `${c.days} of ${s.timeStopDays} trading days`]);
   const e = earningsSoon(t);
@@ -275,7 +297,7 @@ function closedStats(filter) {
   const ts = state.trades.filter(t => t.kind === 'swing' && t.status === 'closed' && (!filter || filter(t)));
   const res = ts.map(t => {
     const R1 = t.entry - t.stop;
-    const gbpRes = t.shares * (t.exit.price - t.entry) - (t.fees || 0) - (t.exit.fees || 0);
+    const gbpRes = tradeResult(t).gbp;
     return { t, R: R1 > 0 ? (t.exit.price - t.entry) / R1 : 0, gbp: gbpRes, days: tradingDaysBetween(t.date, t.exit.date), fees: (t.fees || 0) + (t.exit.fees || 0) };
   });
   const wins = res.filter(r => r.R > 0), losses = res.filter(r => r.R <= 0);
@@ -295,7 +317,7 @@ function tradeResult(t) {
   if (t.status !== 'closed' || !t.exit) return { gbp: NaN, R: NaN };
   const R1 = t.entry - t.stop;
   return {
-    gbp: t.shares * (t.exit.price - t.entry) - (t.fees || 0) - (t.exit.fees || 0),
+    gbp: t.shares * t.exit.price / rateExit(t) - costGBP(t) - (t.fees || 0) - (t.exit.fees || 0),
     R: t.kind === 'swing' && R1 > 0 ? (t.exit.price - t.entry) / R1 : NaN,
   };
 }
@@ -369,6 +391,8 @@ function renderToday(a) {
       <div class="row">
         <label class="small muted" for="asof">Closes for</label>
         <input type="date" id="asof" value="${esc(ui.asOf)}" style="width:auto">
+        ${openTrades().some(isUSD) || state.fxRate ? `<label class="small muted" for="fx-in">${tip('GBP/USD', 'US$ per £1, e.g. 1.27. Used to value US positions in £. Leave blank to keep the last rate.')}</label>
+        <input type="number" id="fx-in" step="0.0001" min="0" inputmode="decimal" style="width:100px" placeholder="${state.fxRate ? px(state.fxRate) : 'e.g. 1.27'}" value="${state.fxHistory[ui.asOf] ?? ''}">` : ''}
         <button class="btn primary" data-act="save-closes">Save closes &amp; snapshot</button>
       </div>
     </div>
@@ -416,14 +440,14 @@ function renderSwingTable(a) {
     const exit = c.close < c.stop;
     const posPct = c.mv / a.equity * 100;
     return `<tr class="${exit ? 'hl' : ''}">
-      <td class="tk" data-l="Ticker">${esc(t.ticker)} <span class="badge grade">${esc(t.grade || '—')}</span>${t.pre ? ' <span class="badge">imported</span>' : ''}</td>
+      <td class="tk" data-l="Ticker">${esc(t.ticker)}${isUSD(t) ? ' <span class="badge info">US$</span>' : ''} <span class="badge grade">${esc(t.grade || '—')}</span>${t.pre ? ' <span class="badge">imported</span>' : ''}</td>
       <td data-l="Close"><input class="close-in" type="number" step="any" min="0" inputmode="decimal" data-id="${t.id}" placeholder="${px(c.close)}" value="${t.closes[ui.asOf] ?? ''}" aria-label="Close for ${esc(t.ticker)}"></td>
-      <td class="num" data-l="Last / high">${px(c.close)} <span class="muted small">/ ${px(c.hi)}</span></td>
-      <td class="num" data-l="Stop">${tip(px(c.stop), `Current stop = max(previous stop, highest close − ${c.trailAtr} × ATR) once highest ≥ entry + ${c.trigR}R\nInitial ${px(t.stop)} · highest ${px(c.hi)} · trail gap ${px(c.gap)} · trigger ${px(c.trigger)}`)}</td>
-      <td class="num" data-l="Take profit">${tip(`${px(c.target)} <span class="muted small">${c.target > 0 ? '+' + pct((c.target / t.entry - 1) * 100) : ''}</span>`, `Target = entry + ${c.rr} × initial 1R = ${px(t.entry)} + ${c.rr} × ${px(c.R1)}
-Profit if hit: ${gbp(t.shares * (c.target - t.entry))}`)}</td>
-      <td class="num" data-l="Open risk">${tip(gbp0(c.openRisk), s.openRiskBasis === 'entry' ? `max(0, shares × (entry − stop))\n= max(0, ${shareFmt(t.shares)} × (${px(t.entry)} − ${px(c.stop)}))` : `max(0, shares × (min(entry, close) − stop))\n= max(0, ${shareFmt(t.shares)} × (${px(Math.min(t.entry, c.close))} − ${px(c.stop)}))`)}</td>
-      <td class="num ${cls(c.pnl)}" data-l="P&amp;L">${tip(`${gbp0(c.pnl)} <span class="small">${rfmt(c.pnlR)}</span>`, `£ = shares × (close − entry) − entry fees\n= ${shareFmt(t.shares)} × (${px(c.close)} − ${px(t.entry)}) − ${gbp(t.fees || 0)}\nR = (close − entry) ÷ 1R = (${px(c.close)} − ${px(t.entry)}) ÷ ${px(c.R1)}`)}</td>
+      <td class="num" data-l="Last / high">${pxc(t, c.close)} <span class="muted small">/ ${pxc(t, c.hi)}</span></td>
+      <td class="num" data-l="Stop">${tip(pxc(t, c.stop), `Current stop = max(previous stop, highest close − ${c.trailAtr} × ATR) once highest ≥ entry + ${c.trigR}R\nInitial ${pxc(t, t.stop)} · highest ${pxc(t, c.hi)} · trail gap ${pxc(t, c.gap)} · trigger ${pxc(t, c.trigger)}`)}</td>
+      <td class="num" data-l="Take profit">${tip(`${pxc(t, c.target)} <span class="muted small">${c.target > 0 ? '+' + pct((c.target / t.entry - 1) * 100) : ''}</span>`, `Target = entry + ${c.rr} × initial 1R = ${pxc(t, t.entry)} + ${c.rr} × ${pxc(t, c.R1)}
+Profit if hit: ${gbp(t.shares * (c.target - t.entry) / c.fx)}${isUSD(t) ? ' (at GBP/USD ' + fxNow() + ')' : ''}`)}</td>
+      <td class="num" data-l="Open risk">${tip(gbp0(c.openRisk), s.openRiskBasis === 'entry' ? `max(0, shares × (entry − stop))\n= max(0, ${shareFmt(t.shares)} × (${pxc(t, t.entry)} − ${pxc(t, c.stop)}))` : `max(0, shares × (min(entry, close) − stop))\n= max(0, ${shareFmt(t.shares)} × (${pxc(t, Math.min(t.entry, c.close))} − ${pxc(t, c.stop)}))`)}</td>
+      <td class="num ${cls(c.pnl)}" data-l="P&amp;L">${tip(`${gbp0(c.pnl)} <span class="small">${rfmt(c.pnlR)}</span>`, `£ = shares × (close − entry) − entry fees\n= ${shareFmt(t.shares)} × (${pxc(t, c.close)} − ${pxc(t, t.entry)}) − ${gbp(t.fees || 0)}\nR = (close − entry) ÷ 1R = (${pxc(t, c.close)} − ${pxc(t, t.entry)}) ÷ ${pxc(t, c.R1)}`)}</td>
       <td class="num" data-l="Days">${tip(String(c.days), `Trading days (Mon–Fri) since ${niceDate(t.date)}. Time stop at ${s.timeStopDays}.`)}</td>
       <td class="num" data-l="% equity">${tip(pct(posPct), `shares × close ÷ equity = ${gbp(c.mv)} ÷ ${gbp(a.equity)}`)}</td>
       <td class="full" data-l="Status">${badgesFor(t, c).map(badgeHTML).join('')}</td>
@@ -438,10 +462,10 @@ Profit if hit: ${gbp(t.shares * (c.target - t.entry))}`)}</td>
 function renderLongTable(a) {
   if (!a.longs.length) return `<p class="muted small">None. Add long-term holds from New trade → "Long-term hold" or "Import existing holding".</p>`;
   const rows = a.longs.sort((x, y) => y.c.mv - x.c.mv).map(({ t, c }) => `<tr>
-    <td class="tk" data-l="Ticker">${esc(t.ticker)}${t.pre ? ' <span class="badge">imported</span>' : ''}</td>
+    <td class="tk" data-l="Ticker">${esc(t.ticker)}${isUSD(t) ? ' <span class="badge info">US$</span>' : ''}${t.pre ? ' <span class="badge">imported</span>' : ''}</td>
     <td data-l="Close"><input class="close-in" type="number" step="any" min="0" inputmode="decimal" data-id="${t.id}" placeholder="${px(c.close)}" value="${t.closes[ui.asOf] ?? ''}" aria-label="Close for ${esc(t.ticker)}"></td>
-    <td class="num" data-l="Shares × avg">${shareFmt(t.shares)} × ${px(t.entry)}</td>
-    <td class="num" data-l="Value">${tip(gbp0(c.mv), `shares × last close = ${shareFmt(t.shares)} × ${px(c.close)}`)}</td>
+    <td class="num" data-l="Shares × avg">${shareFmt(t.shares)} × ${pxc(t, t.entry)}</td>
+    <td class="num" data-l="Value">${tip(gbp0(c.mv), `shares × last close${isUSD(t) ? ' ÷ GBP/USD' : ''} = ${shareFmt(t.shares)} × ${pxc(t, c.close)}${isUSD(t) ? ' ÷ ' + c.fx : ''}`)}</td>
     <td class="num ${cls(c.pnl)}" data-l="P&amp;L">${tip(`${gbp0(c.pnl)} <span class="small">${pct(c.pnlPct)}</span>`, `value − cost − fees = ${gbp(c.mv)} − ${gbp(c.cost)} − ${gbp(t.fees || 0)}`)}</td>
     <td class="num" data-l="% equity">${pct(c.mv / a.equity * 100)}</td>
     <td class="full" data-l=""><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-act="close" data-id="${t.id}">Sell</button><button class="btn sm ghost" data-act="edit" data-id="${t.id}">Edit</button></div></td>
@@ -468,18 +492,21 @@ const ENTRY_ITEMS = [
 ];
 
 function blankDraft() {
-  return { date: todayISO(), ticker: '', market: 'UK', sector: '', entry: '', stop: '', atr: '', earnings: '', fees: '', notes: '', shares: '', close: '', grade: [false, false, false, false], checks: ENTRY_ITEMS.map(() => false), kind: 'swing', pre: true, gradeManual: '' };
+  return { date: todayISO(), ticker: '', market: 'US', fx: state.fxRate ? String(state.fxRate) : '', sector: '', entry: '', stop: '', atr: '', earnings: '', fees: '', notes: '', shares: '', close: '', grade: [false, false, false, false], checks: ENTRY_ITEMS.map(() => false), kind: 'swing', pre: true, gradeManual: '' };
 }
 function renderNew(a) {
   if (!ui.draft) ui.draft = blankDraft();
   const d = ui.draft, m = ui.newMode;
   const sectorsList = [...new Set(state.trades.map(t => t.sector).filter(Boolean))];
   const f = (id, label, type = 'number', extra = '') => `<label class="field"><span>${label}</span><input type="${type}" data-f="${id}" value="${esc(d[id])}" ${type === 'number' ? 'step="any" min="0" inputmode="decimal"' : ''} ${extra}><small class="err" data-err="${id}"></small></label>`;
+  const cs = d.market === 'US' ? '$' : '£';
+  const fxField = d.market === 'US' ? f('fx', 'GBP/USD (US$ per £1)', 'number', 'placeholder="e.g. 1.27"') : '';
   const common = `
     ${f('date', 'Date', 'date')}
-    ${f('ticker', 'Ticker', 'text', 'autocapitalize="characters" placeholder="e.g. LLOY"')}
+    ${f('ticker', 'Ticker', 'text', 'autocapitalize="characters" placeholder="e.g. NVDA"')}
     <label class="field"><span>Market</span><select data-f="market">${['UK', 'US', 'Other'].map(x => `<option ${d.market === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
-    <label class="field"><span>Sector</span><input type="text" data-f="sector" list="sector-list" value="${esc(d.sector)}" placeholder="e.g. Banks"><datalist id="sector-list">${sectorsList.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>`;
+    <label class="field"><span>Sector</span><input type="text" data-f="sector" list="sector-list" value="${esc(d.sector)}" placeholder="e.g. Semiconductors"><datalist id="sector-list">${sectorsList.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
+    ${fxField}`;
   const modeSeg = `<div class="seg" role="tablist">
     <button data-mode="swing" class="${m === 'swing' ? 'on' : ''}">Swing trade</button>
     <button data-mode="import" class="${m === 'import' ? 'on' : ''}">Import existing holding</button>
@@ -490,11 +517,11 @@ function renderNew(a) {
       // still show the form, block message appears in calc
     }
     return `<div class="card"><div class="spread"><h2 style="margin:0">New swing trade</h2>${modeSeg}</div>
-      <p class="small muted">Prices in £ (UK shares: pounds, not pence — 1.234 not 123.4p).</p>
+      <p class="small muted">${d.market === 'US' ? 'US shares: type prices and ATR in US$ as quoted. Fees in £. Sizing, risk and cash are worked out in £ at the GBP/USD rate.' : 'Prices in £ (UK shares: pounds, not pence — 1.234 not 123.4p).'}</p>
       <div class="form-grid">${common}
-        ${f('entry', 'Entry price (£)')}
-        ${f('stop', 'Technical stop (£)')}
-        ${f('atr', 'ATR(14) at entry (£)')}
+        ${f('entry', `Entry price (${cs})`)}
+        ${f('stop', `Technical stop (${cs})`)}
+        ${f('atr', `ATR(14) at entry (${cs})`)}
         ${f('earnings', 'Next earnings (optional)', 'date')}
         ${f('fees', 'Fees (£, entry)')}
         <label class="field wide"><span>Notes</span><textarea data-f="notes">${esc(d.notes)}</textarea></label>
@@ -522,11 +549,11 @@ function renderNew(a) {
       ${isImport ? `<label class="field"><span>Type</span><select data-f="kind"><option value="swing" ${d.kind === 'swing' ? 'selected' : ''}>Swing (rules apply)</option><option value="long" ${d.kind === 'long' ? 'selected' : ''}>Long-term hold</option></select></label>` : ''}
       ${common}
       ${f('shares', 'Shares')}
-      ${f('entry', isImport ? 'Average price (£)' : 'Buy price (£)')}
-      ${(isImport && d.kind === 'swing') ? f('stop', 'Stop (£)') + f('atr', 'ATR(14) (£, optional)') + `<label class="field"><span>Grade (optional)</span><select data-f="gradeManual">${['', 'A', 'B', 'C'].map(x => `<option value="${x}" ${d.gradeManual === x ? 'selected' : ''}>${x || '—'}</option>`).join('')}</select></label>` : ''}
+      ${f('entry', isImport ? `Average price (${cs})` : `Buy price (${cs})`)}
+      ${(isImport && d.kind === 'swing') ? f('stop', `Stop (${cs})`) + f('atr', `ATR(14) (${cs}, optional)`) + `<label class="field"><span>Grade (optional)</span><select data-f="gradeManual">${['', 'A', 'B', 'C'].map(x => `<option value="${x}" ${d.gradeManual === x ? 'selected' : ''}>${x || '—'}</option>`).join('')}</select></label>` : ''}
       ${f('earnings', 'Next earnings (optional)', 'date')}
       ${f('fees', 'Fees (£)')}
-      ${f('close', 'Latest close (£, optional)')}
+      ${f('close', `Latest close (${cs}, optional)`)}
       ${isImport ? `<label class="field wide check ${d.pre ? 'on' : ''}" style="flex-direction:row"><input type="checkbox" data-f="pre" ${d.pre ? 'checked' : ''}><span>Bought before my starting cash balance (don't take the cost out of cash)</span></label>` : ''}
       <label class="field wide"><span>Notes</span><textarea data-f="notes">${esc(d.notes)}</textarea></label>
     </div>
@@ -541,6 +568,9 @@ function planSwing(d, a) {
   const s = S();
   const entry = numVal(d.entry), stop = numVal(d.stop), atr = numVal(d.atr), fees = numVal(d.fees) || 0;
   const errs = {}, blocks = [], warns = [];
+  const usd = d.market === 'US', r = usd ? numVal(d.fx) : 1, cs = usd ? '$' : '£';
+  if (usd && !(r > 0)) errs.fx = 'Enter GBP/USD, e.g. 1.27';
+  else if (usd && (r < 0.5 || r > 3)) warns.push(`GBP/USD ${r} looks unusual — it should be US$ per £1 (about 1.2–1.4).`);
   if (!validDate(d.date)) errs.date = 'Enter a date';
   if (!d.ticker.trim()) errs.ticker = 'Required';
   if (!(entry > 0)) errs.entry = 'Must be a positive price';
@@ -560,22 +590,22 @@ function planSwing(d, a) {
   const riskBudget = a.equity * gPct / 100;
   let sugg = NaN, capped = [];
   const round = v => s.fractional ? Math.floor(v * 100) / 100 : Math.floor(v);
-  if (ok && grade !== 'Skip') {
-    sugg = round(riskBudget / R1);
-    const capPos = round(a.equity * s.posCap / 100 / entry);
-    const capCash = round(Math.max(0, a.cash - fees) / entry);
+  if (ok && r > 0 && grade !== 'Skip') {
+    sugg = round(riskBudget * r / R1);
+    const capPos = round(a.equity * s.posCap / 100 * r / entry);
+    const capCash = round(Math.max(0, a.cash - fees) * r / entry);
     if (capPos < sugg) { sugg = capPos; capped.push(`${s.posCap}% position cap`); }
     if (capCash < sugg) { sugg = capCash; capped.push('available cash'); }
   }
   const override = numVal(d.shares);
   const shares = d.shares !== '' && override >= 0 ? override : sugg;
-  const riskGBP = ok && isNum(shares) ? shares * R1 : NaN;
-  const posVal = isNum(shares) && entry > 0 ? shares * entry : NaN;
+  const riskGBP = ok && isNum(shares) ? shares * R1 / r : NaN;
+  const posVal = isNum(shares) && entry > 0 ? shares * entry / r : NaN;
   const room = a.room;
   const costPct = riskGBP > 0 ? (fees * 2) / riskGBP * 100 : NaN;
-  const profitT = isNum(shares) && ok ? shares * s.rr * R1 - fees * 2 : NaN;
+  const profitT = isNum(shares) && ok ? shares * s.rr * R1 / r - fees * 2 : NaN;
   const sectorN = swingInSector(d.sector);
-  const fitRoom = ok && room > 0 ? round(room / R1) : 0;
+  const fitRoom = ok && room > 0 && r > 0 ? round(room * r / R1) : 0;
 
   // blocks
   if (a.mode === 'paused') blocks.push(`Paused by the −${s.dd2}% drawdown rule until ${niceDate(a.pauseEnd)}.`);
@@ -596,7 +626,7 @@ function planSwing(d, a) {
     if (posVal > a.equity * s.posCap / 100) warns.push(`Override: position ${gbp(posVal)} is ${pct(posVal / a.equity * 100)} of equity — above the ${s.posCap}% cap.`);
   }
   if (a.halved && a.mode === 'halved') warns.push(`Risk halved: drawdown ${pct(a.dd)} is past −${s.dd1}%.`);
-  return { entry, stop, atr, fees, errs, blocks, warns, pts, grade, R1, ok, atrMult, target, trigger, gap, gPct, riskBudget, sugg, capped, shares, riskGBP, posVal, room, costPct, profitT, unticked, sectorN };
+  return { r, cs, usd, entry, stop, atr, fees, errs, blocks, warns, pts, grade, R1, ok, atrMult, target, trigger, gap, gPct, riskBudget, sugg, capped, shares, riskGBP, posVal, room, costPct, profitT, unticked, sectorN };
 }
 
 function updateCalc() {
@@ -613,18 +643,19 @@ function updateCalc() {
     $('#grade-out').className = 'badge grade ' + (p.grade === 'Skip' ? 'bad' : p.grade === 'A' ? 'good' : 'info');
     const co = $('#check-out'); co.textContent = `${8 - p.unticked}/8`; co.className = 'badge ' + (p.unticked ? 'warn' : 'good');
     const it = (l, v, f) => `<div class="item"><div class="l">${f ? tip(l, f) : l}</div><div class="v">${v}</div></div>`;
+    const pd = v => (isNum(v) ? p.cs + px(v) : '—'), fxs = p.usd ? ` ÷ GBP/USD ${px(p.r)}` : '';
     box.innerHTML = `<div class="calc">
-      ${it('1R per share', px(p.R1), `entry − stop = ${px(p.entry)} − ${px(p.stop)}`)}
-      ${it('Stop distance', isNum(p.atrMult) ? `<span class="${p.atrMult < s.atrMin || p.atrMult > s.atrMax ? 'neg' : ''}">${p.atrMult.toFixed(2)} × ATR</span>` : '—', `1R ÷ ATR = ${px(p.R1)} ÷ ${px(p.atr)}\nAllowed ${s.atrMin}–${s.atrMax}`)}
-      ${it('Take profit (target)', px(p.target), `entry + ${s.rr} × 1R = ${px(p.entry)} + ${s.rr} × ${px(p.R1)}`)}
-      ${it('Trail trigger', px(p.trigger), `entry + ${s.trailTriggerR}R = ${px(p.entry)} + ${px(p.R1 * s.trailTriggerR)}`)}
-      ${it('Trail gap', px(p.gap), `${s.trailAtr} × ATR = ${s.trailAtr} × ${px(p.atr)}`)}
+      ${it('1R per share', pd(p.R1), `entry − stop = ${pd(p.entry)} − ${pd(p.stop)}`)}
+      ${it('Stop distance', isNum(p.atrMult) ? `<span class="${p.atrMult < s.atrMin || p.atrMult > s.atrMax ? 'neg' : ''}">${p.atrMult.toFixed(2)} × ATR</span>` : '—', `1R ÷ ATR = ${pd(p.R1)} ÷ ${pd(p.atr)}\nAllowed ${s.atrMin}–${s.atrMax}`)}
+      ${it('Take profit (target)', pd(p.target), `entry + ${s.rr} × 1R = ${pd(p.entry)} + ${s.rr} × ${pd(p.R1)}`)}
+      ${it('Trail trigger', pd(p.trigger), `entry + ${s.trailTriggerR}R = ${pd(p.entry)} + ${pd(p.R1 * s.trailTriggerR)}`)}
+      ${it('Trail gap', pd(p.gap), `${s.trailAtr} × ATR = ${s.trailAtr} × ${pd(p.atr)}`)}
       ${it('Risk budget', p.grade === 'Skip' ? '—' : `${gbp(p.riskBudget)} <span class="small muted">(${p.gPct}%)</span>`, `${p.grade} ${p.grade === 'Skip' ? '' : s['risk' + p.grade] + '%'} × equity ${gbp(a.equity)}${a.halved ? ' × 0.5 (risk halved)' : ''}`)}
-      ${it('Suggested shares', isNum(p.sugg) ? shareFmt(p.sugg) + (p.capped.length ? ` <span class="small muted">capped by ${p.capped.join(' & ')}</span>` : '') : '—', `floor(risk £ ÷ 1R) = floor(${gbp(p.riskBudget)} ÷ ${px(p.R1)})\nthen ≤ ${s.posCap}% × equity ÷ entry, and ≤ cash ÷ entry`)}
-      ${it('Actual £ risk', isNum(p.riskGBP) ? `${gbp(p.riskGBP)} <span class="small muted">(${pct(p.riskGBP / a.equity * 100, 2)})</span>` : '—', `shares × 1R = ${shareFmt(p.shares)} × ${px(p.R1)}`)}
-      ${it('Position value', isNum(p.posVal) ? `${gbp0(p.posVal)} <span class="small muted">(${pct(p.posVal / a.equity * 100)})</span>` : '—', `shares × entry; cap ${s.posCap}% = ${gbp0(a.equity * s.posCap / 100)}`)}
+      ${it('Suggested shares', isNum(p.sugg) ? shareFmt(p.sugg) + (p.capped.length ? ` <span class="small muted">capped by ${p.capped.join(' & ')}</span>` : '') : '—', `floor(risk £${p.usd ? ' × GBP/USD' : ''} ÷ 1R) = floor(${gbp(p.riskBudget)}${p.usd ? ' × ' + px(p.r) : ''} ÷ ${pd(p.R1)})\nthen ≤ ${s.posCap}% × equity ÷ entry, and ≤ cash ÷ entry (same currency)`)}
+      ${it('Actual £ risk', isNum(p.riskGBP) ? `${gbp(p.riskGBP)} <span class="small muted">(${pct(p.riskGBP / a.equity * 100, 2)})</span>` : '—', `shares × 1R${p.usd ? ' ÷ GBP/USD' : ''} = ${shareFmt(p.shares)} × ${pd(p.R1)}${fxs}`)}
+      ${it('Position value', isNum(p.posVal) ? `${gbp0(p.posVal)} <span class="small muted">(${pct(p.posVal / a.equity * 100)})</span>` : '—', `shares × entry${fxs}; cap ${s.posCap}% = ${gbp0(a.equity * s.posCap / 100)}`)}
       ${it('Open-risk room', gbp(Math.max(0, p.room)), `${s.openRiskCap}% cap − open risk = ${gbp(a.capGBP)} − ${gbp(a.openRisk)}`)}
-      ${it('Profit at target', isNum(p.profitT) ? `<span class="pos">${gbp0(p.profitT)}</span> <span class="small">${rfmt(s.rr, 1)}</span>` : '—', `shares × ${s.rr} × 1R − entry & exit fees (exit fee assumed = entry fee)`)}
+      ${it('Profit at target', isNum(p.profitT) ? `<span class="pos">${gbp0(p.profitT)}</span> <span class="small">${rfmt(s.rr, 1)}</span>` : '—', `shares × ${s.rr} × 1R${fxs} − entry & exit fees (exit fee assumed = entry fee)`)}
       ${it('Costs vs risk', isNum(p.costPct) ? `<span class="${p.costPct > 10 ? 'neg' : ''}">${p.costPct.toFixed(1)}%</span>` : '—', `(entry fees × 2) ÷ £ risk = ${gbp(p.fees * 2)} ÷ ${gbp(p.riskGBP)}\nWarn above 10%`)}
       ${it('Sector', d.sector.trim() ? `${p.sectorN} / ${s.maxPerSector} open` : '—', `Open swing positions in this sector`)}
     </div>`;
@@ -643,10 +674,10 @@ function updateCalc() {
   showErrs(p.errs);
   const it = (l, v, f) => `<div class="item"><div class="l">${f ? tip(l, f) : l}</div><div class="v">${v}</div></div>`;
   box.innerHTML = `<div class="calc">
-    ${it('Cost', gbp(p.cost), `shares × price = ${shareFmt(p.shares)} × ${px(p.entry)}`)}
+    ${it('Cost', gbp(p.cost), `shares × price${p.usd ? ' ÷ GBP/USD' : ''} = ${shareFmt(p.shares)} × ${p.cs}${px(p.entry)}${p.usd ? ' ÷ ' + px(p.r) : ''}`)}
     ${it('Value now', gbp(p.mv), `shares × latest close`)}
     ${it('% of equity', isNum(p.mv) ? pct(p.mv / (a.equity + (p.pre ? p.mv : 0)) * 100) : '—', 'value ÷ equity after adding')}
-    ${p.kind === 'swing' ? it('1R per share', px(p.R1), 'entry − stop') + it('Take profit', px(p.entry + S().rr * p.R1), `entry + ${S().rr} × 1R`) + it('Open risk', gbp(p.openRisk), S().openRiskBasis === 'entry' ? 'shares × (entry − stop)' : 'shares × (min(entry, close) − stop)') + it('Stop distance', isNum(p.atrMult) ? p.atrMult.toFixed(2) + ' × ATR' : '—', '1R ÷ ATR') : ''}
+    ${p.kind === 'swing' ? it('1R per share', p.cs + px(p.R1), 'entry − stop') + it('Take profit', p.cs + px(p.entry + S().rr * p.R1), `entry + ${S().rr} × 1R`) + it('Open risk', gbp(p.openRisk), S().openRiskBasis === 'entry' ? 'shares × (entry − stop)' : 'shares × (min(entry, close) − stop)') + it('Stop distance', isNum(p.atrMult) ? p.atrMult.toFixed(2) + ' × ATR' : '—', '1R ÷ ATR') : ''}
   </div>`;
   const msgs = p.warns.map(m => `<div class="msg warn">⚠ ${esc(m)}</div>`);
   if (Object.keys(p.errs).length && touched.size) msgs.push(`<div class="msg info">Fill in or fix: ${Object.keys(p.errs).join(', ')}.</div>`);
@@ -660,6 +691,8 @@ function planOther(d, a) {
   const pre = m === 'import' && d.pre;
   const shares = numVal(d.shares), entry = numVal(d.entry), stop = numVal(d.stop), atr = numVal(d.atr), fees = numVal(d.fees) || 0, close = numVal(d.close);
   const errs = {}, warns = [];
+  const usd = d.market === 'US', r = usd ? numVal(d.fx) : 1, cs = usd ? '$' : '£';
+  if (usd && !(r > 0)) errs.fx = 'Enter GBP/USD, e.g. 1.27';
   if (!validDate(d.date)) errs.date = 'Enter a date';
   if (!d.ticker.trim()) errs.ticker = 'Required';
   if (!(shares > 0)) errs.shares = 'Must be positive';
@@ -675,18 +708,18 @@ function planOther(d, a) {
     if (!d.sector.trim()) errs.sector = 'Required for the sector limit';
     R1 = entry - stop; atrMult = atr > 0 ? R1 / atr : NaN;
     const basis = s.openRiskBasis === 'entry' ? entry : Math.min(entry, cur);
-    openRisk = Math.max(0, shares * (basis - stop));
+    openRisk = Math.max(0, shares * (basis - stop)) / r;
     if (isNum(openRisk) && openRisk > a.room) warns.push(`This adds ${gbp(openRisk)} of open risk — more than the room ${gbp(Math.max(0, a.room))}. New swing trades will be blocked until risk comes down.`);
-    if (stop > 0 && cur < stop) warns.push(`Latest close ${px(cur)} is already below the stop — this will show as EXIT.`);
+    if (stop > 0 && cur < stop) warns.push(`Latest close ${cs}${px(cur)} is already below the stop — this will show as EXIT.`);
     if (d.sector.trim() && swingInSector(d.sector) >= s.maxPerSector) warns.push(`${d.sector.trim()} already has ${s.maxPerSector}+ swing positions.`);
     if (!(atr > 0)) warns.push('Without ATR the trailing stop cannot move. You can add it later via Edit.');
     else if (isNum(atrMult) && (atrMult < s.atrMin || atrMult > s.atrMax)) warns.push(`Stop is ${atrMult.toFixed(2)} × ATR below the average price — outside your ${s.atrMin}–${s.atrMax} range.`);
   }
-  if (!pre && entry > 0 && shares > 0 && shares * entry + fees > a.cash + 0.005) {
+  if (!pre && entry > 0 && shares > 0 && shares * entry / r + fees > a.cash + 0.005) {
     if (m === 'long') errs.shares = 'More than available cash';
     else warns.push('Cost is more than available cash — tick "bought before my starting cash" if it was.');
   }
-  return { kind, pre, shares, entry, stop, atr, fees, close, cost: shares * entry, mv: shares * cur, R1, openRisk, atrMult, errs, warns };
+  return { usd, r, cs, kind, pre, shares, entry, stop, atr, fees, close, cost: shares * entry / r, mv: shares * cur / r, R1, openRisk, atrMult, errs, warns };
 }
 
 const touched = new Set();
@@ -697,7 +730,7 @@ function saveDraft() {
     const p = planSwing(d, a);
     if (Object.keys(p.errs).length || p.blocks.length || p.unticked || !(p.shares > 0)) return;
     t = {
-      id: uid(), kind: 'swing', status: 'open', date: d.date, ticker: d.ticker.trim().toUpperCase(), market: d.market, sector: d.sector.trim(),
+      id: uid(), kind: 'swing', status: 'open', date: d.date, ticker: d.ticker.trim().toUpperCase(), market: d.market, ccy: p.usd ? 'USD' : 'GBP', fx: p.usd ? p.r : null, sector: d.sector.trim(),
       entry: p.entry, stop: p.stop, atr: p.atr, earnings: d.earnings || null, fees: p.fees, notes: d.notes.trim(),
       grade: p.grade, gradePts: p.pts, gradeItems: [...d.grade], shares: p.shares,
       riskGBP: p.riskGBP, riskPct: p.riskGBP / a.equity * 100, equityAtEntry: a.equity,
@@ -709,19 +742,20 @@ function saveDraft() {
     const p = planOther(d, a);
     if (Object.keys(p.errs).length) return;
     t = {
-      id: uid(), kind: p.kind, status: 'open', date: d.date, ticker: d.ticker.trim().toUpperCase(), market: d.market, sector: d.sector.trim(),
+      id: uid(), kind: p.kind, status: 'open', date: d.date, ticker: d.ticker.trim().toUpperCase(), market: d.market, ccy: p.usd ? 'USD' : 'GBP', fx: p.usd ? p.r : null, sector: d.sector.trim(),
       entry: p.entry, stop: p.kind === 'swing' ? p.stop : null, atr: p.kind === 'swing' && p.atr > 0 ? p.atr : null,
       earnings: d.earnings || null, fees: p.fees, notes: d.notes.trim(), grade: p.kind === 'swing' ? (d.gradeManual || '—') : '',
       shares: p.shares, pre: p.pre, imported: ui.newMode === 'import',
       rr: s.rr, trailAtr: s.trailAtr, trailTriggerR: s.trailTriggerR, closes: {}, created: new Date().toISOString(),
     };
     if (p.kind === 'swing') {
-      t.target = p.entry + s.rr * p.R1; t.riskGBP = p.shares * p.R1; t.riskPct = t.riskGBP / a.equity * 100;
+      t.target = p.entry + s.rr * p.R1; t.riskGBP = p.shares * p.R1 / p.r; t.riskPct = t.riskGBP / a.equity * 100;
       t.openRiskAfter = a.openRisk + p.openRisk; t.openRiskAfterPct = t.openRiskAfter / a.equity * 100;
     }
     if (p.close > 0) t.closes[maxDate(d.date, todayISO())] = p.close;
   }
   if (S().startBalance == null) { S().startBalance = 0; S().startDate = d.date; }
+  if (t.ccy === 'USD' && (!state.fxRate || d.date >= (Object.keys(state.fxHistory).sort().pop() || ''))) { state.fxRate = t.fx; state.fxHistory[d.date] = t.fx; }
   state.trades.push(t);
   save();
   ui.draft = null; touched.clear();
@@ -892,14 +926,14 @@ function histogram(el, rs) {
 
 /* ---- Trade log ---- */
 const LOG_COLS = [
-  ['date', 'Date'], ['kind', 'Type'], ['ticker', 'Ticker'], ['sector', 'Sector'], ['grade', 'Grade'], ['entry', 'Entry'], ['stop', 'Stop'], ['atr', 'ATR'],
+  ['date', 'Date'], ['kind', 'Type'], ['ticker', 'Ticker'], ['ccy', 'Ccy'], ['fx', 'GBP/USD in'], ['sector', 'Sector'], ['grade', 'Grade'], ['entry', 'Entry'], ['stop', 'Stop'], ['atr', 'ATR'],
   ['R1', '1R'], ['shares', 'Shares'], ['riskGBP', 'Risk £'], ['riskPct', 'Risk %'], ['target', 'Target'], ['openRiskAfter', 'Open risk after'],
-  ['exitDate', 'Exit date'], ['exitPrice', 'Exit price'], ['exitReason', 'Exit reason'], ['resGBP', 'Result £'], ['resR', 'Result R'], ['feesAll', 'Fees'], ['notes', 'Notes'],
+  ['exitDate', 'Exit date'], ['exitPrice', 'Exit price'], ['exitFx', 'GBP/USD out'], ['exitReason', 'Exit reason'], ['resGBP', 'Result £'], ['resR', 'Result R'], ['feesAll', 'Fees'], ['notes', 'Notes'],
 ];
 function logRow(t) {
   const r = tradeResult(t);
   return {
-    t, date: t.date, kind: t.kind === 'swing' ? 'Swing' : 'Long', ticker: t.ticker, sector: t.sector, grade: t.grade || '', entry: t.entry,
+    t, date: t.date, kind: t.kind === 'swing' ? 'Swing' : 'Long', ticker: t.ticker, ccy: isUSD(t) ? 'USD' : 'GBP', fx: isUSD(t) ? t.fx : NaN, exitFx: isUSD(t) && t.exit ? rateExit(t) : NaN, sector: t.sector, grade: t.grade || '', entry: t.entry,
     stop: t.stop, atr: t.atr, R1: t.kind === 'swing' ? t.entry - t.stop : NaN, shares: t.shares, riskGBP: t.riskGBP, riskPct: t.riskPct,
     target: t.target, openRiskAfter: t.openRiskAfter, exitDate: t.exit?.date || '', exitPrice: t.exit?.price, exitReason: t.exit?.reason || (t.status === 'open' ? 'open' : ''),
     resGBP: r.gbp, resR: r.R, feesAll: (t.fees || 0) + (t.exit?.fees || 0), notes: t.notes || '', status: t.status,
@@ -922,7 +956,8 @@ function renderLog() {
   const f = ui.logFilter, rows = filteredLog();
   const cell = (k, r) => {
     const v = r[k];
-    if (['entry', 'stop', 'atr', 'R1', 'target', 'exitPrice'].includes(k)) return `<td class="num">${px(v)}</td>`;
+    if (['entry', 'stop', 'atr', 'R1', 'target', 'exitPrice'].includes(k)) return `<td class="num">${pxc(r.t, v)}</td>`;
+    if (k === 'fx' || k === 'exitFx') return `<td class="num">${isNum(v) ? px(v) : ''}</td>`;
     if (['riskGBP', 'openRiskAfter', 'feesAll'].includes(k)) return `<td class="num">${gbp(v)}</td>`;
     if (k === 'resGBP') return `<td class="num ${cls(v)}">${gbp(v)}</td>`;
     if (k === 'resR') return `<td class="num ${cls(v)}">${rfmt(v)}</td>`;
@@ -943,7 +978,7 @@ function renderLog() {
         <button class="btn" data-act="csv">Export CSV</button>
       </div></div>
     <div class="tbl-wrap" style="margin-top:.8rem"><table class="log-table"><thead><tr>
-      ${LOG_COLS.map(([k, l]) => `<th class="sortable ${['entry', 'stop', 'atr', 'R1', 'shares', 'riskGBP', 'riskPct', 'target', 'openRiskAfter', 'exitPrice', 'resGBP', 'resR', 'feesAll'].includes(k) ? 'num' : ''}" data-sort="${k}">${l}${ui.logSort.key === k ? (ui.logSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th></th>
+      ${LOG_COLS.map(([k, l]) => `<th class="sortable ${['fx', 'exitFx', 'entry', 'stop', 'atr', 'R1', 'shares', 'riskGBP', 'riskPct', 'target', 'openRiskAfter', 'exitPrice', 'resGBP', 'resR', 'feesAll'].includes(k) ? 'num' : ''}" data-sort="${k}">${l}${ui.logSort.key === k ? (ui.logSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th></th>
     </tr></thead><tbody>
       ${rows.map(r => `<tr>${LOG_COLS.map(([k]) => cell(k, r)).join('')}<td><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" data-act="edit" data-id="${r.t.id}">Edit</button>${r.status === 'closed' ? `<button class="btn sm ghost" data-act="reopen" data-id="${r.t.id}">Reopen</button>` : ''}<button class="btn sm ghost danger" data-act="del-trade" data-id="${r.t.id}">Delete</button></div></td></tr>`).join('') || `<tr><td colspan="${LOG_COLS.length + 1}" class="muted">No trades match.</td></tr>`}
     </tbody></table></div></div>`;
@@ -1025,16 +1060,18 @@ function closeTradeModal(t) {
   modal(`<h2>${swing ? 'Close trade' : 'Sell'} — ${esc(t.ticker)}</h2>
     <div class="form-grid">
       <label class="field"><span>Exit date</span><input type="date" id="x-date" value="${maxDate(lastCloseDate(t), todayISO())}"></label>
-      <label class="field"><span>Exit price (£)</span><input type="number" id="x-price" step="any" min="0" inputmode="decimal" value="${swing && reason !== 'manual' && reason !== 'time' && reason !== 'target' ? +c.stop.toFixed(4) : +c.close.toFixed(4)}"></label>
+      ${isUSD(t) ? `<label class="field"><span>GBP/USD at exit</span><input type="number" id="x-fx" step="any" min="0" inputmode="decimal" value="${fxNow()}"></label>` : ''}
+      <label class="field"><span>Exit price (${sym(t)})</span><input type="number" id="x-price" step="any" min="0" inputmode="decimal" value="${swing && reason !== 'manual' && reason !== 'time' && reason !== 'target' ? +c.stop.toFixed(4) : +c.close.toFixed(4)}"></label>
       <label class="field"><span>Fees (£)</span><input type="number" id="x-fees" step="any" min="0" inputmode="decimal" value="${t.fees || 0}"></label>
       <label class="field"><span>Reason</span><select id="x-reason">${['stop', 'trail', 'target', 'time', 'manual'].map(r => `<option ${r === reason ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
     </div>
     <div id="x-out" class="msgs"></div>
     <div class="actions"><button class="btn ghost" data-m="cancel">Cancel</button><button class="btn primary" data-m="ok">${swing ? 'Close trade' : 'Sell'}</button></div>`, m => {
     const upd = () => {
-      const p = numVal($('#x-price', m).value), f = numVal($('#x-fees', m).value) || 0;
-      const res = t.shares * (p - t.entry) - (t.fees || 0) - f, R = swing ? (p - t.entry) / (t.entry - t.stop) : NaN;
-      $('#x-out', m).innerHTML = p > 0 ? `<div class="msg ${res >= 0 ? 'ok' : 'warn'}">${tip('Result', `shares × (exit − entry) − entry fees − exit fees\n= ${shareFmt(t.shares)} × (${px(p)} − ${px(t.entry)}) − ${gbp(t.fees || 0)} − ${gbp(f)}`)}: <b>${gbp(res)}</b>${swing ? ` · ${tip(rfmt(R), `(exit − entry) ÷ initial 1R = (${px(p)} − ${px(t.entry)}) ÷ ${px(t.entry - t.stop)}`)}` : ''} · frees ${gbp(t.shares * p - f)} cash</div>` : `<div class="msg block">Enter a positive exit price</div>`;
+      const p = numVal($('#x-price', m).value), f = numVal($('#x-fees', m).value) || 0, xr = isUSD(t) ? numVal($('#x-fx', m).value) : 1;
+      if (!(xr > 0)) { $('#x-out', m).innerHTML = '<div class="msg block">Enter GBP/USD at exit</div>'; return; }
+      const res = t.shares * p / xr - costGBP(t) - (t.fees || 0) - f, R = swing ? (p - t.entry) / (t.entry - t.stop) : NaN;
+      $('#x-out', m).innerHTML = p > 0 ? `<div class="msg ${res >= 0 ? 'ok' : 'warn'}">${tip('Result', `shares × exit${isUSD(t) ? ' ÷ GBP/USD out' : ''} − cost in £ − entry fees − exit fees\n= ${shareFmt(t.shares)} × ${pxc(t, p)}${isUSD(t) ? ' ÷ ' + px(xr) : ''} − ${gbp(costGBP(t))} − ${gbp(t.fees || 0)} − ${gbp(f)}`)}: <b>${gbp(res)}</b>${swing ? ` · ${tip(rfmt(R), `(exit − entry) ÷ initial 1R = (${pxc(t, p)} − ${pxc(t, t.entry)}) ÷ ${pxc(t, t.entry - t.stop)}`)}` : ''} · frees ${gbp(t.shares * p / xr - f)} cash</div>` : `<div class="msg block">Enter a positive exit price</div>`;
     };
     $$('input', m).forEach(i => i.addEventListener('input', upd)); upd();
     $('[data-m=cancel]', m).onclick = closeModal;
@@ -1043,7 +1080,10 @@ function closeTradeModal(t) {
       if (!validDate(d) || d < t.date) return toast('Exit date must be on or after the entry date');
       if (!(p > 0)) return toast('Exit price must be positive');
       if (f < 0) return toast('Fees cannot be negative');
+      const xr = isUSD(t) ? numVal($('#x-fx', m).value) : null;
+      if (isUSD(t) && !(xr > 0)) return toast('Enter GBP/USD at exit');
       t.status = 'closed'; t.exit = { date: d, price: p, fees: f, reason: $('#x-reason', m).value };
+      if (isUSD(t)) t.exit.fx = xr;
       save(); closeModal(); toast(`${t.ticker} closed`); render();
     };
   });
@@ -1057,11 +1097,13 @@ function editModal(t) {
       <label class="field"><span>Ticker</span><input type="text" id="e-ticker" value="${esc(t.ticker)}"></label>
       <label class="field"><span>Sector</span><input type="text" id="e-sector" value="${esc(t.sector)}"></label>
       <label class="field"><span>Market</span><select id="e-market">${['UK', 'US', 'Other'].map(x => `<option ${t.market === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="field"><span>Price currency</span><select id="e-ccy"><option value="USD" ${isUSD(t) ? 'selected' : ''}>US$</option><option value="GBP" ${!isUSD(t) ? 'selected' : ''}>£</option></select></label>
+      <label class="field"><span>GBP/USD when bought (US$ only)</span><input type="number" id="e-fx" step="any" min="0" value="${t.fx ?? (isUSD(t) ? '' : fxNow())}"></label>
       <label class="field"><span>Type</span><select id="e-kind"><option value="swing" ${swing ? 'selected' : ''}>Swing</option><option value="long" ${!swing ? 'selected' : ''}>Long-term hold</option></select></label>
       <label class="field"><span>Next earnings</span><input type="date" id="e-earn" value="${esc(t.earnings || '')}"></label>
-      ${swing ? `<label class="field"><span>ATR(14) at entry (£)</span><input type="number" id="e-atr" step="any" min="0" value="${t.atr ?? ''}"></label>
-      <label class="field"><span>Raise stop to (£)</span><input type="number" id="e-mstop" step="any" min="0" placeholder="current ${px(c.stop)}" value="${t.manualStop ?? ''}"></label>` : ''}
-      ${!swing ? `<label class="field"><span>Initial stop (£, if switching to swing)</span><input type="number" id="e-stop" step="any" min="0" value="${t.stop ?? ''}"></label>` : ''}
+      ${swing ? `<label class="field"><span>ATR(14) at entry (${sym(t)})</span><input type="number" id="e-atr" step="any" min="0" value="${t.atr ?? ''}"></label>
+      <label class="field"><span>Raise stop to (${sym(t)})</span><input type="number" id="e-mstop" step="any" min="0" placeholder="current ${px(c.stop)}" value="${t.manualStop ?? ''}"></label>` : ''}
+      ${!swing ? `<label class="field"><span>Initial stop (${sym(t)}, if switching to swing)</span><input type="number" id="e-stop" step="any" min="0" value="${t.stop ?? ''}"></label>` : ''}
       <label class="field wide"><span>Notes</span><textarea id="e-notes">${esc(t.notes)}</textarea></label>
     </div>
     <p class="small muted">Stops only move up: a manual stop below the current stop is ignored. Entry, initial stop and shares are fixed — delete and re-enter the trade to change them.</p>
@@ -1074,11 +1116,15 @@ function editModal(t) {
       if (!tk) return ($('#e-err', m).textContent = 'Ticker is required');
       const kind = $('#e-kind', m).value;
       const earn = $('#e-earn', m).value;
+      const ccy = $('#e-ccy', m).value, efx = numVal($('#e-fx', m).value);
+      if (ccy === 'USD' && !(efx > 0)) return ($('#e-err', m).textContent = 'Enter the GBP/USD rate when you bought (e.g. 1.27)');
+      t.ccy = ccy; t.fx = ccy === 'USD' ? efx : null;
+      if (ccy === 'USD' && !state.fxRate) { state.fxRate = efx; }
       if (kind === 'swing' && !swing) {
         const st = numVal($('#e-stop', m).value);
         if (!(st > 0) || st >= t.entry) return ($('#e-err', m).textContent = 'Swing positions need a stop below the entry price');
         t.stop = st; t.grade = t.grade || '—'; t.rr = t.rr ?? S().rr; t.trailAtr = t.trailAtr ?? S().trailAtr; t.trailTriggerR = t.trailTriggerR ?? S().trailTriggerR;
-        t.target = t.entry + t.rr * (t.entry - st); t.riskGBP = t.shares * (t.entry - st);
+        t.target = t.entry + t.rr * (t.entry - st); t.riskGBP = t.shares * (t.entry - st) / rateEntry(t);
       }
       if (swing) {
         const atr = numVal($('#e-atr', m).value), ms = numVal($('#e-mstop', m).value);
@@ -1103,6 +1149,14 @@ function deleteTrade(t) {
 function saveCloses() {
   const date = ui.asOf;
   if (!validDate(date)) return toast('Pick a valid date');
+  const fxIn = $('#fx-in');
+  if (fxIn && fxIn.value !== '') {
+    const r = numVal(fxIn.value);
+    if (!(r > 0)) { fxIn.classList.add('invalid'); return toast('GBP/USD must be a positive number, e.g. 1.27'); }
+    state.fxHistory[date] = r;
+    const latest = Object.keys(state.fxHistory).sort().pop();
+    state.fxRate = state.fxHistory[latest];
+  } else if (openTrades().some(isUSD) && !state.fxRate) { fxIn?.classList.add('invalid'); return toast('Enter GBP/USD to value your US positions'); }
   const inputs = $$('#view-today input.close-in');
   let bad = false, n = 0;
   for (const i of inputs) {
@@ -1149,16 +1203,18 @@ function loadSample() {
   const st = blankState();
   st.settings.startBalance = 20000; st.settings.startDate = back(45);
   st.flows = [{ id: uid(), date: back(20), type: 'deposit', amount: 1000, note: 'Monthly ISA top-up' }];
-  const mk = (o) => ({ id: uid(), status: 'open', market: 'UK', closes: {}, rr: 4, trailAtr: 4, trailTriggerR: 1, created: new Date().toISOString(), ...o });
+  st.fxRate = 1.27; st.fxHistory = { [T]: 1.27 };
+  const mk = (o) => ({ id: uid(), status: 'open', market: 'US', ccy: 'USD', fx: 1.27, closes: {}, rr: 4, trailAtr: 4, trailTriggerR: 1, created: new Date().toISOString(), ...o });
   // Trade 1: A-grade, ran up, trail active
-  const t1 = mk({ kind: 'swing', date: back(40), ticker: 'BARC', sector: 'Banks', entry: 2.10, stop: 1.98, atr: 0.06, fees: 0, grade: 'A', gradePts: 4, shares: 1666, notes: 'Sample: channel bounce, strong volume', earnings: null });
+  const t1 = mk({ kind: 'swing', date: back(40), ticker: 'AMD', sector: 'Semiconductors', entry: 105, stop: 99, atr: 3, fees: 0, grade: 'A', gradePts: 4, shares: 42, notes: 'Sample: channel bounce, strong volume', earnings: null });
   // Trade 2: B-grade, fresh
-  const t2 = mk({ kind: 'swing', date: back(6), ticker: 'RR', sector: 'Aerospace', entry: 5.40, stop: 5.10, atr: 0.15, fees: 0, grade: 'B', gradePts: 3, shares: 500, notes: 'Sample: RSI turning from 41', earnings: addTradingDays(T, 3) });
+  const t2 = mk({ kind: 'swing', date: back(6), ticker: 'CRWD', sector: 'Software', entry: 108, stop: 102, atr: 3, fees: 0, grade: 'B', gradePts: 3, shares: 31, notes: 'Sample: RSI turning from 41', earnings: addTradingDays(T, 3) });
   // Trade 3: C-grade, closed at stop
-  const t3 = mk({ kind: 'swing', date: back(30), ticker: 'TSCO', sector: 'Retail', entry: 3.50, stop: 3.35, atr: 0.08, fees: 0, grade: 'C', gradePts: 2, shares: 666, notes: 'Sample: lost the channel', earnings: null, status: 'closed', exit: { date: back(22), price: 3.34, fees: 0, reason: 'stop' } });
+  const t3 = mk({ kind: 'swing', date: back(30), ticker: 'NKE', sector: 'Consumer', entry: 140, stop: 134, atr: 3.2, fees: 0, grade: 'C', gradePts: 2, shares: 21, notes: 'Sample: lost the channel', earnings: null, status: 'closed', exit: { date: back(22), price: 133.6, fees: 0, reason: 'stop', fx: 1.27 } });
   const p1 = [2.10, 2.12, 2.15, 2.14, 2.20, 2.24, 2.28, 2.27, 2.33, 2.38, 2.41, 2.39, 2.45, 2.48, 2.44, 2.50, 2.53, 2.49, 2.55, 2.58, 2.56, 2.60, 2.57, 2.62, 2.59, 2.64, 2.61, 2.66, 2.63, 2.67, 2.64, 2.68];
   const p2 = [5.40, 5.38, 5.46, 5.52, 5.49, 5.55];
   const p3 = [3.50, 3.48, 3.45, 3.47, 3.41, 3.39, 3.36, 3.34];
+  for (const [arr, k] of [[p1, 50], [p2, 20], [p3, 40]]) arr.forEach((v, i) => { arr[i] = +(v * k).toFixed(2); });
   const allDates = []; for (let i = 32; i >= 0; i--) allDates.push(back(i));
   st.trades = [t1, t2, t3];
   // build closes + snapshots day by day (account() reads the global state)
@@ -1186,7 +1242,7 @@ function loadSample() {
   const ps = withPeaks([...st.snapshots]);
   ps.forEach((p, i) => { st.snapshots[i].peak = +p.peak.toFixed(2); st.snapshots[i].dd = +p.dd.toFixed(4); });
   // compute entry-time fields
-  for (const t of st.trades) { const R1 = t.entry - t.stop; t.target = t.entry + 4 * R1; t.riskGBP = t.shares * R1; t.riskPct = t.riskGBP / 20000 * 100; t.equityAtEntry = 20000; t.openRiskAfter = t.riskGBP; t.openRiskAfterPct = t.riskPct; }
+  for (const t of st.trades) { const R1 = t.entry - t.stop; t.target = t.entry + 4 * R1; t.riskGBP = t.shares * R1 / 1.27; t.riskPct = t.riskGBP / 20000 * 100; t.equityAtEntry = 20000; t.openRiskAfter = t.riskGBP; t.openRiskAfterPct = t.riskPct; }
   save(); ui.view = 'today'; ui.asOf = todayISO(); toast('Sample data loaded'); render();
 }
 
@@ -1275,7 +1331,7 @@ document.addEventListener('input', e => {
     const k = el.dataset.f;
     ui.draft[k] = el.type === 'checkbox' ? el.checked : el.value;
     touched.add(k);
-    if (k === 'kind') { render(); return; }
+    if (k === 'kind' || k === 'market') { render(); return; }
     if (el.type === 'checkbox') el.closest('.check')?.classList.toggle('on', el.checked);
     updateCalc();
   } else if (el.dataset.g != null && ui.draft) {
@@ -1292,7 +1348,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'asof') { if (validDate(el.value)) { ui.asOf = el.value; render(); } }
   if (el.id === 'file-import' && el.files[0]) { importJSON(el.files[0]); el.value = ''; }
-  if (el.dataset.f && el.tagName === 'SELECT' && ui.draft) { ui.draft[el.dataset.f] = el.value; if (el.dataset.f === 'kind') render(); else updateCalc(); }
+  if (el.dataset.f && el.tagName === 'SELECT' && ui.draft) { ui.draft[el.dataset.f] = el.value; if (el.dataset.f === 'kind' || el.dataset.f === 'market') render(); else updateCalc(); }
   if (el.dataset.f && ui.draft) { touched.add(el.dataset.f); updateCalc(); }
 });
 document.addEventListener('keydown', e => {

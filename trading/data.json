@@ -1,20 +1,97 @@
 {
-  "updated_at": "2026-11-28T20:45:06.604105+00:00",
+  "updated_at": "2026-11-29T21:08:59.947879+00:00",
   "top_trending": {
-    "ticker": "MDB",
-    "name": "MongoDB, Inc.",
+    "ticker": "HL",
+    "name": "Hecla Mining Company",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 21905,
-    "price": 320.12,
-    "change_pct": "+2.10%",
+    "tweet_volume": 9863,
+    "price": 12.12,
+    "change_pct": "+7.45%",
     "key_topics": [
-      "Earnings"
+      "Elliottwave",
+      "Silver"
     ]
   },
   "trending_list": [
+    {
+      "ticker": "SPOT",
+      "name": "Spotify Technology S.A.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 41754,
+      "price": 620.38,
+      "change_pct": "+0.64%",
+      "key_topics": [
+        "Ibdpartner"
+      ]
+    },
+    {
+      "ticker": "LPTH",
+      "name": "LightPath Technologies, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 8799,
+      "price": 6.17,
+      "change_pct": "+10.77%",
+      "key_topics": [
+        "Demand",
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "LYFT",
+      "name": "Lyft, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 42342,
+      "price": 17.85,
+      "change_pct": "+5.19%",
+      "key_topics": [
+        "Growth",
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "IBB",
+      "name": "iShares Biotechnology ETF",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 23784,
+      "price": 219.6,
+      "change_pct": "+0.61%",
+      "key_topics": [
+        "Icymi"
+      ]
+    },
+    {
+      "ticker": "S",
+      "name": "SentinelOne, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 32368,
+      "price": 25.29,
+      "change_pct": "+4.98%",
+      "key_topics": [
+        "Growth",
+        "AI",
+        "Earnings"
+      ]
+    },
     {
       "ticker": "RBRK",
       "name": "Rubrik, Inc.",
@@ -22,155 +99,72 @@
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 6498,
+      "tweet_volume": 6503,
       "price": 112.89,
       "change_pct": "+4.56%",
       "key_topics": [
+        "Rbrk"
+      ]
+    },
+    {
+      "ticker": "MLTX",
+      "name": "MoonLake Immunotherapeutics",
+      "sentiment_delta": 0.9,
+      "current_sentiment": 0.9,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 95,
+      "tweet_volume": 6726,
+      "price": 13.52,
+      "change_pct": "+2.27%",
+      "key_topics": [
+        "Demand",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "MRVL",
+      "name": "Marvell Technology, Inc.",
+      "sentiment_delta": 0.818,
+      "current_sentiment": 0.818,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 91,
+      "tweet_volume": 55752,
+      "price": 140.54,
+      "change_pct": "+7.34%",
+      "key_topics": [
+        "Demand",
         "Growth",
-        "Chips",
-        "Earnings"
+        "AI"
       ]
     },
     {
-      "ticker": "FRVO",
-      "name": "Fervo Energy Company",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "NOK",
+      "name": "Nokia Corporation Sponsored",
+      "sentiment_delta": 0.765,
+      "current_sentiment": 0.765,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2125,
-      "price": 10.24,
-      "change_pct": "+7.00%",
+      "bullish_pct": 88,
+      "tweet_volume": 115022,
+      "price": 7.58,
+      "change_pct": "+3.84%",
       "key_topics": [
-        "Google_vignette",
-        "Lfid",
-        "Aof"
+        "69billions"
       ]
     },
     {
-      "ticker": "LAES",
-      "name": "SEALSQ Corp",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 19993,
-      "price": 1.37,
-      "change_pct": "+28.04%",
-      "key_topics": [
-        "Growth",
-        "AI",
-        "Revenue"
-      ]
-    },
-    {
-      "ticker": "VYM",
-      "name": "Vanguard High Dividend Yield ET",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 7389,
-      "price": 160.37,
-      "change_pct": "+1.27%",
-      "key_topics": [
-        "Growth",
-        "Chips",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "SCHD",
-      "name": "Schwab US Dividend Equity ETF",
-      "sentiment_delta": 0.882,
-      "current_sentiment": 0.882,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 24961,
-      "price": 35.67,
-      "change_pct": "+1.08%",
-      "key_topics": [
-        "Market",
-        "AI",
-        "Chips"
-      ]
-    },
-    {
-      "ticker": "VRTX",
-      "name": "Vertex Pharmaceuticals Incorpor",
+      "ticker": "KOD",
+      "name": "Kodiak Sciences Inc",
       "sentiment_delta": 0.714,
       "current_sentiment": 0.714,
       "sentiment_label": "Bullish",
       "bullish_pct": 86,
-      "tweet_volume": 13065,
-      "price": 534.57,
-      "change_pct": "-5.24%",
+      "tweet_volume": 4899,
+      "price": 111.51,
+      "change_pct": "+1.02%",
       "key_topics": [
-        "FDA",
-        "Update",
-        "Launch"
-      ]
-    },
-    {
-      "ticker": "TGT",
-      "name": "Target Corporation",
-      "sentiment_delta": 0.714,
-      "current_sentiment": 0.714,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 86,
-      "tweet_volume": 50235,
-      "price": 171.97,
-      "change_pct": "-0.15%",
-      "key_topics": [
-        "Notmything",
-        "Retail",
-        "Thanksgiving"
-      ]
-    },
-    {
-      "ticker": "OKTA",
-      "name": "Okta, Inc.",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 25356,
-      "price": 207.46,
-      "change_pct": "+2.82%",
-      "key_topics": [
-        "Earnings"
-      ]
-    },
-    {
-      "ticker": "NTNX",
-      "name": "Nutanix, Inc.",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 14859,
-      "price": 46.5,
-      "change_pct": "+0.43%",
-      "key_topics": [
-        "Growth",
-        "Chips",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "SBUX",
-      "name": "Starbucks Corporation",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 118423,
-      "price": 108.8,
-      "change_pct": "+0.98%",
-      "key_topics": [
-        "Growth",
-        "Earnings",
-        "CEO"
+        "Investing",
+        "Trading",
+        "Momentum"
       ]
     }
   ]

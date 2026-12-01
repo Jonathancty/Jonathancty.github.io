@@ -144,5 +144,22 @@
       "San"
     ],
     "requested_at": "2026-10-29T17:49:18.423877+00:00"
+  },
+  "MSFT": {
+    "ticker": "MSFT",
+    "name": "Microsoft Corporation",
+    "sentiment_delta": -0.004,
+    "current_sentiment": -0.004,
+    "sentiment_label": "Neutral",
+    "bullish_pct": 50,
+    "tweet_volume": 560341,
+    "price": 487.2,
+    "change_pct": "-1.15%",
+    "key_topics": [
+      "Fbi",
+      "Financialcrimes",
+      "Illegal"
+    ],
+    "requested_at": "2026-12-01T11:43:28.633323+00:00"
   }
 }

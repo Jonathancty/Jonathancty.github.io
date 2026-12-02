@@ -1,180 +1,176 @@
 {
-  "updated_at": "2026-12-01T03:32:52.973945+00:00",
+  "updated_at": "2026-12-02T11:34:28.937331+00:00",
   "top_trending": {
-    "ticker": "WDC",
-    "name": "Western Digital Corporation",
+    "ticker": "ADMA",
+    "name": "ADMA Biologics Inc",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 22843,
-    "price": 321.63,
-    "change_pct": "+10.11%",
+    "tweet_volume": 20662,
+    "price": 13.1,
+    "change_pct": "-4.17%",
     "key_topics": [
-      "Trial",
+      "AI",
       "Market",
-      "AI"
+      "Earnings"
     ]
   },
   "trending_list": [
     {
-      "ticker": "APLD",
-      "name": "Applied Digital Corporation",
+      "ticker": "TEM",
+      "name": "Tempus AI, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 48806,
-      "price": 13.88,
-      "change_pct": "+6.85%",
+      "tweet_volume": 22086,
+      "price": 61.83,
+      "change_pct": "+3.27%",
       "key_topics": [
-        "Market",
+        "Price Target",
         "Revenue",
-        "Update"
+        "Growth"
       ]
     },
     {
-      "ticker": "SOXL",
-      "name": "Direxion Daily Semiconductor Bu",
+      "ticker": "BETR",
+      "name": "Better Home & Finance Holding C",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 44352,
-      "price": 39.6,
-      "change_pct": "+8.29%",
+      "tweet_volume": 5811,
+      "price": 13.19,
+      "change_pct": "-4.14%",
       "key_topics": [
-        "Chips",
         "Market",
+        "Earnings",
         "CEO"
       ]
     },
     {
-      "ticker": "IGV",
-      "name": "iShares Expanded Tech-Software ",
+      "ticker": "BKSY",
+      "name": "BlackSky Technology Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 5411,
-      "price": 98.75,
-      "change_pct": "+1.25%",
+      "tweet_volume": 12704,
+      "price": 18.64,
+      "change_pct": "+2.14%",
       "key_topics": [
-        "Market",
-        "Earnings",
-        "Revenue"
+        "Sidotiresearch",
+        "Investing",
+        "Smallcap"
       ]
     },
     {
-      "ticker": "NLST",
-      "name": "Netlist, Inc. Common Stock",
+      "ticker": "SPOT",
+      "name": "Spotify Technology S.A.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 28482,
-      "price": 5.55,
-      "change_pct": "+33.41%",
+      "tweet_volume": 41767,
+      "price": 625.15,
+      "change_pct": "+0.42%",
       "key_topics": [
-        "Market",
-        "Earnings",
-        "Price Target"
+        "Ibdpartner"
       ]
     },
     {
-      "ticker": "DRAM",
-      "name": "Roundhill Memory ETF",
+      "ticker": "HYMC",
+      "name": "Hycroft Mining Holding Corporat",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 15287,
-      "price": 40.93,
-      "change_pct": "+8.94%",
+      "tweet_volume": 20675,
+      "price": 16.94,
+      "change_pct": "+1.68%",
       "key_topics": [
-        "Market",
-        "Earnings",
-        "Revenue"
+        "Momentum",
+        "Stockstotrade",
+        "Darkpoolai"
       ]
     },
     {
-      "ticker": "BA",
-      "name": "Boeing Company (The)",
+      "ticker": "CLS",
+      "name": "Celestica, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 198202,
-      "price": 171.02,
-      "change_pct": "+2.26%",
+      "tweet_volume": 8457,
+      "price": 230.29,
+      "change_pct": "+4.51%",
       "key_topics": [
-        "Revenue",
         "Market",
+        "Earnings",
+        "Guidance"
+      ]
+    },
+    {
+      "ticker": "OMH",
+      "name": "Ohmyhome Limited",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 3978,
+      "price": 11.22,
+      "change_pct": "+162.15%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "ARGX",
+      "name": "argenx SE",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 1470,
+      "price": 986.78,
+      "change_pct": "-1.11%",
+      "key_topics": [
+        "Befirst",
+        "Believe",
+        "Alwayshedge"
+      ]
+    },
+    {
+      "ticker": "BNAI",
+      "name": "Brand Engagement Network Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 4897,
+      "price": 16.49,
+      "change_pct": "+53.68%",
+      "key_topics": [
         "AI"
       ]
     },
     {
-      "ticker": "IBRX",
-      "name": "ImmunityBio, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "BMNR",
+      "name": "BitMine Immersion Technologies,",
+      "sentiment_delta": 0.889,
+      "current_sentiment": 0.889,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 31604,
-      "price": 5.62,
-      "change_pct": "+0.36%",
+      "bullish_pct": 94,
+      "tweet_volume": 29422,
+      "price": 14.21,
+      "change_pct": "+5.57%",
       "key_topics": [
+        "AI",
         "Market",
-        "Earnings",
         "Revenue"
-      ]
-    },
-    {
-      "ticker": "BB",
-      "name": "BlackBerry Limited",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 151567,
-      "price": 9.55,
-      "change_pct": "+5.52%",
-      "key_topics": [
-        "Launch",
-        "Market",
-        "Earnings"
-      ]
-    },
-    {
-      "ticker": "INOD",
-      "name": "Innodata Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 11934,
-      "price": 32.34,
-      "change_pct": "-0.92%",
-      "key_topics": [
-        "Market",
-        "Earnings",
-        "Acquisition"
-      ]
-    },
-    {
-      "ticker": "HOOD",
-      "name": "Robinhood Markets, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 102271,
-      "price": 69.31,
-      "change_pct": "+2.05%",
-      "key_topics": [
-        "Market",
-        "Launch",
-        "AI"
       ]
     }
   ]

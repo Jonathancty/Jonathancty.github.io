@@ -1,176 +1,173 @@
 {
-  "updated_at": "2026-12-02T11:34:28.937331+00:00",
+  "updated_at": "2026-12-03T15:36:45.630433+00:00",
   "top_trending": {
-    "ticker": "ADMA",
-    "name": "ADMA Biologics Inc",
+    "ticker": "BB",
+    "name": "BlackBerry Limited",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 20662,
-    "price": 13.1,
-    "change_pct": "-4.17%",
+    "tweet_volume": 151879,
+    "price": 10.9,
+    "change_pct": "+2.54%",
     "key_topics": [
       "AI",
-      "Market",
-      "Earnings"
+      "Earnings",
+      "Squeeze"
     ]
   },
   "trending_list": [
     {
-      "ticker": "TEM",
-      "name": "Tempus AI, Inc.",
+      "ticker": "INFQ",
+      "name": "Infleqtion, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 22086,
-      "price": 61.83,
-      "change_pct": "+3.27%",
+      "tweet_volume": 17468,
+      "price": 10.54,
+      "change_pct": "+14.81%",
       "key_topics": [
-        "Price Target",
+        "AI",
+        "Squeeze",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "RSI",
+      "name": "Rush Street Interactive, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 7388,
+      "price": 13.2,
+      "change_pct": "+20.50%",
+      "key_topics": [
+        "CEO",
         "Revenue",
         "Growth"
       ]
     },
     {
-      "ticker": "BETR",
-      "name": "Better Home & Finance Holding C",
+      "ticker": "CELH",
+      "name": "Celsius Holdings, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 5811,
-      "price": 13.19,
-      "change_pct": "-4.14%",
+      "tweet_volume": 31079,
+      "price": 32.91,
+      "change_pct": "+6.42%",
       "key_topics": [
-        "Market",
-        "Earnings",
-        "CEO"
+        "Buyitoutalready"
       ]
     },
     {
-      "ticker": "BKSY",
-      "name": "BlackSky Technology Inc.",
+      "ticker": "VKTX",
+      "name": "Viking Therapeutics, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 12704,
-      "price": 18.64,
-      "change_pct": "+2.14%",
+      "tweet_volume": 40344,
+      "price": 35.27,
+      "change_pct": "+1.83%",
       "key_topics": [
-        "Sidotiresearch",
-        "Investing",
-        "Smallcap"
+        "Skol"
       ]
     },
     {
-      "ticker": "SPOT",
-      "name": "Spotify Technology S.A.",
+      "ticker": "ZS",
+      "name": "Zscaler, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 41767,
-      "price": 625.15,
-      "change_pct": "+0.42%",
+      "tweet_volume": 24054,
+      "price": 302.51,
+      "change_pct": "+14.18%",
       "key_topics": [
-        "Ibdpartner"
+        "Riskfactors",
+        "Secfilings",
+        "Mergersandacquisitions"
       ]
     },
     {
-      "ticker": "HYMC",
-      "name": "Hycroft Mining Holding Corporat",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "LAES",
+      "name": "SEALSQ Corp",
+      "sentiment_delta": 0.905,
+      "current_sentiment": 0.905,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 20675,
-      "price": 16.94,
-      "change_pct": "+1.68%",
-      "key_topics": [
-        "Momentum",
-        "Stockstotrade",
-        "Darkpoolai"
-      ]
-    },
-    {
-      "ticker": "CLS",
-      "name": "Celestica, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 8457,
-      "price": 230.29,
-      "change_pct": "+4.51%",
-      "key_topics": [
-        "Market",
-        "Earnings",
-        "Guidance"
-      ]
-    },
-    {
-      "ticker": "OMH",
-      "name": "Ohmyhome Limited",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 3978,
-      "price": 11.22,
-      "change_pct": "+162.15%",
+      "bullish_pct": 95,
+      "tweet_volume": 21052,
+      "price": 3.85,
+      "change_pct": "+27.91%",
       "key_topics": [
         "AI",
-        "Market",
-        "Squeeze"
+        "Squeeze",
+        "Market"
       ]
     },
     {
-      "ticker": "ARGX",
-      "name": "argenx SE",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "IONQ",
+      "name": "IonQ, Inc.",
+      "sentiment_delta": 0.895,
+      "current_sentiment": 0.895,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 1470,
-      "price": 986.78,
-      "change_pct": "-1.11%",
+      "bullish_pct": 95,
+      "tweet_volume": 62328,
+      "price": 33.71,
+      "change_pct": "+17.09%",
       "key_topics": [
-        "Befirst",
-        "Believe",
-        "Alwayshedge"
+        "AI",
+        "Crypto",
+        "Market"
       ]
     },
     {
-      "ticker": "BNAI",
-      "name": "Brand Engagement Network Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 4897,
-      "price": 16.49,
-      "change_pct": "+53.68%",
-      "key_topics": [
-        "AI"
-      ]
-    },
-    {
-      "ticker": "BMNR",
-      "name": "BitMine Immersion Technologies,",
+      "ticker": "QXL",
+      "name": "Quantum X Labs Inc.",
       "sentiment_delta": 0.889,
       "current_sentiment": 0.889,
       "sentiment_label": "Bullish",
       "bullish_pct": 94,
-      "tweet_volume": 29422,
-      "price": 14.21,
-      "change_pct": "+5.57%",
+      "tweet_volume": 1524,
+      "price": 5.64,
+      "change_pct": "+180.60%",
       "key_topics": [
         "AI",
-        "Market",
-        "Revenue"
+        "Launch",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "SNDK",
+      "name": "Sandisk Corporation",
+      "sentiment_delta": 0.867,
+      "current_sentiment": 0.867,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 43029,
+      "price": 96.84,
+      "change_pct": "+7.52%",
+      "key_topics": [
+        "Chips",
+        "Demand"
+      ]
+    },
+    {
+      "ticker": "QBTS",
+      "name": "D-Wave Quantum Inc.",
+      "sentiment_delta": 0.692,
+      "current_sentiment": 0.692,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 85,
+      "tweet_volume": 56003,
+      "price": 10.79,
+      "change_pct": "+14.98%",
+      "key_topics": [
+        "Quantum"
       ]
     }
   ]

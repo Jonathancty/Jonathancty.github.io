@@ -1,173 +1,175 @@
 {
-  "updated_at": "2026-12-03T15:36:45.630433+00:00",
+  "updated_at": "2026-12-04T21:22:31.742619+00:00",
   "top_trending": {
-    "ticker": "BB",
-    "name": "BlackBerry Limited",
+    "ticker": "MOD",
+    "name": "Modexus Solutions, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 151879,
-    "price": 10.9,
-    "change_pct": "+2.54%",
+    "tweet_volume": 3163,
+    "price": 142.59,
+    "change_pct": "-3.66%",
     "key_topics": [
-      "AI",
-      "Earnings",
-      "Squeeze"
+      "Market",
+      "Buyout",
+      "Acquisition"
     ]
   },
   "trending_list": [
     {
-      "ticker": "INFQ",
-      "name": "Infleqtion, Inc.",
+      "ticker": "SOFI",
+      "name": "SoFi Technologies, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 17468,
-      "price": 10.54,
-      "change_pct": "+14.81%",
+      "tweet_volume": 157536,
+      "price": 12.94,
+      "change_pct": "-4.01%",
       "key_topics": [
+        "Market",
         "AI",
-        "Squeeze",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "RSI",
-      "name": "Rush Street Interactive, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 7388,
-      "price": 13.2,
-      "change_pct": "+20.50%",
-      "key_topics": [
-        "CEO",
-        "Revenue",
-        "Growth"
-      ]
-    },
-    {
-      "ticker": "CELH",
-      "name": "Celsius Holdings, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 31079,
-      "price": 32.91,
-      "change_pct": "+6.42%",
-      "key_topics": [
-        "Buyitoutalready"
-      ]
-    },
-    {
-      "ticker": "VKTX",
-      "name": "Viking Therapeutics, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 40344,
-      "price": 35.27,
-      "change_pct": "+1.83%",
-      "key_topics": [
-        "Skol"
-      ]
-    },
-    {
-      "ticker": "ZS",
-      "name": "Zscaler, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 24054,
-      "price": 302.51,
-      "change_pct": "+14.18%",
-      "key_topics": [
-        "Riskfactors",
-        "Secfilings",
-        "Mergersandacquisitions"
-      ]
-    },
-    {
-      "ticker": "LAES",
-      "name": "SEALSQ Corp",
-      "sentiment_delta": 0.905,
-      "current_sentiment": 0.905,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 95,
-      "tweet_volume": 21052,
-      "price": 3.85,
-      "change_pct": "+27.91%",
-      "key_topics": [
-        "AI",
-        "Squeeze",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "IONQ",
-      "name": "IonQ, Inc.",
-      "sentiment_delta": 0.895,
-      "current_sentiment": 0.895,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 95,
-      "tweet_volume": 62328,
-      "price": 33.71,
-      "change_pct": "+17.09%",
-      "key_topics": [
-        "AI",
-        "Crypto",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "QXL",
-      "name": "Quantum X Labs Inc.",
-      "sentiment_delta": 0.889,
-      "current_sentiment": 0.889,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 1524,
-      "price": 5.64,
-      "change_pct": "+180.60%",
-      "key_topics": [
-        "AI",
-        "Launch",
         "Squeeze"
+      ]
+    },
+    {
+      "ticker": "BYND",
+      "name": "Beyond Meat, Inc.",
+      "sentiment_delta": 0.867,
+      "current_sentiment": 0.867,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 105426,
+      "price": 7.95,
+      "change_pct": "+22.31%",
+      "key_topics": [
+        "Market",
+        "AI",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "EVRL",
+      "name": "Everli Global Holdings",
+      "sentiment_delta": 0.857,
+      "current_sentiment": 0.857,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 464,
+      "price": 1.24,
+      "change_pct": "+170.03%",
+      "key_topics": [
+        "Market",
+        "AI",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "QNT",
+      "name": "Quantinuum Inc.",
+      "sentiment_delta": 0.833,
+      "current_sentiment": 0.833,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 92,
+      "tweet_volume": 4555,
+      "price": 51.52,
+      "change_pct": "-8.25%",
+      "key_topics": [
+        "Market",
+        "Revenue",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "S",
+      "name": "SentinelOne, Inc.",
+      "sentiment_delta": 0.8,
+      "current_sentiment": 0.8,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 90,
+      "tweet_volume": 32783,
+      "price": 31.89,
+      "change_pct": "+19.98%",
+      "key_topics": [
+        "Marketrecon"
       ]
     },
     {
       "ticker": "SNDK",
       "name": "Sandisk Corporation",
-      "sentiment_delta": 0.867,
-      "current_sentiment": 0.867,
+      "sentiment_delta": 0.75,
+      "current_sentiment": 0.75,
       "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 43029,
-      "price": 96.84,
-      "change_pct": "+7.52%",
+      "bullish_pct": 88,
+      "tweet_volume": 43565,
+      "price": 102.46,
+      "change_pct": "+1.33%",
       "key_topics": [
-        "Chips",
-        "Demand"
+        "Market",
+        "AI"
       ]
     },
     {
-      "ticker": "QBTS",
-      "name": "D-Wave Quantum Inc.",
-      "sentiment_delta": 0.692,
-      "current_sentiment": 0.692,
+      "ticker": "WULF",
+      "name": "TeraWulf Inc.",
+      "sentiment_delta": 0.625,
+      "current_sentiment": 0.625,
       "sentiment_label": "Bullish",
-      "bullish_pct": 85,
-      "tweet_volume": 56003,
-      "price": 10.79,
-      "change_pct": "+14.98%",
+      "bullish_pct": 81,
+      "tweet_volume": 32751,
+      "price": 11.03,
+      "change_pct": "-14.50%",
       "key_topics": [
-        "Quantum"
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "OCUL",
+      "name": "Ocular Therapeutix, Inc.",
+      "sentiment_delta": 0.6,
+      "current_sentiment": 0.6,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 80,
+      "tweet_volume": 12279,
+      "price": 5.78,
+      "change_pct": "-9.12%",
+      "key_topics": [
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "BTC",
+      "name": "Grayscale Bitcoin Mini Trust (B",
+      "sentiment_delta": 0.6,
+      "current_sentiment": 0.6,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 80,
+      "tweet_volume": 4890,
+      "price": 21.53,
+      "change_pct": "-7.12%",
+      "key_topics": [
+        "Market",
+        "AI",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "DOCU",
+      "name": "DocuSign, Inc.",
+      "sentiment_delta": 0.5,
+      "current_sentiment": 0.5,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 75,
+      "tweet_volume": 35763,
+      "price": 88.28,
+      "change_pct": "+15.07%",
+      "key_topics": [
+        "Guidance",
+        "AI",
+        "Market"
       ]
     }
   ]

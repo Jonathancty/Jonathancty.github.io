@@ -1,175 +1,176 @@
 {
-  "updated_at": "2026-12-04T21:22:31.742619+00:00",
+  "updated_at": "2026-12-05T21:08:19.456848+00:00",
   "top_trending": {
-    "ticker": "MOD",
-    "name": "Modexus Solutions, Inc.",
+    "ticker": "MGNI",
+    "name": "Magnite, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 3163,
-    "price": 142.59,
-    "change_pct": "-3.66%",
+    "tweet_volume": 12052,
+    "price": 28.86,
+    "change_pct": "+2.56%",
     "key_topics": [
+      "Revenue",
       "Market",
-      "Buyout",
-      "Acquisition"
+      "Crypto"
     ]
   },
   "trending_list": [
     {
-      "ticker": "SOFI",
-      "name": "SoFi Technologies, Inc.",
+      "ticker": "FCNTX",
+      "name": "Fidelity Contra Fund",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 157536,
-      "price": 12.94,
-      "change_pct": "-4.01%",
+      "tweet_volume": 814,
+      "price": 23.84,
+      "change_pct": "-10.44%",
       "key_topics": [
-        "Market",
-        "AI",
-        "Squeeze"
+        "Etfs",
+        "Portfolio"
       ]
     },
     {
-      "ticker": "BYND",
-      "name": "Beyond Meat, Inc.",
+      "ticker": "EPD",
+      "name": "Enterprise Products Partners L.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 10914,
+      "price": 37.26,
+      "change_pct": "+0.98%",
+      "key_topics": [
+        "Revenue",
+        "Market",
+        "Growth"
+      ]
+    },
+    {
+      "ticker": "KHC",
+      "name": "The Kraft Heinz Company",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 16298,
+      "price": 25.54,
+      "change_pct": "+1.96%",
+      "key_topics": [
+        "Ketchup",
+        "Tastes",
+        "Best"
+      ]
+    },
+    {
+      "ticker": "FXAIX",
+      "name": "Fidelity 500 Index Fund",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 688,
+      "price": 254.05,
+      "change_pct": "-1.45%",
+      "key_topics": [
+        "Trump"
+      ]
+    },
+    {
+      "ticker": "VGT",
+      "name": "Vanguard Information Tech ETF",
+      "sentiment_delta": 0.882,
+      "current_sentiment": 0.882,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 94,
+      "tweet_volume": 11450,
+      "price": 105.3,
+      "change_pct": "-3.43%",
+      "key_topics": [
+        "AI",
+        "Earnings",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "QQQI",
+      "name": "NEOS Nasdaq 100 High Income ETF",
       "sentiment_delta": 0.867,
       "current_sentiment": 0.867,
       "sentiment_label": "Bullish",
       "bullish_pct": 93,
-      "tweet_volume": 105426,
-      "price": 7.95,
-      "change_pct": "+22.31%",
+      "tweet_volume": 6294,
+      "price": 49.0,
+      "change_pct": "-2.20%",
       "key_topics": [
-        "Market",
-        "AI",
-        "Squeeze"
-      ]
-    },
-    {
-      "ticker": "EVRL",
-      "name": "Everli Global Holdings",
-      "sentiment_delta": 0.857,
-      "current_sentiment": 0.857,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 464,
-      "price": 1.24,
-      "change_pct": "+170.03%",
-      "key_topics": [
-        "Market",
-        "AI",
-        "Squeeze"
-      ]
-    },
-    {
-      "ticker": "QNT",
-      "name": "Quantinuum Inc.",
-      "sentiment_delta": 0.833,
-      "current_sentiment": 0.833,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 4555,
-      "price": 51.52,
-      "change_pct": "-8.25%",
-      "key_topics": [
-        "Market",
-        "Revenue",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "S",
-      "name": "SentinelOne, Inc.",
-      "sentiment_delta": 0.8,
-      "current_sentiment": 0.8,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 90,
-      "tweet_volume": 32783,
-      "price": 31.89,
-      "change_pct": "+19.98%",
-      "key_topics": [
-        "Marketrecon"
-      ]
-    },
-    {
-      "ticker": "SNDK",
-      "name": "Sandisk Corporation",
-      "sentiment_delta": 0.75,
-      "current_sentiment": 0.75,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 88,
-      "tweet_volume": 43565,
-      "price": 102.46,
-      "change_pct": "+1.33%",
-      "key_topics": [
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "WULF",
-      "name": "TeraWulf Inc.",
-      "sentiment_delta": 0.625,
-      "current_sentiment": 0.625,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 81,
-      "tweet_volume": 32751,
-      "price": 11.03,
-      "change_pct": "-14.50%",
-      "key_topics": [
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "OCUL",
-      "name": "Ocular Therapeutix, Inc.",
-      "sentiment_delta": 0.6,
-      "current_sentiment": 0.6,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 80,
-      "tweet_volume": 12279,
-      "price": 5.78,
-      "change_pct": "-9.12%",
-      "key_topics": [
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "BTC",
-      "name": "Grayscale Bitcoin Mini Trust (B",
-      "sentiment_delta": 0.6,
-      "current_sentiment": 0.6,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 80,
-      "tweet_volume": 4890,
-      "price": 21.53,
-      "change_pct": "-7.12%",
-      "key_topics": [
-        "Market",
-        "AI",
-        "Squeeze"
-      ]
-    },
-    {
-      "ticker": "DOCU",
-      "name": "DocuSign, Inc.",
-      "sentiment_delta": 0.5,
-      "current_sentiment": 0.5,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 75,
-      "tweet_volume": 35763,
-      "price": 88.28,
-      "change_pct": "+15.07%",
-      "key_topics": [
-        "Guidance",
         "AI",
         "Market"
+      ]
+    },
+    {
+      "ticker": "SGOV",
+      "name": "iShares 0-3 Month Treasury Bond",
+      "sentiment_delta": 0.778,
+      "current_sentiment": 0.778,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 89,
+      "tweet_volume": 2263,
+      "price": 100.47,
+      "change_pct": "+0.03%",
+      "key_topics": [
+        "AI",
+        "Earnings",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "MOD",
+      "name": "Modexus Solutions, Inc.",
+      "sentiment_delta": 0.714,
+      "current_sentiment": 0.714,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 86,
+      "tweet_volume": 3228,
+      "price": 142.59,
+      "change_pct": "-3.66%",
+      "key_topics": [
+        "Revenue",
+        "Market",
+        "Trial"
+      ]
+    },
+    {
+      "ticker": "TER",
+      "name": "Teradyne, Inc.",
+      "sentiment_delta": 0.556,
+      "current_sentiment": 0.556,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 78,
+      "tweet_volume": 8616,
+      "price": 235.6,
+      "change_pct": "-7.58%",
+      "key_topics": [
+        "Revenue",
+        "Market",
+        "Trial"
+      ]
+    },
+    {
+      "ticker": "IBIT",
+      "name": "iShares Bitcoin Trust ETF",
+      "sentiment_delta": 0.333,
+      "current_sentiment": 0.333,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 67,
+      "tweet_volume": 20922,
+      "price": 27.55,
+      "change_pct": "-7.15%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "Crypto"
       ]
     }
   ]

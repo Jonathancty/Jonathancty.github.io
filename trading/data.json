@@ -1,176 +1,177 @@
 {
-  "updated_at": "2026-12-05T21:08:19.456848+00:00",
+  "updated_at": "2026-12-06T21:05:13.586468+00:00",
   "top_trending": {
-    "ticker": "MGNI",
-    "name": "Magnite, Inc.",
+    "ticker": "ZIM",
+    "name": "ZIM Integrated Shipping Service",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 12052,
-    "price": 28.86,
-    "change_pct": "+2.56%",
+    "tweet_volume": 15358,
+    "price": 31.27,
+    "change_pct": "+1.53%",
     "key_topics": [
-      "Revenue",
-      "Market",
-      "Crypto"
+      "AI",
+      "Update",
+      "Market"
     ]
   },
   "trending_list": [
     {
-      "ticker": "FCNTX",
-      "name": "Fidelity Contra Fund",
+      "ticker": "EWY",
+      "name": "iShares MSCI South Korea ETF",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 814,
-      "price": 23.84,
-      "change_pct": "-10.44%",
+      "tweet_volume": 3280,
+      "price": 148.08,
+      "change_pct": "-4.58%",
       "key_topics": [
-        "Etfs",
-        "Portfolio"
+        "Southkorea",
+        "Kospi"
       ]
     },
     {
-      "ticker": "EPD",
-      "name": "Enterprise Products Partners L.",
+      "ticker": "HIMX",
+      "name": "Himax Technologies, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 10914,
-      "price": 37.26,
-      "change_pct": "+0.98%",
+      "tweet_volume": 18639,
+      "price": 7.86,
+      "change_pct": "-4.73%",
       "key_topics": [
-        "Revenue",
+        "CEO",
         "Market",
-        "Growth"
+        "Trial"
       ]
     },
     {
-      "ticker": "KHC",
-      "name": "The Kraft Heinz Company",
+      "ticker": "AVAV",
+      "name": "AeroVironment, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 16298,
-      "price": 25.54,
-      "change_pct": "+1.96%",
+      "tweet_volume": 14015,
+      "price": 104.06,
+      "change_pct": "-4.23%",
       "key_topics": [
-        "Ketchup",
-        "Tastes",
-        "Best"
+        "Avav"
       ]
     },
     {
-      "ticker": "FXAIX",
-      "name": "Fidelity 500 Index Fund",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 688,
-      "price": 254.05,
-      "change_pct": "-1.45%",
-      "key_topics": [
-        "Trump"
-      ]
-    },
-    {
-      "ticker": "VGT",
-      "name": "Vanguard Information Tech ETF",
+      "ticker": "SNDK",
+      "name": "Sandisk Corporation",
       "sentiment_delta": 0.882,
       "current_sentiment": 0.882,
       "sentiment_label": "Bullish",
       "bullish_pct": 94,
-      "tweet_volume": 11450,
-      "price": 105.3,
-      "change_pct": "-3.43%",
+      "tweet_volume": 43659,
+      "price": 102.46,
+      "change_pct": "+1.33%",
       "key_topics": [
-        "AI",
-        "Earnings",
-        "Market"
+        "Market",
+        "Price Target",
+        "Demand"
       ]
     },
     {
-      "ticker": "QQQI",
-      "name": "NEOS Nasdaq 100 High Income ETF",
+      "ticker": "SHAZ",
+      "name": "SharonAI Holdings, Inc.",
       "sentiment_delta": 0.867,
       "current_sentiment": 0.867,
       "sentiment_label": "Bullish",
       "bullish_pct": 93,
-      "tweet_volume": 6294,
-      "price": 49.0,
-      "change_pct": "-2.20%",
+      "tweet_volume": 2230,
+      "price": 23.07,
+      "change_pct": "-13.60%",
+      "key_topics": [
+        "Market",
+        "Squeeze",
+        "Demand"
+      ]
+    },
+    {
+      "ticker": "GDXU",
+      "name": "MicroSectors Gold Miners 3X Lev",
+      "sentiment_delta": 0.846,
+      "current_sentiment": 0.846,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 92,
+      "tweet_volume": 2391,
+      "price": 68.34,
+      "change_pct": "+6.15%",
       "key_topics": [
         "AI",
+        "Crypto",
         "Market"
       ]
     },
     {
-      "ticker": "SGOV",
-      "name": "iShares 0-3 Month Treasury Bond",
+      "ticker": "PLUG",
+      "name": "Plug Power, Inc.",
+      "sentiment_delta": 0.789,
+      "current_sentiment": 0.789,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 89,
+      "tweet_volume": 186073,
+      "price": 1.22,
+      "change_pct": "-2.02%",
+      "key_topics": [
+        "Market",
+        "Squeeze",
+        "Launch"
+      ]
+    },
+    {
+      "ticker": "AMKR",
+      "name": "Amkor Technology, Inc.",
       "sentiment_delta": 0.778,
       "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
       "bullish_pct": 89,
-      "tweet_volume": 2263,
-      "price": 100.47,
-      "change_pct": "+0.03%",
+      "tweet_volume": 6574,
+      "price": 33.31,
+      "change_pct": "-8.08%",
       "key_topics": [
-        "AI",
-        "Earnings",
-        "Market"
+        "CEO",
+        "Market",
+        "Chips"
       ]
     },
     {
-      "ticker": "MOD",
-      "name": "Modexus Solutions, Inc.",
-      "sentiment_delta": 0.714,
-      "current_sentiment": 0.714,
+      "ticker": "XRP",
+      "name": "Bitwise XRP ETF",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
       "sentiment_label": "Bullish",
-      "bullish_pct": 86,
-      "tweet_volume": 3228,
-      "price": 142.59,
-      "change_pct": "-3.66%",
+      "bullish_pct": 83,
+      "tweet_volume": 2032,
+      "price": 8.62,
+      "change_pct": "-8.30%",
       "key_topics": [
-        "Revenue",
-        "Market",
-        "Trial"
+        "Pennion",
+        "Xrp",
+        "Ripple"
       ]
     },
     {
-      "ticker": "TER",
-      "name": "Teradyne, Inc.",
-      "sentiment_delta": 0.556,
-      "current_sentiment": 0.556,
+      "ticker": "IREN",
+      "name": "IREN LIMITED",
+      "sentiment_delta": 0.625,
+      "current_sentiment": 0.625,
       "sentiment_label": "Bullish",
-      "bullish_pct": 78,
-      "tweet_volume": 8616,
-      "price": 235.6,
-      "change_pct": "-7.58%",
+      "bullish_pct": 81,
+      "tweet_volume": 56350,
+      "price": 14.48,
+      "change_pct": "-11.17%",
       "key_topics": [
-        "Revenue",
         "Market",
-        "Trial"
-      ]
-    },
-    {
-      "ticker": "IBIT",
-      "name": "iShares Bitcoin Trust ETF",
-      "sentiment_delta": 0.333,
-      "current_sentiment": 0.333,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 67,
-      "tweet_volume": 20922,
-      "price": 27.55,
-      "change_pct": "-7.15%",
-      "key_topics": [
-        "AI",
-        "Market",
-        "Crypto"
+        "Crypto",
+        "Revenue"
       ]
     }
   ]

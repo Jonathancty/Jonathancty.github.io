@@ -1,176 +1,173 @@
 {
-  "updated_at": "2026-12-08T02:47:15.503469+00:00",
+  "updated_at": "2026-12-08T23:54:55.635441+00:00",
   "top_trending": {
-    "ticker": "CELH",
-    "name": "Celsius Holdings, Inc.",
+    "ticker": "BB",
+    "name": "BlackBerry Limited",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 31126,
-    "price": 35.69,
-    "change_pct": "+5.47%",
+    "tweet_volume": 151963,
+    "price": 11.12,
+    "change_pct": "+8.59%",
     "key_topics": [
-      "Revenue",
-      "Market",
-      "Crypto"
+      "Earnings",
+      "AI",
+      "Demand"
     ]
   },
   "trending_list": [
     {
-      "ticker": "SNY",
-      "name": "Sanofi",
+      "ticker": "MOD",
+      "name": "Modexus Solutions, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 6027,
-      "price": 53.92,
-      "change_pct": "+0.28%",
+      "tweet_volume": 3345,
+      "price": 204.57,
+      "change_pct": "+8.20%",
       "key_topics": [
-        "Afrezza",
-        "Technosphere",
-        "Recordrevenues"
+        "AI",
+        "Buyout",
+        "Market"
       ]
     },
     {
-      "ticker": "SQQQ",
-      "name": "ProShares UltraPro Short QQQ",
+      "ticker": "MLYS",
+      "name": "Mineralys Therapeutics, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 43411,
-      "price": 46.92,
-      "change_pct": "+4.87%",
+      "tweet_volume": 958,
+      "price": 13.55,
+      "change_pct": "-5.05%",
       "key_topics": [
-        "Chips",
-        "Market",
+        "Plentyofcashonhand",
+        "Filled"
+      ]
+    },
+    {
+      "ticker": "MGNI",
+      "name": "Magnite, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 12081,
+      "price": 30.91,
+      "change_pct": "+2.18%",
+      "key_topics": [
+        "Earnings",
+        "AI",
         "Update"
       ]
     },
     {
-      "ticker": "NUAI",
-      "name": "New Era Energy & Digital, Inc.",
+      "ticker": "MO",
+      "name": "Altria Group, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 10579,
-      "price": 5.73,
-      "change_pct": "+5.14%",
+      "tweet_volume": 25162,
+      "price": 78.95,
+      "change_pct": "-0.34%",
       "key_topics": [
-        "Update",
+        "Earnings",
+        "Growth",
+        "Crypto"
+      ]
+    },
+    {
+      "ticker": "GLSI",
+      "name": "Greenwich LifeSciences, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 12837,
+      "price": 19.56,
+      "change_pct": "-0.71%",
+      "key_topics": [
+        "FDA",
         "Crypto",
+        "Trial"
+      ]
+    },
+    {
+      "ticker": "AUPH",
+      "name": "Aurinia Pharmaceuticals Inc",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 46391,
+      "price": 14.52,
+      "change_pct": "-0.45%",
+      "key_topics": [
+        "Growth",
+        "Guidance",
         "AI"
       ]
     },
     {
-      "ticker": "MUU",
-      "name": "Direxion Daily MU Bull 2X ETF",
+      "ticker": "CIBR",
+      "name": "First Trust NASDAQ Cybersecurit",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 2386,
-      "price": 11.62,
-      "change_pct": "-13.86%",
+      "tweet_volume": 2994,
+      "price": 112.54,
+      "change_pct": "+4.55%",
       "key_topics": [
-        "Trial",
         "AI",
+        "Update",
+        "Crypto"
+      ]
+    },
+    {
+      "ticker": "CASY",
+      "name": "Caseys General Stores, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 2573,
+      "price": 720.5,
+      "change_pct": "+0.27%",
+      "key_topics": [
         "Earnings"
       ]
     },
     {
-      "ticker": "AGXI",
-      "name": "Ace Green Holdings, Inc. Common Stock",
+      "ticker": "DDOG",
+      "name": "Datadog, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 147,
-      "price": 130.0,
-      "change_pct": "+480.88%",
+      "tweet_volume": 26034,
+      "price": 188.88,
+      "change_pct": "+8.15%",
       "key_topics": [
-        "AI",
-        "Market"
+        "Ddog"
       ]
     },
     {
-      "ticker": "BKV",
-      "name": "BKV Corporation",
-      "sentiment_delta": 0.778,
-      "current_sentiment": 0.778,
+      "ticker": "KTOS",
+      "name": "Kratos Defense & Security Solut",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 89,
-      "tweet_volume": 161,
-      "price": 11.44,
-      "change_pct": "-35.77%",
+      "bullish_pct": 100,
+      "tweet_volume": 22076,
+      "price": 30.47,
+      "change_pct": "+2.73%",
       "key_topics": [
-        "Acquisition",
-        "Revenue",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "BHF",
-      "name": "Brighthouse Financial, Inc.",
-      "sentiment_delta": 0.75,
-      "current_sentiment": 0.75,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 88,
-      "tweet_volume": 587,
-      "price": 35.76,
-      "change_pct": "-18.32%",
-      "key_topics": [
-        "Acquisition",
-        "Market",
-        "Price Target"
-      ]
-    },
-    {
-      "ticker": "JLHL",
-      "name": "Julong Holding Limited",
-      "sentiment_delta": 0.75,
-      "current_sentiment": 0.75,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 88,
-      "tweet_volume": 1076,
-      "price": 9.42,
-      "change_pct": "+122.85%",
-      "key_topics": [
-        "Shortselling",
-        "Smallcaps"
-      ]
-    },
-    {
-      "ticker": "UPS",
-      "name": "United Parcel Service, Inc.",
-      "sentiment_delta": 0.714,
-      "current_sentiment": 0.714,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 86,
-      "tweet_volume": 29568,
-      "price": 116.07,
-      "change_pct": "-2.54%",
-      "key_topics": [
-        "Ups",
-        "Swingtrading",
-        "Livefull"
-      ]
-    },
-    {
-      "ticker": "APLD",
-      "name": "Applied Digital Corporation",
-      "sentiment_delta": 0.692,
-      "current_sentiment": 0.692,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 85,
-      "tweet_volume": 48840,
-      "price": 13.18,
-      "change_pct": "-9.04%",
-      "key_topics": [
-        "Page"
+        "Defence"
       ]
     }
   ]

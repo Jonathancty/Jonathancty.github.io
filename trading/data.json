@@ -1,177 +1,176 @@
 {
-  "updated_at": "2026-12-06T21:05:13.586468+00:00",
+  "updated_at": "2026-12-08T02:47:15.503469+00:00",
   "top_trending": {
-    "ticker": "ZIM",
-    "name": "ZIM Integrated Shipping Service",
+    "ticker": "CELH",
+    "name": "Celsius Holdings, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 15358,
-    "price": 31.27,
-    "change_pct": "+1.53%",
+    "tweet_volume": 31126,
+    "price": 35.69,
+    "change_pct": "+5.47%",
     "key_topics": [
-      "AI",
-      "Update",
-      "Market"
+      "Revenue",
+      "Market",
+      "Crypto"
     ]
   },
   "trending_list": [
     {
-      "ticker": "EWY",
-      "name": "iShares MSCI South Korea ETF",
+      "ticker": "SNY",
+      "name": "Sanofi",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 3280,
-      "price": 148.08,
-      "change_pct": "-4.58%",
+      "tweet_volume": 6027,
+      "price": 53.92,
+      "change_pct": "+0.28%",
       "key_topics": [
-        "Southkorea",
-        "Kospi"
+        "Afrezza",
+        "Technosphere",
+        "Recordrevenues"
       ]
     },
     {
-      "ticker": "HIMX",
-      "name": "Himax Technologies, Inc.",
+      "ticker": "SQQQ",
+      "name": "ProShares UltraPro Short QQQ",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 18639,
-      "price": 7.86,
-      "change_pct": "-4.73%",
+      "tweet_volume": 43411,
+      "price": 46.92,
+      "change_pct": "+4.87%",
       "key_topics": [
-        "CEO",
+        "Chips",
         "Market",
-        "Trial"
+        "Update"
       ]
     },
     {
-      "ticker": "AVAV",
-      "name": "AeroVironment, Inc.",
+      "ticker": "NUAI",
+      "name": "New Era Energy & Digital, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 14015,
-      "price": 104.06,
-      "change_pct": "-4.23%",
+      "tweet_volume": 10579,
+      "price": 5.73,
+      "change_pct": "+5.14%",
       "key_topics": [
-        "Avav"
+        "Update",
+        "Crypto",
+        "AI"
       ]
     },
     {
-      "ticker": "SNDK",
-      "name": "Sandisk Corporation",
-      "sentiment_delta": 0.882,
-      "current_sentiment": 0.882,
+      "ticker": "MUU",
+      "name": "Direxion Daily MU Bull 2X ETF",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 43659,
-      "price": 102.46,
-      "change_pct": "+1.33%",
+      "bullish_pct": 100,
+      "tweet_volume": 2386,
+      "price": 11.62,
+      "change_pct": "-13.86%",
       "key_topics": [
-        "Market",
-        "Price Target",
-        "Demand"
+        "Trial",
+        "AI",
+        "Earnings"
       ]
     },
     {
-      "ticker": "SHAZ",
-      "name": "SharonAI Holdings, Inc.",
-      "sentiment_delta": 0.867,
-      "current_sentiment": 0.867,
+      "ticker": "AGXI",
+      "name": "Ace Green Holdings, Inc. Common Stock",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 2230,
-      "price": 23.07,
-      "change_pct": "-13.60%",
-      "key_topics": [
-        "Market",
-        "Squeeze",
-        "Demand"
-      ]
-    },
-    {
-      "ticker": "GDXU",
-      "name": "MicroSectors Gold Miners 3X Lev",
-      "sentiment_delta": 0.846,
-      "current_sentiment": 0.846,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 2391,
-      "price": 68.34,
-      "change_pct": "+6.15%",
+      "bullish_pct": 100,
+      "tweet_volume": 147,
+      "price": 130.0,
+      "change_pct": "+480.88%",
       "key_topics": [
         "AI",
-        "Crypto",
         "Market"
       ]
     },
     {
-      "ticker": "PLUG",
-      "name": "Plug Power, Inc.",
-      "sentiment_delta": 0.789,
-      "current_sentiment": 0.789,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 89,
-      "tweet_volume": 186073,
-      "price": 1.22,
-      "change_pct": "-2.02%",
-      "key_topics": [
-        "Market",
-        "Squeeze",
-        "Launch"
-      ]
-    },
-    {
-      "ticker": "AMKR",
-      "name": "Amkor Technology, Inc.",
+      "ticker": "BKV",
+      "name": "BKV Corporation",
       "sentiment_delta": 0.778,
       "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
       "bullish_pct": 89,
-      "tweet_volume": 6574,
-      "price": 33.31,
-      "change_pct": "-8.08%",
+      "tweet_volume": 161,
+      "price": 11.44,
+      "change_pct": "-35.77%",
       "key_topics": [
-        "CEO",
-        "Market",
-        "Chips"
+        "Acquisition",
+        "Revenue",
+        "Market"
       ]
     },
     {
-      "ticker": "XRP",
-      "name": "Bitwise XRP ETF",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
+      "ticker": "BHF",
+      "name": "Brighthouse Financial, Inc.",
+      "sentiment_delta": 0.75,
+      "current_sentiment": 0.75,
       "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 2032,
-      "price": 8.62,
-      "change_pct": "-8.30%",
+      "bullish_pct": 88,
+      "tweet_volume": 587,
+      "price": 35.76,
+      "change_pct": "-18.32%",
       "key_topics": [
-        "Pennion",
-        "Xrp",
-        "Ripple"
+        "Acquisition",
+        "Market",
+        "Price Target"
       ]
     },
     {
-      "ticker": "IREN",
-      "name": "IREN LIMITED",
-      "sentiment_delta": 0.625,
-      "current_sentiment": 0.625,
+      "ticker": "JLHL",
+      "name": "Julong Holding Limited",
+      "sentiment_delta": 0.75,
+      "current_sentiment": 0.75,
       "sentiment_label": "Bullish",
-      "bullish_pct": 81,
-      "tweet_volume": 56350,
-      "price": 14.48,
-      "change_pct": "-11.17%",
+      "bullish_pct": 88,
+      "tweet_volume": 1076,
+      "price": 9.42,
+      "change_pct": "+122.85%",
       "key_topics": [
-        "Market",
-        "Crypto",
-        "Revenue"
+        "Shortselling",
+        "Smallcaps"
+      ]
+    },
+    {
+      "ticker": "UPS",
+      "name": "United Parcel Service, Inc.",
+      "sentiment_delta": 0.714,
+      "current_sentiment": 0.714,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 86,
+      "tweet_volume": 29568,
+      "price": 116.07,
+      "change_pct": "-2.54%",
+      "key_topics": [
+        "Ups",
+        "Swingtrading",
+        "Livefull"
+      ]
+    },
+    {
+      "ticker": "APLD",
+      "name": "Applied Digital Corporation",
+      "sentiment_delta": 0.692,
+      "current_sentiment": 0.692,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 85,
+      "tweet_volume": 48840,
+      "price": 13.18,
+      "change_pct": "-9.04%",
+      "key_topics": [
+        "Page"
       ]
     }
   ]

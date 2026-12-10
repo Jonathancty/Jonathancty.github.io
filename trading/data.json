@@ -1,173 +1,176 @@
 {
-  "updated_at": "2026-12-08T23:54:55.635441+00:00",
+  "updated_at": "2026-12-10T03:56:30.736957+00:00",
   "top_trending": {
-    "ticker": "BB",
-    "name": "BlackBerry Limited",
+    "ticker": "CELH",
+    "name": "Celsius Holdings, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 151963,
-    "price": 11.12,
-    "change_pct": "+8.59%",
+    "tweet_volume": 31122,
+    "price": 36.01,
+    "change_pct": "+2.59%",
     "key_topics": [
-      "Earnings",
-      "AI",
-      "Demand"
+      "Squeeze",
+      "AI"
     ]
   },
   "trending_list": [
     {
-      "ticker": "MOD",
-      "name": "Modexus Solutions, Inc.",
+      "ticker": "PRAX",
+      "name": "Praxis Precision Medicines, Inc",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 3345,
-      "price": 204.57,
-      "change_pct": "+8.20%",
+      "tweet_volume": 1931,
+      "price": 373.58,
+      "change_pct": "+0.70%",
       "key_topics": [
+        "Revenue",
         "AI",
-        "Buyout",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "MLYS",
-      "name": "Mineralys Therapeutics, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 958,
-      "price": 13.55,
-      "change_pct": "-5.05%",
-      "key_topics": [
-        "Plentyofcashonhand",
-        "Filled"
-      ]
-    },
-    {
-      "ticker": "MGNI",
-      "name": "Magnite, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 12081,
-      "price": 30.91,
-      "change_pct": "+2.18%",
-      "key_topics": [
-        "Earnings",
-        "AI",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "MO",
-      "name": "Altria Group, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 25162,
-      "price": 78.95,
-      "change_pct": "-0.34%",
-      "key_topics": [
-        "Earnings",
-        "Growth",
-        "Crypto"
-      ]
-    },
-    {
-      "ticker": "GLSI",
-      "name": "Greenwich LifeSciences, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 12837,
-      "price": 19.56,
-      "change_pct": "-0.71%",
-      "key_topics": [
-        "FDA",
-        "Crypto",
-        "Trial"
-      ]
-    },
-    {
-      "ticker": "AUPH",
-      "name": "Aurinia Pharmaceuticals Inc",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 46391,
-      "price": 14.52,
-      "change_pct": "-0.45%",
-      "key_topics": [
-        "Growth",
-        "Guidance",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "CIBR",
-      "name": "First Trust NASDAQ Cybersecurit",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2994,
-      "price": 112.54,
-      "change_pct": "+4.55%",
-      "key_topics": [
-        "AI",
-        "Update",
-        "Crypto"
-      ]
-    },
-    {
-      "ticker": "CASY",
-      "name": "Caseys General Stores, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2573,
-      "price": 720.5,
-      "change_pct": "+0.27%",
-      "key_topics": [
         "Earnings"
       ]
     },
     {
-      "ticker": "DDOG",
-      "name": "Datadog, Inc.",
+      "ticker": "FRVO",
+      "name": "Fervo Energy Company",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 26034,
-      "price": 188.88,
-      "change_pct": "+8.15%",
+      "tweet_volume": 2171,
+      "price": 12.83,
+      "change_pct": "+12.35%",
       "key_topics": [
-        "Ddog"
+        "Revenue",
+        "AI",
+        "Earnings"
       ]
     },
     {
-      "ticker": "KTOS",
-      "name": "Kratos Defense & Security Solut",
+      "ticker": "PATH",
+      "name": "UiPath, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 22076,
-      "price": 30.47,
-      "change_pct": "+2.73%",
+      "tweet_volume": 33270,
+      "price": 9.79,
+      "change_pct": "-5.41%",
       "key_topics": [
-        "Defence"
+        "Revenue",
+        "AI",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "TQQQ",
+      "name": "ProShares UltraPro QQQ",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 45447,
+      "price": 49.12,
+      "change_pct": "+1.93%",
+      "key_topics": [
+        "Market",
+        "CEO",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "CRCL",
+      "name": "Circle Internet Group, Inc.",
+      "sentiment_delta": 0.882,
+      "current_sentiment": 0.882,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 94,
+      "tweet_volume": 23309,
+      "price": 48.78,
+      "change_pct": "+5.08%",
+      "key_topics": [
+        "Crypto",
+        "AI",
+        "CEO"
+      ]
+    },
+    {
+      "ticker": "WEN",
+      "name": "Wendy's Company (The)",
+      "sentiment_delta": 0.882,
+      "current_sentiment": 0.882,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 94,
+      "tweet_volume": 15939,
+      "price": 9.37,
+      "change_pct": "+0.97%",
+      "key_topics": [
+        "69billions"
+      ]
+    },
+    {
+      "ticker": "TECL",
+      "name": "Direxion Daily Technology Bull ",
+      "sentiment_delta": 0.882,
+      "current_sentiment": 0.882,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 94,
+      "tweet_volume": 5010,
+      "price": 111.54,
+      "change_pct": "+2.41%",
+      "key_topics": [
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "UEC",
+      "name": "Uranium Energy Corp.",
+      "sentiment_delta": 0.875,
+      "current_sentiment": 0.875,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 94,
+      "tweet_volume": 19247,
+      "price": 6.0,
+      "change_pct": "-0.50%",
+      "key_topics": [
+        "Uec",
+        "Uranium",
+        "Nuclear"
+      ]
+    },
+    {
+      "ticker": "SYM",
+      "name": "Symbotic Inc.",
+      "sentiment_delta": 0.857,
+      "current_sentiment": 0.857,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 11424,
+      "price": 35.59,
+      "change_pct": "-2.63%",
+      "key_topics": [
+        "Market",
+        "Trial",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "RDW",
+      "name": "Redwire Corporation",
+      "sentiment_delta": 0.8,
+      "current_sentiment": 0.8,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 90,
+      "tweet_volume": 24157,
+      "price": 6.89,
+      "change_pct": "+2.99%",
+      "key_topics": [
+        "Revenue",
+        "AI",
+        "Earnings"
       ]
     }
   ]

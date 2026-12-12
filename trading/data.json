@@ -1,172 +1,176 @@
 {
-  "updated_at": "2026-12-11T06:23:41.707657+00:00",
+  "updated_at": "2026-12-12T06:21:18.431920+00:00",
   "top_trending": {
-    "ticker": "HIMX",
-    "name": "Himax Technologies, Inc.",
+    "ticker": "ALM",
+    "name": "Almonty Industries Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 18636,
-    "price": 7.26,
-    "change_pct": "-4.97%",
+    "tweet_volume": 1422,
+    "price": 7.21,
+    "change_pct": "-0.83%",
     "key_topics": [
-      "Update",
       "Market",
-      "Acquisition"
+      "CEO",
+      "Demand"
     ]
   },
   "trending_list": [
     {
-      "ticker": "VKTX",
-      "name": "Viking Therapeutics, Inc.",
+      "ticker": "SBUX",
+      "name": "Starbucks Corporation",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 40716,
-      "price": 40.39,
-      "change_pct": "+15.57%",
+      "tweet_volume": 118424,
+      "price": 102.76,
+      "change_pct": "-1.37%",
       "key_topics": [
-        "Skol"
+        "Sleep"
       ]
     },
     {
-      "ticker": "NIO",
-      "name": "NIO Inc.",
-      "sentiment_delta": 0.867,
-      "current_sentiment": 0.867,
+      "ticker": "LUNR",
+      "name": "Intuitive Machines, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 387470,
-      "price": 2.48,
-      "change_pct": "+7.36%",
+      "bullish_pct": 100,
+      "tweet_volume": 39364,
+      "price": 9.41,
+      "change_pct": "-4.66%",
       "key_topics": [
-        "Chips",
+        "Earnings",
+        "Growth",
+        "Revenue"
+      ]
+    },
+    {
+      "ticker": "NVAX",
+      "name": "Novavax, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 108124,
+      "price": 7.45,
+      "change_pct": "-2.04%",
+      "key_topics": [
+        "FDA",
+        "Trial",
         "AI"
       ]
     },
     {
-      "ticker": "BMY",
-      "name": "Bristol-Myers Squibb Company",
-      "sentiment_delta": 0.857,
-      "current_sentiment": 0.857,
+      "ticker": "AAOI",
+      "name": "Applied Optoelectronics, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 36386,
-      "price": 61.0,
-      "change_pct": "-2.17%",
+      "bullish_pct": 100,
+      "tweet_volume": 27689,
+      "price": 34.99,
+      "change_pct": "+1.54%",
       "key_topics": [
-        "138"
+        "Revenue",
+        "Demand",
+        "Trial"
       ]
     },
     {
-      "ticker": "BB",
-      "name": "BlackBerry Limited",
-      "sentiment_delta": 0.846,
-      "current_sentiment": 0.846,
+      "ticker": "VST",
+      "name": "Vistra Corp.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 18872,
+      "price": 125.45,
+      "change_pct": "-4.69%",
+      "key_topics": [
+        "Market",
+        "Price Target",
+        "Demand"
+      ]
+    },
+    {
+      "ticker": "CEG",
+      "name": "Constellation Energy Corporatio",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 13061,
+      "price": 225.93,
+      "change_pct": "-3.10%",
+      "key_topics": [
+        "Price Target",
+        "Earnings",
+        "Revenue"
+      ]
+    },
+    {
+      "ticker": "AGLT",
+      "name": "Agility Robotics, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 15097,
+      "price": 10.41,
+      "change_pct": "+14.07%",
+      "key_topics": [
+        "Dlti",
+        "Scroll_comments"
+      ]
+    },
+    {
+      "ticker": "PENG",
+      "name": "Penguin Solutions, Inc.",
+      "sentiment_delta": 0.833,
+      "current_sentiment": 0.833,
       "sentiment_label": "Bullish",
       "bullish_pct": 92,
-      "tweet_volume": 152014,
-      "price": 10.59,
-      "change_pct": "-1.21%",
+      "tweet_volume": 4764,
+      "price": 35.86,
+      "change_pct": "-8.07%",
       "key_topics": [
-        "Certicom",
-        "Quantumsecurity"
-      ]
-    },
-    {
-      "ticker": "IBB",
-      "name": "iShares Biotechnology ETF",
-      "sentiment_delta": 0.75,
-      "current_sentiment": 0.75,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 88,
-      "tweet_volume": 23815,
-      "price": 219.05,
-      "change_pct": "-2.79%",
-      "key_topics": [
-        "Highflyers",
-        "Advancingpipeline",
-        "Growingrevenues"
-      ]
-    },
-    {
-      "ticker": "GLXY",
-      "name": "Galaxy Digital Inc.",
-      "sentiment_delta": 0.714,
-      "current_sentiment": 0.714,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 86,
-      "tweet_volume": 18864,
-      "price": 9.97,
-      "change_pct": "-7.60%",
-      "key_topics": [
-        "Crypto",
-        "Market",
-        "CEO"
-      ]
-    },
-    {
-      "ticker": "BIRK",
-      "name": "Birkenstock Holding plc",
-      "sentiment_delta": 0.714,
-      "current_sentiment": 0.714,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 86,
-      "tweet_volume": 1112,
-      "price": 25.01,
-      "change_pct": "-23.05%",
-      "key_topics": [
-        "Birk"
-      ]
-    },
-    {
-      "ticker": "CRDO",
-      "name": "Credo Technology Group Holding ",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 15023,
-      "price": 86.78,
-      "change_pct": "-7.92%",
-      "key_topics": [
+        "Chips",
         "Earnings",
-        "AI",
-        "Market"
+        "Demand"
       ]
     },
     {
-      "ticker": "PL",
-      "name": "Planet Labs PBC",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
+      "ticker": "QBTS",
+      "name": "D-Wave Quantum Inc.",
+      "sentiment_delta": 0.778,
+      "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 16621,
-      "price": 12.36,
-      "change_pct": "+4.57%",
+      "bullish_pct": 89,
+      "tweet_volume": 56205,
+      "price": 8.64,
+      "change_pct": "-6.49%",
       "key_topics": [
-        "Guidance",
-        "Update",
-        "Market"
+        "Billiondollarclub",
+        "Quantum"
       ]
     },
     {
-      "ticker": "SKYD",
-      "name": "Skydance Corporation",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
+      "ticker": "RIVN",
+      "name": "Rivian Automotive, Inc.",
+      "sentiment_delta": 0.778,
+      "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 27405,
-      "price": 6.93,
-      "change_pct": "+7.44%",
+      "bullish_pct": 89,
+      "tweet_volume": 88657,
+      "price": 11.98,
+      "change_pct": "+8.81%",
       "key_topics": [
         "Market",
         "CEO",
-        "AI"
+        "Earnings"
       ]
     }
   ]

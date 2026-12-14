@@ -1,179 +1,176 @@
 {
-  "updated_at": "2026-12-13T05:02:24.612932+00:00",
+  "updated_at": "2026-12-14T04:07:51.402793+00:00",
   "top_trending": {
-    "ticker": "OMER",
-    "name": "Omeros Corporation",
+    "ticker": "IBB",
+    "name": "iShares Biotechnology ETF",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 11869,
-    "price": 14.79,
-    "change_pct": "+2.07%",
+    "tweet_volume": 23821,
+    "price": 218.49,
+    "change_pct": "-0.26%",
     "key_topics": [
-      "Market",
-      "Update",
-      "AI"
+      "News",
+      "Ntrb",
+      "Nutriband"
     ]
   },
   "trending_list": [
     {
-      "ticker": "RGTI",
-      "name": "Rigetti Computing, Inc.",
+      "ticker": "STRL",
+      "name": "Sterling Infrastructure, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 52610,
-      "price": 10.27,
-      "change_pct": "-3.66%",
+      "tweet_volume": 3659,
+      "price": 286.42,
+      "change_pct": "+4.30%",
       "key_topics": [
+        "Price Target",
         "Market",
-        "Crypto",
-        "Update"
+        "Earnings"
       ]
     },
     {
-      "ticker": "JBL",
-      "name": "Jabil Inc.",
+      "ticker": "TRLV",
+      "name": "Trulieve Cannabis Corp. Subordi",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 3818,
-      "price": 233.01,
-      "change_pct": "+0.84%",
+      "tweet_volume": 7844,
+      "price": 9.2,
+      "change_pct": "+5.38%",
       "key_topics": [
-        "AI",
-        "Trial",
-        "Guidance"
+        "Trlv"
       ]
     },
     {
-      "ticker": "IEP",
-      "name": "Icahn Enterprises L.P. - Deposi",
+      "ticker": "XLK",
+      "name": "State Street Technology Select ",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 6748,
-      "price": 3.22,
-      "change_pct": "+16.67%",
+      "tweet_volume": 12105,
+      "price": 156.07,
+      "change_pct": "+1.21%",
       "key_topics": [
-        "AI",
-        "Trial",
-        "Revenue"
+        "Tech"
       ]
     },
     {
-      "ticker": "GLW",
-      "name": "Corning Incorporated",
+      "ticker": "COHR",
+      "name": "Coherent Corp.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 16561,
-      "price": 101.88,
-      "change_pct": "+0.83%",
+      "tweet_volume": 12339,
+      "price": 255.83,
+      "change_pct": "+6.96%",
       "key_topics": [
-        "AI",
-        "CEO",
+        "Revenue",
+        "Market",
         "Demand"
       ]
     },
     {
-      "ticker": "TTD",
-      "name": "The Trade Desk, Inc.",
-      "sentiment_delta": 0.818,
-      "current_sentiment": 0.818,
+      "ticker": "RKLB",
+      "name": "Rocket Lab Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 91,
-      "tweet_volume": 49326,
-      "price": 14.87,
-      "change_pct": "+2.27%",
+      "bullish_pct": 100,
+      "tweet_volume": 70443,
+      "price": 55.84,
+      "change_pct": "-1.46%",
       "key_topics": [
+        "Revenue",
         "Market",
-        "Update",
         "AI"
       ]
     },
     {
-      "ticker": "QBTS",
-      "name": "D-Wave Quantum Inc.",
+      "ticker": "DUOL",
+      "name": "Duolingo, Inc.",
+      "sentiment_delta": 0.846,
+      "current_sentiment": 0.846,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 92,
+      "tweet_volume": 9559,
+      "price": 166.38,
+      "change_pct": "+5.58%",
+      "key_topics": [
+        "Revenue",
+        "Price Target",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "MRVL",
+      "name": "Marvell Technology, Inc.",
       "sentiment_delta": 0.8,
       "current_sentiment": 0.8,
       "sentiment_label": "Bullish",
       "bullish_pct": 90,
-      "tweet_volume": 56208,
-      "price": 8.64,
-      "change_pct": "-6.49%",
+      "tweet_volume": 56828,
+      "price": 148.86,
+      "change_pct": "+2.54%",
       "key_topics": [
-        "Billiondollarclub",
-        "Quantum"
+        "Elliottwave",
+        "Trading",
+        "Highfrequency"
       ]
     },
     {
-      "ticker": "AAL",
-      "name": "American Airlines Group, Inc.",
+      "ticker": "SLS",
+      "name": "SELLAS Life Sciences Group, Inc",
+      "sentiment_delta": 0.789,
+      "current_sentiment": 0.789,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 89,
+      "tweet_volume": 65689,
+      "price": 16.56,
+      "change_pct": "-1.25%",
+      "key_topics": [
+        "CEO",
+        "Trial",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "XLV",
+      "name": "State Street Health Care Select",
       "sentiment_delta": 0.778,
       "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
       "bullish_pct": 89,
-      "tweet_volume": 109848,
-      "price": 12.92,
-      "change_pct": "+9.31%",
+      "tweet_volume": 8650,
+      "price": 179.46,
+      "change_pct": "-0.10%",
       "key_topics": [
-        "Update",
-        "AI",
-        "Demand"
+        "Elliottwave",
+        "Bluebox",
+        "Xlv"
       ]
     },
     {
-      "ticker": "SCHD",
-      "name": "Schwab US Dividend Equity ETF",
-      "sentiment_delta": 0.667,
-      "current_sentiment": 0.667,
+      "ticker": "RBLX",
+      "name": "Roblox Corporation",
+      "sentiment_delta": 0.778,
+      "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
-      "bullish_pct": 83,
-      "tweet_volume": 25255,
-      "price": 34.02,
-      "change_pct": "-0.96%",
+      "bullish_pct": 89,
+      "tweet_volume": 66209,
+      "price": 71.58,
+      "change_pct": "+2.76%",
       "key_topics": [
+        "CEO",
         "Market",
-        "Chips",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "GDX",
-      "name": "VanEck Gold Miners ETF",
-      "sentiment_delta": 0.636,
-      "current_sentiment": 0.636,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 82,
-      "tweet_volume": 30726,
-      "price": 78.86,
-      "change_pct": "+0.47%",
-      "key_topics": [
-        "Update",
-        "AI",
-        "Trial"
-      ]
-    },
-    {
-      "ticker": "KORU",
-      "name": "Direxion Daily South Korea Bull",
-      "sentiment_delta": 0.6,
-      "current_sentiment": 0.6,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 80,
-      "tweet_volume": 3948,
-      "price": 6.64,
-      "change_pct": "-1.78%",
-      "key_topics": [
-        "Update",
-        "AI",
-        "CEO"
+        "Earnings"
       ]
     }
   ]

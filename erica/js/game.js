@@ -5,6 +5,9 @@ import { drawGirl } from './girl.js';
 import { makeJoystick } from './joystick.js';
 import { placeItems, drawIce, drawItem, LINES } from './items.js';
 import { sfx } from './audio.js';
+import { makeNight, drawBreath, drawSparkles } from './lantern.js';
+import { makeTrail } from './trail.js';
+import { quality } from './quality.js';
 
 const SPEED = 3.3;   // tiles per second
 const BODY = .27;    // half her width, in tiles
@@ -17,7 +20,8 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
   const stick = makeJoystick(root, root.querySelector('.stick'), root.querySelector('.knob'));
   const state = { running: false };
   let art, maze, girl, found, seen, items, atDoor, sliding, stepped, frame = 0, last = 0, t = 0;
-  let vw = 0, vh = 0, tile = 60, dpr = 1, vignette;
+  let vw = 0, vh = 0, tile = 60, dpr = 1, still = 0;
+  const night = makeNight(), trail = makeTrail();
 
   const blocks = (it) => !it.gone && !it.leaving && (it.type === 'reindeer' || it.type === 'snowman');
   const blocker = (x, y) => items.find((it) => it.x === x && it.y === y && blocks(it));
@@ -36,7 +40,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
     maze = makeMaze(saved?.seed);
     items = placeItems(maze, memoryCount());
     for (const it of items) it.gone = Array.isArray(saved?.gone) && saved.gone.includes(it.id);
-    sliding = null; stepped = 0;
+    sliding = null; stepped = 0; still = 0; trail.clear();
     girl = { x: maze.start.x + .5, y: maze.start.y + .5, dir: 'down', walk: 0, moving: false };
     if (saved && saved.seed === maze.seed && fits(saved.x, saved.y)) { girl.x = saved.x; girl.y = saved.y; }
     found = saved ? [...saved.found] : [false, false, false]; atDoor = -1;
@@ -95,6 +99,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
       it.wait = Math.max(0, it.wait - dt); it.wobble = Math.max(0, it.wobble - dt * 2);
       if (it.leaving) { it.leaving += dt / 1.1; if (it.leaving >= 1) { it.leaving = 0; it.gone = true; } }
     }
+    trail.step(dt);
     const icy = items.some((it) => it.type === 'ice' && it.x === Math.floor(girl.x) && it.y === Math.floor(girl.y));
     if (!icy) sliding = null;
     else if (!sliding && Math.hypot(input.x, input.y) > .3) {
@@ -114,6 +119,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
     }
     const power = Math.hypot(input.x, input.y);
     girl.moving = power > 0;
+    still = girl.moving || sliding?.on ? 0 : still + dt;
     if (girl.moving) {
       if (Math.floor(girl.walk / Math.PI) !== stepped) { stepped = Math.floor(girl.walk / Math.PI); sfx('step'); }
       tip.hidden = true;
@@ -121,6 +127,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
       girl.walk += dt * 11 * Math.max(.5, power);
       move('x', input.x * SPEED * dt);
       move('y', input.y * SPEED * dt);
+      trail.walk(girl.x, girl.y, girl.dir, icy);
       uncover();
     }
     const memory = items.find((it) => it.type === 'memory' && !it.gone && Math.hypot(it.x + .5 - girl.x, it.y + .5 - girl.y) < .55);
@@ -142,7 +149,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
 
   function resize(force) {
     const w = root.clientWidth, h = root.clientHeight;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const ratio = Math.min(devicePixelRatio || 1, quality.light ? 1.25 : 2);
     if (!maze || !w || (!force && w === vw && h === vh && ratio === dpr)) return;
     vw = w; vh = h; dpr = ratio;
     tile = Math.round(Math.min(84, Math.max(46, Math.min(vw / 6.2, vh / 8))));
@@ -150,10 +157,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
     map.width = (W * 5 + 8) * dpr; map.height = (H * 5 + 8) * dpr; // 4px margin for the door dots
     map.style.width = `${W * 5 + 8}px`; map.style.height = `${H * 5 + 8}px`;
     art = makeArt(maze, tile, dpr);
-    vignette = ctx.createRadialGradient(0, 0, tile * 1.6, 0, 0, Math.max(vw, vh) * .75);
-    vignette.addColorStop(0, 'rgba(255,205,130,.10)');
-    vignette.addColorStop(.35, 'rgba(26,32,84,.12)');
-    vignette.addColorStop(1, 'rgba(16,22,62,.72)');
+    night.resize(vw, vh);
   }
 
   function camera() {
@@ -178,6 +182,10 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       if (!art.isWall(x, y)) art.floor(ctx, x, y, ...at(x, y));
     }
+    trail.draw(ctx, ox, oy, size);
+    drawSparkles(ctx, { x: girl.x, y: girl.y, size, t, at, open: (x, y) => !art.isWall(x, y) });
+    const glows = []; // lights in the dark, in screen pixels
+    const glow = (sx, sy, r, power) => glows.push({ x: sx / dpr, y: sy / dpr, r: r * tile, power });
     for (const it of items) {
       if (it.type !== 'ice') continue;
       const [ix, iy] = at(it.x, it.y);
@@ -187,25 +195,31 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
     for (let y = y0; y <= y1; y++) {
       for (let x = x0; x <= x1; x++) {
         if (art.outside(x, y)) art.pine(ctx, x, y, ...at(x, y));
-        else if (art.isWall(x, y)) art.wall(ctx, x, y, ...at(x, y));
+        else if (art.isWall(x, y)) {
+          const [sx, sy] = at(x, y), on = seen[y][x];
+          art.wall(ctx, x, y, sx, sy); art.bulbs(ctx, x, y, sx, sy, on, t);
+          if (on && art.hasBulbs(x, y)) glow(sx + size / 2, sy + size * .8, .85, .62);
+        }
       }
-      maze.exits.forEach((e, i) => { if (e.y === y) drawDoor(i, e, at); });
+      maze.exits.forEach((e, i) => { if (e.y !== y) return; drawDoor(i, e, at); const [sx, sy] = at(e.x + .5, e.y + .2); glow(sx, sy, found[i] ? 1.2 : 1.9, found[i] ? .6 : .95); });
       for (const it of items) {
         if (it.y !== y || it.gone || it.type === 'ice') continue;
         const [ix, iy] = at(it.x + .5, it.y + .68);
+        glow(ix, iy - size * .35, it.type === 'memory' ? 1.25 : .9, it.type === 'memory' ? .9 : .4);
         ctx.save(); ctx.translate(ix, iy); ctx.scale(size / 108, size / 108); drawItem(ctx, it, t); ctx.restore();
       }
       if (y === girlRow) {
         ctx.save();
         ctx.translate(girl.x * size - ox, (girl.y + .24) * size - oy);
         ctx.scale(size / 92, size / 92);
-        drawGirl(ctx, { ...girl, t });
+        drawGirl(ctx, { ...girl, t, lantern: true });
+        const puff = (still % 3.5) / 1.5; // her breath in the cold
+        if (still > 3.5 && puff < 1 && girl.dir !== 'up') drawBreath(ctx, puff, { left: -1, right: 1 }[girl.dir] ?? 0);
         ctx.restore();
       }
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.translate(girl.x * tile - cam.x, girl.y * tile - cam.y);
-    ctx.fillStyle = vignette; ctx.fillRect(-vw * 2, -vh * 2, vw * 4, vh * 4);
+    night.draw(ctx, { x: girl.x * tile - cam.x, y: girl.y * tile - cam.y, tile, t, glows });
     drawMap();
   }
   function drawDoor(i, e, at) {
@@ -238,6 +252,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
 
   function loop(now) {
     if (!state.running) return;
+    quality.frame((now - last) / 1000);
     const dt = Math.min((now - last) / 1000, .05);
     last = now;
     resize();

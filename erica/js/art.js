@@ -65,13 +65,26 @@ export function makeArt(maze, tile, dpr) {
         c.fillStyle = fill; c.beginPath();
         c.ellipse(34 + v * 9, 8 + dy, 27, 15, 0, 0, 7); c.ellipse(60 - v * 5, 22 + dy, 20, 11, 0, 0, 7); c.fill();
       }
-      // A couple of fairy-light bulbs on the front
-      if (!s && v < 2) for (let i = 0; i < 2; i++) {
-        const bx = 28 + i * 44, colour = BULBS[(v * 2 + i) % BULBS.length];
-        c.save(); c.shadowColor = colour; c.shadowBlur = px * .12; c.fillStyle = colour;
-        c.beginPath(); c.ellipse(bx, 84, 6, 8, 0, 0, 7); c.fill(); c.restore();
-      }
     }), sx, sy);
+  }
+
+  // Fairy lights along the front of a hedge. They are off until she has been near.
+  const hasBulbs = (x, y) => !outside(x, y) && isWall(x, y) && !isWall(x, y + 1) && dice(x, y) < 3;
+  function bulbs(ctx, x, y, sx, sy, on, t) {
+    if (!hasBulbs(x, y)) return;
+    const v = dice(x, y);
+    if (on) ctx.globalAlpha = .86 + Math.sin(t * 2.4 + x * 1.7 + y * 2.9) * .14;
+    put(ctx, sprite(`b${v}${on}`, (c) => {
+      c.strokeStyle = '#17362f'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 74); c.quadraticCurveTo(25, 88, 50, 74); c.quadraticCurveTo(75, 88, 100, 74); c.stroke();
+      [[14, 80], [36, 81], [64, 81], [86, 80]].forEach(([bx, by], i) => {
+        const colour = on ? BULBS[(v + i) % BULBS.length] : '#48685f';
+        c.save(); if (on) { c.shadowColor = colour; c.shadowBlur = px * .2; }
+        c.fillStyle = colour; c.beginPath(); c.ellipse(bx, by + 4, 5.5, 7.5, 0, 0, 7); c.fill();
+        if (on) { c.fill(); c.shadowBlur = 0; c.fillStyle = '#fffbe8'; c.beginPath(); c.ellipse(bx - 1, by + 2, 2, 3, 0, 0, 7); c.fill(); }
+        c.restore();
+      });
+    }), sx, sy);
+    ctx.globalAlpha = 1;
   }
 
   // Snowy pines fill the world beyond the maze.
@@ -97,7 +110,7 @@ export function makeArt(maze, tile, dpr) {
     ctx.restore();
   }
 
-  return { isWall, outside, floor, wall, pine, door, forest: C.forest };
+  return { isWall, outside, floor, wall, bulbs, hasBulbs, pine, door, forest: C.forest };
 }
 
 export function star(c, x, y, r, fill) {

@@ -1,5 +1,7 @@
 // Draws the chibi girl. Change LOOK to restyle her. Feet stand at (0, 0) and she is
 // about 100 units tall, so callers scale to whatever size they need.
+import { drawLantern } from './lantern.js';
+
 const LOOK = {
   hair: '#1f1a20', hairShine: '#453c48', hairTip: '#5a3a30', skin: '#fbdcc2', blush: '#f2a08f',
   eye: '#2a1c1e', brow: '#5c4743', lip: '#d4736f',
@@ -16,7 +18,8 @@ function box(c, x, y, w, h, r, fill) {
 function shape(c, fill, draw) { c.fillStyle = fill; c.beginPath(); draw(c); c.closePath(); c.fill(); }
 
 // dir: 'down' | 'up' | 'left' | 'right'. walk: step phase in radians. t: seconds, for blinking.
-export function drawGirl(c, { dir, walk, moving, t }) {
+// lantern: true when she carries it.
+export function drawGirl(c, { dir, walk, moving, t, lantern = false }) {
   const swing = moving ? Math.sin(walk) : 0;
   const bob = moving ? Math.abs(Math.cos(walk)) * 3 : Math.sin(t * 2.2) * .8;
   const side = dir === 'left' || dir === 'right';
@@ -52,6 +55,13 @@ export function drawGirl(c, { dir, walk, moving, t }) {
   if (dir === 'down') { ellipse(c, 0, -27, 2.2, 2.2, LOOK.trim); ellipse(c, 0, -19, 2.2, 2.2, LOOK.trim); }
   if (side) { ellipse(c, 1 - swing * 8, -27, 7, 11, LOOK.coatDark, swing * .5); ellipse(c, 1 - swing * 11, -18, 5, 4.5, LOOK.trim); }
   else { ellipse(c, -22, -19 + arm, 5, 4.5, LOOK.trim); ellipse(c, 22, -19 - arm, 5, 4.5, LOOK.trim); }
+
+  if (lantern) {
+    // Held out in front when she walks sideways, otherwise at her side
+    const x = side ? 25 : dir === 'down' ? -25 : 25, y = side ? -26 : -18 + (dir === 'down' ? arm : -arm);
+    if (side) { c.strokeStyle = LOOK.coatDark; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(4, -33); c.lineTo(20, -28); c.stroke(); ellipse(c, 23, -27, 5, 4.5, LOOK.trim); }
+    c.save(); c.translate(x, y); drawLantern(c, t); c.restore();
+  }
 
   // Scarf
   box(c, -17, -48, 34, 10, 5, LOOK.scarf);

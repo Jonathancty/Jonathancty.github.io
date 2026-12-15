@@ -1,176 +1,180 @@
 {
-  "updated_at": "2026-12-14T04:07:51.402793+00:00",
+  "updated_at": "2026-12-15T10:33:34.681036+00:00",
   "top_trending": {
-    "ticker": "IBB",
-    "name": "iShares Biotechnology ETF",
+    "ticker": "U",
+    "name": "Unity Software Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 23821,
-    "price": 218.49,
-    "change_pct": "-0.26%",
+    "tweet_volume": 37355,
+    "price": 49.65,
+    "change_pct": "-5.77%",
     "key_topics": [
-      "News",
-      "Ntrb",
-      "Nutriband"
+      "AI",
+      "Buyout",
+      "Market"
     ]
   },
   "trending_list": [
     {
-      "ticker": "STRL",
-      "name": "Sterling Infrastructure, Inc.",
+      "ticker": "IMMX",
+      "name": "Immix Biopharma, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 3659,
-      "price": 286.42,
-      "change_pct": "+4.30%",
+      "tweet_volume": 4748,
+      "price": 6.6,
+      "change_pct": "-6.78%",
       "key_topics": [
-        "Price Target",
-        "Market",
-        "Earnings"
+        "Guidance",
+        "Trial",
+        "Update"
+      ]
+    },
+    {
+      "ticker": "CCL",
+      "name": "Carnival Corporation Ltd.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 89381,
+      "price": 28.42,
+      "change_pct": "-3.53%",
+      "key_topics": [
+        "Earnings",
+        "Update",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "VKTX",
+      "name": "Viking Therapeutics, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 40893,
+      "price": 39.69,
+      "change_pct": "+4.04%",
+      "key_topics": [
+        "Buyout",
+        "Acquisition",
+        "Update"
+      ]
+    },
+    {
+      "ticker": "NCLH",
+      "name": "Norwegian Cruise Line Holdings ",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 39620,
+      "price": 18.19,
+      "change_pct": "-4.71%",
+      "key_topics": [
+        "Guidance",
+        "Earnings",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "KODK",
+      "name": "Eastman Kodak Company",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 37362,
+      "price": 9.17,
+      "change_pct": "+11.42%",
+      "key_topics": [
+        "AI",
+        "Squeeze",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "SNOW",
+      "name": "Snowflake Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 59599,
+      "price": 278.1,
+      "change_pct": "+4.94%",
+      "key_topics": [
+        "Chips",
+        "Trial",
+        "Price Target"
+      ]
+    },
+    {
+      "ticker": "ABCL",
+      "name": "AbCellera Biologics Inc.",
+      "sentiment_delta": 0.9,
+      "current_sentiment": 0.9,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 95,
+      "tweet_volume": 9863,
+      "price": 10.82,
+      "change_pct": "+2.85%",
+      "key_topics": [
+        "Biotech",
+        "Drugdiscovery",
+        "Smallcapstocks"
       ]
     },
     {
       "ticker": "TRLV",
       "name": "Trulieve Cannabis Corp. Subordi",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "sentiment_delta": 0.882,
+      "current_sentiment": 0.882,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 7844,
-      "price": 9.2,
-      "change_pct": "+5.38%",
+      "bullish_pct": 94,
+      "tweet_volume": 7853,
+      "price": 10.29,
+      "change_pct": "+11.85%",
       "key_topics": [
-        "Trlv"
-      ]
-    },
-    {
-      "ticker": "XLK",
-      "name": "State Street Technology Select ",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 12105,
-      "price": 156.07,
-      "change_pct": "+1.21%",
-      "key_topics": [
-        "Tech"
-      ]
-    },
-    {
-      "ticker": "COHR",
-      "name": "Coherent Corp.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 12339,
-      "price": 255.83,
-      "change_pct": "+6.96%",
-      "key_topics": [
-        "Revenue",
-        "Market",
-        "Demand"
-      ]
-    },
-    {
-      "ticker": "RKLB",
-      "name": "Rocket Lab Corporation",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 70443,
-      "price": 55.84,
-      "change_pct": "-1.46%",
-      "key_topics": [
-        "Revenue",
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "DUOL",
-      "name": "Duolingo, Inc.",
-      "sentiment_delta": 0.846,
-      "current_sentiment": 0.846,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 9559,
-      "price": 166.38,
-      "change_pct": "+5.58%",
-      "key_topics": [
-        "Revenue",
-        "Price Target",
+        "Guidance",
+        "AI",
         "Market"
       ]
     },
     {
-      "ticker": "MRVL",
-      "name": "Marvell Technology, Inc.",
+      "ticker": "TDOC",
+      "name": "Teladoc Health, Inc.",
+      "sentiment_delta": 0.875,
+      "current_sentiment": 0.875,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 94,
+      "tweet_volume": 40153,
+      "price": 7.53,
+      "change_pct": "-1.18%",
+      "key_topics": [
+        "Buyout",
+        "AI",
+        "Revenue"
+      ]
+    },
+    {
+      "ticker": "ASTS",
+      "name": "AST SpaceMobile, Inc.",
       "sentiment_delta": 0.8,
       "current_sentiment": 0.8,
       "sentiment_label": "Bullish",
       "bullish_pct": 90,
-      "tweet_volume": 56828,
-      "price": 148.86,
-      "change_pct": "+2.54%",
+      "tweet_volume": 72876,
+      "price": 23.43,
+      "change_pct": "-2.01%",
       "key_topics": [
-        "Elliottwave",
-        "Trading",
-        "Highfrequency"
-      ]
-    },
-    {
-      "ticker": "SLS",
-      "name": "SELLAS Life Sciences Group, Inc",
-      "sentiment_delta": 0.789,
-      "current_sentiment": 0.789,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 89,
-      "tweet_volume": 65689,
-      "price": 16.56,
-      "change_pct": "-1.25%",
-      "key_topics": [
-        "CEO",
-        "Trial",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "XLV",
-      "name": "State Street Health Care Select",
-      "sentiment_delta": 0.778,
-      "current_sentiment": 0.778,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 89,
-      "tweet_volume": 8650,
-      "price": 179.46,
-      "change_pct": "-0.10%",
-      "key_topics": [
-        "Elliottwave",
-        "Bluebox",
-        "Xlv"
-      ]
-    },
-    {
-      "ticker": "RBLX",
-      "name": "Roblox Corporation",
-      "sentiment_delta": 0.778,
-      "current_sentiment": 0.778,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 89,
-      "tweet_volume": 66209,
-      "price": 71.58,
-      "change_pct": "+2.76%",
-      "key_topics": [
-        "CEO",
-        "Market",
-        "Earnings"
+        "Crypto",
+        "Update",
+        "AI"
       ]
     }
   ]

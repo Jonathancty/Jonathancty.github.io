@@ -1,4 +1,6 @@
 // A full-screen animated canvas: frame loop, tweens and confetti.
+import { quality } from './quality.js';
+
 const CONFETTI = ['#e0505a', '#f2b544', '#5b8fe0', '#58a673', '#ff9fc6', '#fff6ee'];
 
 // paint(ctx, { w, h, t }) draws one frame.
@@ -7,8 +9,9 @@ export function makeStage(root, paint) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let run = 0, last = 0, t = 0, w = 0, h = 0, tweens = [], bits = [];
 
+  const ratio = () => Math.min(devicePixelRatio || 1, quality.light ? 1.25 : 2);
   function measure() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = ratio();
     w = root.clientWidth; h = root.clientHeight;
     const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
@@ -17,6 +20,7 @@ export function makeStage(root, paint) {
 
   function frame(id, now) {
     if (id !== run) return; // stopped, or restarted since
+    quality.frame((now - last) / 1000);
     const dt = Math.min(Math.max(0, now - last) / 1000, .05);
     last = now; t += dt;
     for (const tw of [...tweens]) {
@@ -43,6 +47,8 @@ export function makeStage(root, paint) {
   return {
     calm, tween,
     pause: (seconds) => tween(seconds, () => {}),
+    get t() { return t; },
+    get dpr() { return ratio(); },
     get w() { return w; },
     get h() { return h; },
     // Call once the screen is visible.

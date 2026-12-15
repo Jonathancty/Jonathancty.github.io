@@ -156,10 +156,15 @@ const SOUNDS = {
   key: () => chime(['E5', 'G5', 'C6', 'E6'], .08),
   sparkle: () => chime(['G5', 'B5', 'D6', 'G6'], .07, .25),
   magic: () => chime(['C5', 'E5', 'G5', 'C6', 'E6', 'G6'], .08),
+  // One chime as the light climbs the tree: the higher the light, the higher the note
+  rise: (level) => { const n = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6', 'G6']; chime([n[Math.min(8, Math.round(level * 8))]], 0, .3); },
+  firework: () => { tone('sine', 500, 1500, .35, .05); tone('sine', 130, 45, .5, .3, .4); hiss(900, .5, .22, .4); hiss(5200, .7, .07, .55); },
+  glass: () => { chime(['E6', 'B6', 'E7'], .05, .2); tone('sine', 2637, 2600, 1.1, .04); },
+  swirl: () => { hiss(1100, .9, .12); hiss(2600, 1.1, .08, .15); chime(['G6', 'E6', 'C6'], .12, .1); },
   fanfare: () => { chime(['C5', 'C5', 'C5', 'E5', 'G5', 'C6'], .13, .4); chime(['C4', 'G4', 'C5'], .39, .35); hiss(5000, 1, .08, .6); },
 };
-export function sfx(name) {
-  if (ctx && ctx.state === 'running' && !muted) SOUNDS[name]();
+export function sfx(name, arg) {
+  if (ctx && ctx.state === 'running' && !muted) SOUNDS[name](arg);
 }
 
 export const isMuted = () => muted;

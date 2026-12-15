@@ -5,7 +5,8 @@ import { makeGame } from './game.js';
 import { music, sfx, isMuted, setMuted } from './audio.js';
 import { makeQuestion, keySvg } from './question.js';
 import { makeWheel } from './wheel.js';
-import { makeGift, makeEnding } from './gift.js';
+import { makeGift } from './gift.js';
+import { makeEnding } from './ending.js';
 import { makeTree } from './tree.js';
 import { loadProgress, saveProgress, saveStage, myBox, myAlbum, addToAlbum, clearProgress, rememberWord, recallWord, forgetWord } from './progress.js';
 
@@ -198,12 +199,12 @@ async function toGift(already) {
   toTree(false);
 }
 
-async function toTree(skipWalk) {
+async function toTree(revisit) {
   const all = content.memories ?? [];
   show('tree');
-  await tree.play(all, myAlbum().filter((i) => i < all.length), (m) => openPhoto(m, 'Back to the tree'), skipWalk);
+  const picture = await tree.play(all, myAlbum().filter((i) => i < all.length), (m) => openPhoto(m, 'Back to the tree'), revisit);
   show('ending');
-  ending.show(myBox() ?? 0, content.ending);
+  ending.show(picture, content.ending, { quick: revisit });
 }
 
 function playMaze(saved) {

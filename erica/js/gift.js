@@ -1,8 +1,7 @@
-// Opening the present, and the closing message.
+// Opening the present.
 import { makeStage } from './stage.js';
 import { sfx } from './audio.js';
 import { drawBox } from './box.js';
-import { drawCouple } from './partner.js';
 
 // On a sideways phone the card is on the left, so the picture moves to the right.
 const middle = (w, h) => (h < 500 && w > h * 1.2 ? w * .75 : w / 2);
@@ -79,32 +78,5 @@ export function makeGift(root) {
       }
       return reveal(gift);
     },
-  };
-}
-
-export function makeEnding(root) {
-  const title = root.querySelector('h1'), text = root.querySelector('.lead');
-  const stage = makeStage(root, draw);
-  let box = 0;
-
-  function draw(ctx, { w, h, t }) {
-    const k = Math.min(w / 375, h / 700) * 1.35, x = middle(w, h), y = h * .95;
-    stage.place(x - 92 * k, y, k * .8, () => drawBox(ctx, box, { lid: 1 }));
-    stage.place(x + 36 * k, y - Math.abs(Math.sin(t * 4)) * 6 * k, k, () => drawCouple(ctx, { dir: 'down', walk: 0, moving: false, t }));
-  }
-
-  return {
-    show(which, ending) {
-      box = which;
-      title.textContent = ending.title; text.textContent = ending.text;
-      stage.start();
-      (async () => {
-        for (let i = 0; i < 5; i++) {
-          stage.burst(stage.w * (.2 + Math.random() * .6), stage.h * (.15 + Math.random() * .3), 45, 380);
-          await stage.pause(.9);
-        }
-      })();
-    },
-    stop: () => stage.stop(),
   };
 }

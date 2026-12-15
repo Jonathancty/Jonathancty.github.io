@@ -93,6 +93,10 @@ def main():
     info = info_cache.refresh(cache_path(cfg, "info.json"), list(pre.index), cfg)
     sources["classification"] = {"source": "Yahoo Finance industry field (cached up to 30 days)",
                                  "as_of": now.date().isoformat()}
+    class_warning = info_cache.coverage_warning(info, list(pre.index))
+    if class_warning:
+        warnings.append(class_warning)
+        print(class_warning)
     ser = lambda k: pd.Series({t: (info.get(t) or {}).get(k) for t in pre.index})
     industries, sectors = ser("industry"), ser("sector")
     market_caps = pd.to_numeric(ser("marketCap"), errors="coerce")

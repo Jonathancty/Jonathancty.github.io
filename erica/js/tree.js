@@ -1,5 +1,5 @@
-// Someone is waiting for her. After a snowball fight she cannot win, they walk hand in hand to the memory tree, where every
-// photo she found hangs as an ornament.
+// Someone is waiting for her. After a snowball fight she cannot win, they walk hand in hand to the memory tree. She holds
+// her finger down to light it, and every photo she found hangs as an ornament.
 import { makeStage } from './stage.js';
 import { drawGirl } from './girl.js';
 import { drawPartner, drawCouple } from './partner.js';
@@ -7,14 +7,19 @@ import { drawBall, drawSnowOn, drawSnowErica, drawBubble } from './snowfight.js'
 import { star } from './art.js';
 import { rng } from './maze.js';
 import { sfx } from './audio.js';
+import { makeHold } from './hold.js';
+import { drawAurora, makeFireworks } from './sky.js';
+import { quality } from './quality.js';
 
 // Where photos hang: across the tree (-.5 to .5) and down it (0 to 1).
 const SLOTS = {
   5: [[0, .27], [-.13, .45], [.14, .49], [-.2, .67], [.2, .7]],
   8: [[0, .23], [-.1, .42], [.13, .46], [-.18, .62], [.07, .66], [-.27, .77], [.27, .77], [.02, .8]],
 };
+const SPARKS = ['#ff5d6c', '#ffc93c', '#4fd1ff', '#ff7ad1', '#7dff9b', '#b98cff', '#ffa14a'];
 const GAP = 62, APART = 108, THROWS = 6;
 const BULBS = ['#ff6b6b', '#ffcf70', '#8fc7ff', '#ff9fc6', '#fff3b0'];
+const blend = (a, b, p) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * p)).join()})`;
 const FAR = Array.from({ length: 40 }, (_, i) => { const r = rng(i + 400); return { x: r(), y: r(), s: r() }; });
 
 export function makeTree(root) {
@@ -23,7 +28,8 @@ export function makeTree(root) {
   const stage = makeStage(root, draw);
   let gx = 0, px = 0, coupleX = 0, hop = 0, snow = 0, frozen = false, laugh = 0, pull = 0, fighting = false, nextThrow = 0, hers = 0, his = 0, balls = [], puffs = [], before = 0;
   let k = 1, scroll = 1, together = false, walk = 0, moving = false, dir = 'down', hold = 0, lit = 0, shining = 0, heart = 0, waiting = 'left';
-  let press = null, count = 5, size = 60;
+  let press = null, count = 5, size = 60, lighting = null, aurora = 0, idle = 0;
+  const fireworks = makeFireworks();
 
   function layout() {
     const { w, h } = stage, sideways = h < 500 && w > h * 1.2;
@@ -36,22 +42,43 @@ export function makeTree(root) {
   }
 
   function draw(ctx, { w, h, t }) {
-    const L = layout(), shift = scroll * L.travel;
+    const L = layout(), dt = Math.min(.05, Math.max(0, t - before));
+    before = t;
+    if (lighting) climb(dt);
+    fireworks.step(dt);
+    paintScene(ctx, L, { left: 0, right: w, top: 0, bottom: h }, t);
+    people(ctx, L, { w, h, t, dt });
+  }
+
+  // The sky, the hills and the tree. view may reach past the screen, for the picture in the snow globe.
+  function paintScene(ctx, L, view, t) {
+    const { w, h } = L, shift = scroll * L.travel, wide = w * 1.2;
     const sky = ctx.createLinearGradient(0, 0, 0, h);
     sky.addColorStop(0, '#0f1c40'); sky.addColorStop(.55, '#34427c'); sky.addColorStop(.85, '#a77b9c');
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
-    for (const s of FAR) {
+    ctx.fillStyle = sky; ctx.fillRect(view.left, view.top, view.right - view.left, view.bottom - view.top);
+    for (let col = Math.floor(view.left / wide); col * wide < view.right; col++) for (const s of FAR) {
       ctx.globalAlpha = .35 + Math.sin(t * 2 + s.s * 30) * .3 + .2; ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc((s.x * w * 1.2 + shift * .03) % (w * 1.2), s.y * h * .5, 1 + s.s * 1.4, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(col * wide + (s.x * wide + shift * .03) % wide, s.y * h * .5, 1 + s.s * 1.4, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    drawAurora(ctx, { w, h, t, level: aurora, still: stage.calm || quality.light, left: view.left, right: view.right });
+    fireworks.draw(ctx);
     // Hills and pines drift past at different speeds
-    hill(ctx, w, h, L.base - 70 * k, 34 * k, 260 * k, shift * .25, '#6f78b4');
-    pines(ctx, w, L.base - 34 * k, shift * .45, 150 * k, .75 * k, '#2f4f72');
-    hill(ctx, w, h, L.base - 26 * k, 14 * k, 330 * k, shift * .6, '#b9bce0');
-    pines(ctx, w, L.base - 6 * k, shift * .8, 310 * k, 1.15 * k, '#2c5f5c');
-    hill(ctx, w, h, L.base - 4 * k, 5 * k, 420 * k, shift, '#f7f2f0');
-    tree(ctx, L, L.mid + shift, t);
+    hill(ctx, view, L.base - 70 * k, 34 * k, 260 * k, shift * .25, '#6f78b4');
+    pines(ctx, view, L.base - 34 * k, shift * .45, 150 * k, .75 * k, '#2f4f72');
+    hill(ctx, view, L.base - 26 * k, 14 * k, 330 * k, shift * .6, '#b9bce0');
+    pines(ctx, view, L.base - 6 * k, shift * .8, 310 * k, 1.15 * k, '#2c5f5c');
+    hill(ctx, view, L.base - 4 * k, 5 * k, 420 * k, shift, '#f7f2f0');
+    if (aurora > 0) { // the snow picks up the colour of the sky
+      const tint = ctx.createLinearGradient(0, L.base - 80 * k, 0, view.bottom);
+      tint.addColorStop(0, 'rgba(110,255,205,0)'); tint.addColorStop(.5, `rgba(110,255,205,${.2 * aurora})`); tint.addColorStop(1, `rgba(150,130,255,${.14 * aurora})`);
+      ctx.fillStyle = tint; ctx.fillRect(view.left, L.base - 80 * k, view.right - view.left, view.bottom - L.base + 80 * k);
+    }
+    tree(ctx, L, L.mid + shift, t, view);
+  }
+
+  function people(ctx, L, { w, h, t, dt }) {
+    const shift = scroll * L.travel;
 
     // Footprints they leave in the snow
     ctx.fillStyle = 'rgba(120,128,180,.35)';
@@ -77,7 +104,7 @@ export function makeTree(root) {
         stage.place(bx, L.feet - 122 * k, k * Math.min(1, laugh * 5), () => drawBubble(ctx, 'HAHAHA! 😂', t));
       }
     }
-    snowballs(ctx, L, t);
+    snowballs(ctx, L, dt);
     if (heart > 0) {
       ctx.globalAlpha = Math.min(1, (1 - heart) * 3);
       stage.place(L.mid, L.feet - (118 + heart * 46) * k, k * (.6 + Math.min(1, heart * 5) * .5), () => {
@@ -96,9 +123,7 @@ export function makeTree(root) {
   }
 
   // Snowballs in the air, and the puffs where they land.
-  function snowballs(ctx, L, t) {
-    const dt = Math.min(.05, Math.max(0, t - before));
-    before = t;
+  function snowballs(ctx, L, dt) {
     hers = Math.max(0, hers - dt * 3); his = Math.max(0, his - dt * 3); nextThrow = Math.max(0, nextThrow - dt);
     for (const b of balls) {
       b.age += dt;
@@ -183,26 +208,26 @@ export function makeTree(root) {
     await steps(1.2, (p) => { coupleX = start * (1 - p); });
   }
 
-  function hill(ctx, w, h, y, bump, wave, shift, fill) {
-    ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(0, h);
-    for (let x = 0; x <= w + 12; x += 12) ctx.lineTo(x, y + Math.sin((x - shift) / wave * Math.PI * 2) * bump);
-    ctx.lineTo(w + 12, h); ctx.fill();
+  function hill(ctx, { left, right, bottom }, y, bump, wave, shift, fill) {
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(left, bottom);
+    for (let x = left; x <= right + 12; x += 12) ctx.lineTo(x, y + Math.sin((x - shift) / wave * Math.PI * 2) * bump);
+    ctx.lineTo(right + 12, bottom); ctx.fill();
   }
-  function pines(ctx, w, y, shift, gap, s, fill) {
-    const first = Math.floor(-shift / gap) - 1;
-    for (let i = first; i * gap + shift < w + gap; i++) {
+  function pines(ctx, { left, right }, y, shift, gap, s, fill) {
+    const first = Math.floor((left - shift) / gap) - 1;
+    for (let i = first; i * gap + shift < right + gap; i++) {
       const r = rng(i + 9000), scale = s * (.8 + r() * .5), x = i * gap + shift + r() * gap * .5;
-      stage.place(x, y, scale, () => {
-        ctx.fillStyle = fill;
-        for (const [a, half] of [[0, 34], [-24, 27], [-48, 19]]) { ctx.beginPath(); ctx.moveTo(0, a - 46); ctx.lineTo(half, a); ctx.lineTo(-half, a); ctx.fill(); }
-        ctx.fillStyle = '#fff6ee'; ctx.beginPath(); ctx.moveTo(0, -94); ctx.lineTo(9, -74); ctx.lineTo(0, -78); ctx.lineTo(-9, -74); ctx.fill();
-      });
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.fillStyle = fill;
+      for (const [a, half] of [[0, 34], [-24, 27], [-48, 19]]) { ctx.beginPath(); ctx.moveTo(0, a - 46); ctx.lineTo(half, a); ctx.lineTo(-half, a); ctx.fill(); }
+      ctx.fillStyle = '#fff6ee'; ctx.beginPath(); ctx.moveTo(0, -94); ctx.lineTo(9, -74); ctx.lineTo(0, -78); ctx.lineTo(-9, -74); ctx.fill();
+      ctx.restore();
     }
   }
 
-  function tree(ctx, L, x, t) {
+  function tree(ctx, L, x, t, view) {
     const { top, treeH: th, treeW: tw } = L;
-    if (x - tw > L.w || x + tw < 0) return;
+    if (x - tw > view.right || x + tw < view.left) return;
     ctx.save(); ctx.translate(x, top);
     const glow = ctx.createRadialGradient(0, th * .55, 10, 0, th * .55, th * .8);
     glow.addColorStop(0, `rgba(255,214,130,${.5 * lit})`); glow.addColorStop(1, 'rgba(255,214,130,0)');
@@ -212,23 +237,34 @@ export function makeTree(root) {
     const tiers = [[.55, .95, .5], [.34, .75, .41], [.16, .54, .31], [.0, .34, .2]];
     tiers.forEach(([a, b, half], i) => {
       const hw = half * tw;
-      ctx.fillStyle = ['#22584f', '#296459', '#317063', '#3b7d6e'][i];
+      ctx.fillStyle = blend([[18, 46, 58], [21, 52, 64], [25, 59, 70], [30, 67, 77]][i], [[34, 88, 79], [41, 100, 89], [49, 112, 99], [59, 125, 110]][i], lit);
       ctx.beginPath(); ctx.moveTo(0, a * th); ctx.quadraticCurveTo(hw * .45, (a + (b - a) * .65) * th, hw, b * th);
       for (let n = 0; n < 5; n++) { const x1 = hw - hw * 2 * (n + 1) / 5; ctx.quadraticCurveTo(x1 + hw * .2, (b + .035) * th, x1, b * th); }
       ctx.quadraticCurveTo(-hw * .45, (a + (b - a) * .65) * th, 0, a * th); ctx.fill();
       // Snow resting along the edge
       ctx.strokeStyle = 'rgba(255,250,245,.8)'; ctx.lineWidth = th * .009; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-hw * .92, (b - .012) * th); ctx.quadraticCurveTo(-hw * .55, (b + .022) * th, -hw * .3, (b + .005) * th); ctx.stroke();
-      // Lights come on from the bottom up
-      for (let n = 0; n < 8; n++) {
-        const u = n / 7 * 2 - 1, ly = (b - .06 - (1 - u * u) * -.02) * th, on = lit * 4.2 > i + .2;
+      // Lights come on one by one, from the bottom up
+      for (let n = 0; n < 13; n++) {
+        // Five along the middle of each branch, eight along its edge
+        const low = n < 8, m = low ? n : n - 8, u = low ? m / 7 * 2 - 1 : m / 2 - 1;
+        const lx = u * hw * (low ? .76 : .4), ly = (low ? b - .06 + (1 - u * u) * .02 : b - .145 + (1 - u * u) * .018) * th;
+        const order = low ? (i % 2 ? 7 - m : m) : 8 + (i % 2 ? m : 4 - m), on = lit * 52 >= i * 13 + order + 1;
         const colour = BULBS[(n + i) % BULBS.length];
-        ctx.globalAlpha = on ? .65 + Math.sin(t * 3 + n * 2 + i) * .35 : .3;
-        if (on) { ctx.fillStyle = `${colour}55`; ctx.beginPath(); ctx.arc(u * hw * .76, ly, th * .017, 0, 7); ctx.fill(); }
-        ctx.fillStyle = on ? colour : '#173d37'; ctx.beginPath(); ctx.arc(u * hw * .76, ly, th * .008, 0, 7); ctx.fill();
+        if (on) {
+          ctx.globalAlpha = .7 + Math.sin(t * 3 + n * 2 + i) * .3;
+          ctx.fillStyle = `${colour}33`; ctx.beginPath(); ctx.arc(lx, ly, th * .026, 0, 7); ctx.fill();
+          ctx.fillStyle = `${colour}66`; ctx.beginPath(); ctx.arc(lx, ly, th * .016, 0, 7); ctx.fill();
+        } else ctx.globalAlpha = .5;
+        ctx.fillStyle = on ? colour : '#0d2730'; ctx.beginPath(); ctx.arc(lx, ly, th * .0085, 0, 7); ctx.fill();
         ctx.globalAlpha = 1;
       }
     });
+    if (lit > 0 && lit < 1) { // the light on its way up
+      const y = th * (.95 - lit * .9), climbing = ctx.createRadialGradient(0, y, 2, 0, y, th * .2);
+      climbing.addColorStop(0, 'rgba(255,240,180,.75)'); climbing.addColorStop(1, 'rgba(255,220,140,0)');
+      ctx.fillStyle = climbing; ctx.fillRect(-th * .25, y - th * .2, th * .5, th * .4);
+    }
     if (shining > 0) {
       const g = ctx.createRadialGradient(0, 0, 2, 0, 0, th * .26);
       g.addColorStop(0, `rgba(255,236,160,${.9 * shining})`); g.addColorStop(1, 'rgba(255,236,160,0)');
@@ -236,6 +272,61 @@ export function makeTree(root) {
     }
     star(ctx, 0, 0, th * (.052 + shining * .012 * (1 + Math.sin(t * 4) * .3)), shining > 0 ? '#ffdf6b' : '#8f8a78');
     ctx.restore();
+  }
+
+  // Holding her finger down, on the tree or the button, sends the light up the branches.
+  function climb(dt) {
+    const was = lit;
+    lit = lighting.step(dt);
+    if (Math.floor(lit * 8) > Math.floor(was * 8)) sfx('rise', lit);
+    idle = lighting.pressed ? 0 : idle + dt;
+    button.classList.toggle('nudge', idle > 6);
+    if (lighting.done) { const p = press; press = null; p?.(); }
+  }
+  const holdOn = (e) => { if (lighting && e.isPrimary !== false) lighting.press(); };
+  const letGo = () => lighting?.release();
+  for (const el of [button, root.querySelector('canvas')]) el.addEventListener('pointerdown', holdOn);
+  for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, letGo);
+  document.addEventListener('visibilitychange', letGo);
+  root.addEventListener('contextmenu', (e) => { if (lighting) e.preventDefault(); });
+
+  async function lightUp() {
+    title.textContent = 'Light up our tree'; text.textContent = '';
+    button.textContent = 'Hold to light the tree'; button.hidden = false;
+    root.classList.add('holding');
+    lighting = makeHold(); idle = 0;
+    await new Promise((resolve) => { press = resolve; });
+    lighting = null; lit = 1;
+    root.classList.remove('holding'); button.classList.remove('nudge'); button.hidden = true;
+  }
+
+  async function celebrate() {
+    const L = layout(), side = [-.36, .34, -.2, .4, -.42, .22, 0], high = [.2, .12, .02, .3, .06, -.04, -.1];
+    for (let i = 0; i < side.length; i++) {
+      fireworks.launch(L.mid + side[i] * L.area, Math.max(L.h * .06, L.top + high[i] * L.treeH), SPARKS[i], () => sfx('firework'));
+      await stage.pause(.5);
+    }
+    await stage.pause(1.5);
+  }
+
+  // The lit scene as one big picture, for the snow globe. Round the tree, and wide enough to fill the screen.
+  function picture() {
+    const L = layout(), cy = L.h / 2, r = Math.hypot(Math.max(L.mid, L.w - L.mid), cy);
+    const side = Math.round(Math.min(1400, r * 2 * stage.dpr)), canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+    canvas.width = canvas.height = side;
+    ctx.scale(side / (r * 2), side / (r * 2)); ctx.translate(r - L.mid, r - cy);
+    paintScene(ctx, L, { left: L.mid - r, right: L.mid + r, top: cy - r, bottom: cy + r }, stage.t);
+    const slots = SLOTS[count > 5 ? 8 : 5];
+    [...hang.children].forEach((b, i) => {
+      const x = L.mid + slots[i][0] * L.treeW, y = L.top + slots[i][1] * L.treeH, img = b.querySelector('img'), R = size / 2;
+      ctx.fillStyle = b.classList.contains('lost') ? '#51668a' : '#f2b544'; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
+      if (!img?.naturalWidth) return;
+      const s = Math.min(img.naturalWidth, img.naturalHeight), d = (R - 3) * 2;
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, R - 3, 0, 7); ctx.clip();
+      ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, x - d / 2, y - d / 2, d, d); ctx.restore();
+    });
+    // feet and focus: how far below the middle the couple stand, and where the tree's middle is
+    return { canvas, r, x: L.mid, y: cy, k, gap: GAP, feet: L.feet - cy, focus: (L.top + L.feet) / 2 - cy, tall: L.feet - L.top };
   }
 
   function placeOrnaments() {
@@ -249,7 +340,11 @@ export function makeTree(root) {
     });
   }
   addEventListener('resize', () => { if (stage.w) requestAnimationFrame(placeOrnaments); });
-  button.addEventListener('click', () => { throwBack(); const p = press; press = null; p?.(); });
+  button.addEventListener('click', (e) => {
+    // A keyboard or screen reader has no finger to hold, so each press adds a little
+    if (lighting) { if (e.detail === 0) { lighting.press(); lighting.release(); } return; }
+    throwBack(); const p = press; press = null; p?.();
+  });
 
   async function steps(seconds, fn) {
     moving = true;
@@ -263,15 +358,17 @@ export function makeTree(root) {
   }
 
   return {
-    // memories: all photos. found: which she has. Resolves when she goes on.
-    async play(memories, found, openPhoto, skipWalk) {
+    // memories: all photos. found: which she has. revisit: straight to the tree.
+    // Resolves when she goes on, with the picture for the snow globe.
+    async play(memories, found, openPhoto, revisit) {
       count = memories.length; press = null;
       const all = count > 0 && found.length === count;
       button.hidden = true; hang.replaceChildren(); hang.hidden = true;
       gx = -2000; px = GAP / 2; coupleX = 0; hop = 0; snow = 0; frozen = false; laugh = 0; pull = 0; fighting = false; nextThrow = 0; hers = 0; his = 0; balls = []; puffs = [];
       together = false; walk = 0; hold = 0; lit = 0; shining = 0; heart = 0; scroll = 1; dir = 'right'; waiting = 'left';
       stage.start();
-      if (skipWalk) { together = true; hold = 1; scroll = 0; } else {
+      lighting = null; aurora = 0; fireworks.clear(); root.classList.remove('holding');
+      if (revisit) { together = true; hold = 1; scroll = 0; } else {
         title.textContent = 'Someone was waiting for you…'; text.textContent = '';
         await stage.pause(.5);
         const enter = -(layout().mid / k + 60);
@@ -286,9 +383,10 @@ export function makeTree(root) {
       }
       dir = 'up';
       await stage.pause(.4);
+      if (!revisit) await lightUp();
       title.textContent = 'Our memory tree'; text.textContent = '';
       sfx('magic');
-      await stage.tween(1.8, (p) => { lit = p; });
+      if (revisit) await stage.tween(1.5, (p) => { lit = p; });
 
       hang.hidden = false;
       for (let i = 0; i < count; i++) {
@@ -312,13 +410,18 @@ export function makeTree(root) {
         stage.burst(L.mid, L.top, 100, 420);
         await stage.tween(.8, (p) => { shining = p; });
       }
+      const glow = stage.tween(1.5, (p) => { aurora = p; });
+      if (!revisit && !stage.calm) await celebrate();
+      await glow;
       text.textContent = !count ? 'Merry Christmas from both of us'
-        : all ? 'You found them all, so the star shines for you!' : `You found ${found.length} of ${count}. Tap one to see it!`;
-      await stage.pause(.6);
+        : all ? 'You found them all, so the star shines for you!' : !found.length ? 'Your photos are still hiding in the maze!' : `You found ${found.length} of ${count}. Tap one to see it!`;
+      await stage.pause(.4);
       dir = 'down'; // they turn round and smile
       button.textContent = 'Read my note'; button.hidden = false;
       await new Promise((resolve) => { press = resolve; });
-      stage.stop();
+      const scene = picture();
+      stage.stop(); hang.hidden = true;
+      return scene;
     },
   };
 }

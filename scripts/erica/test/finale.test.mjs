@@ -43,3 +43,13 @@ test('never more than 160 sparks', () => {
   for (let i = 0; i < 80; i++) { f.step(.05); most = Math.max(most, f.count); }
   assert.ok(most > 20 && most <= 160, String(most));
 });
+test('a phone held at a steady 30 frames a second (Low Power Mode) is not slow', () => {
+  const q = makeQuality({});
+  for (let i = 0; i < 300; i++) q.frame(1 / 30 + (i % 3 - 1) * .0005);
+  assert.ok(!q.light);
+});
+test('a phone stuttering around 30 is slow', () => {
+  const q = makeQuality({});
+  for (let i = 0; i < 300; i++) q.frame(i % 2 ? .05 : .0167);
+  assert.ok(q.light);
+});

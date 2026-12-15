@@ -47,6 +47,7 @@ export function makeStage(root, paint) {
   return {
     calm, tween,
     pause: (seconds) => tween(seconds, () => {}),
+    get t() { return t; },
     get dpr() { return ratio(); },
     get w() { return w; },
     get h() { return h; },

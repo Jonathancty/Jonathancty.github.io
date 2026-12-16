@@ -43,7 +43,7 @@ export function makeWipe(canvas) {
       const swap = () => {
         if (changed) return;
         changed = true;
-        try { change(); at = spot(to); } catch (e) { finish(); reject(e); }
+        try { change(); at = spot(to); } catch (e) { reject(e); finish(); }
       };
       const finish = () => { if (over) return; over = true; clearTimeout(late); swap(); busy = false; canvas.hidden = true; resolve(true); };
       // If the phone stops drawing (screen off, another app), still get there

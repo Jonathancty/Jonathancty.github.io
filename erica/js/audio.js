@@ -169,7 +169,7 @@ const SOUNDS = {
     g.gain.setValueAtTime(.001, at); g.gain.linearRampToValueAtTime(.4, at + .7); g.gain.setValueAtTime(.4, at + seconds - .6); g.gain.linearRampToValueAtTime(.001, at + seconds);
     s.connect(f).connect(g).connect(master); s.start(at); s.stop(at + seconds);
     const beats = []; // da-dum, da-dum
-    for (let b = .5; b < seconds - .5; b += .62) beats.push(setTimeout(() => { if (!muted) { hiss(420, .08, .16); hiss(340, .08, .13, .13); } }, b * 1000));
+    for (let b = .5; b < seconds - .5; b += .62) beats.push(setTimeout(() => { if (!muted && ctx.state === 'running') { hiss(420, .08, .16); hiss(340, .08, .13, .13); } }, b * 1000));
     return () => { beats.forEach(clearTimeout); g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, .08); s.stop(ctx.currentTime + .5); };
   },
   fanfare: () => { chime(['C5', 'C5', 'C5', 'E5', 'G5', 'C6'], .13, .4); chime(['C4', 'G4', 'C5'], .39, .35); hiss(5000, 1, .08, .6); },

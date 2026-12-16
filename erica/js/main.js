@@ -205,10 +205,13 @@ async function toWheel(how) {
   toGift(false, 'snow');
 }
 
+// Once she has read the note, the way back to it is short.
+const sawNote = () => loadProgress()?.stage === 'note';
+
 async function toGift(already, how) {
   const box = myBox() ?? 0;
-  await go(how, 'gift', () => gift.show(box, content.boxes[box], content.gift, already, () => saveStage('open')));
-  toTree(false);
+  await go(how, 'gift', () => gift.show(box, content.boxes[box], content.gift, already, () => { if (!sawNote()) saveStage('open'); }));
+  toTree(sawNote());
 }
 
 async function toTree(revisit) {
@@ -216,6 +219,7 @@ async function toTree(revisit) {
   const found = myAlbum().filter((i) => i < all.length);
   const picture = await go('snow', 'tree', () => tree.play(all, found, (m) => openPhoto(m, 'Back to the tree'), revisit));
   show('ending');
+  saveStage('note');
   ending.show(picture, content.ending, { quick: revisit });
 }
 
@@ -223,7 +227,7 @@ function playMaze(saved) {
   answers = Array.isArray(saved?.answers) ? saved.answers : [];
   if (saved?.found.every(Boolean)) {
     if (myBox() === null || !saved.stage) toWheel();
-    else toGift(saved.stage === 'open');
+    else toGift(saved.stage !== 'box');
     return;
   }
   toast.classList.remove('on');
@@ -233,7 +237,7 @@ function playMaze(saved) {
 }
 // A new game begins with the story of how she got here.
 async function film() {
-  if (opening.calm) { show('maze'); game.start(); return; }
+  if (opening.calm) { ending.stop(); show('maze'); game.start(); return; }
   await go('circle', 'opening', () => opening.play(content.opening));
   await wipe('circle', () => { opening.stop(); show('maze'); game.start(); }, { from: opening.spot(), to: () => game.spot() });
 }

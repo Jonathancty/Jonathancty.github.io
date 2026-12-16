@@ -6,6 +6,11 @@
     "text": "Santa says he has a present for you, but he can't remember where he left it… Are you ready to find it?",
     "button": "Let's go!"
   },
+  "opening": {
+    "line": "A little winter story",
+    "from": "Northtown",
+    "to": "Southtown"
+  },
   "questions": [
     {
       "question": "Santa is checking his list. Have you been naughty or nice?",

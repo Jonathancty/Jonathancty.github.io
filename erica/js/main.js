@@ -8,6 +8,8 @@ import { makeWheel } from './wheel.js';
 import { makeGift } from './gift.js';
 import { makeEnding } from './ending.js';
 import { makeTree } from './tree.js';
+import { makeWipe } from './wipe.js';
+import { makeOpening } from './opening.js';
 import { loadProgress, saveProgress, saveStage, myBox, myAlbum, addToAlbum, clearProgress, rememberWord, recallWord, forgetWord } from './progress.js';
 
 // Older phones draw square corners instead of failing.
@@ -24,13 +26,14 @@ const WRONG = [
   'Peek at the hint again, you can do it ❤️',
 ];
 
-const TUNES = { gate: 'deck', welcome: 'deck', maze: 'jingle', question: 'wish', wheel: 'jingle', gift: 'wish', tree: 'silent', ending: 'silent' };
+const TUNES = { gate: 'deck', welcome: 'deck', opening: 'silent', maze: 'jingle', question: 'wish', wheel: 'jingle', gift: 'wish', tree: 'silent', ending: 'silent' };
 
 function show(name) {
   music(TUNES[name]);
   document.querySelectorAll('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
   document.body.classList.toggle('in-maze', name === 'maze');
   document.body.classList.toggle('in-room', name === 'question');
+  document.body.classList.toggle('in-film', name === 'opening');
   document.querySelector('main').scrollTop = 0;
   document.querySelector(`[data-screen="${name}"] h1[tabindex]`)?.focus({ preventScroll: true });
 }
@@ -140,6 +143,8 @@ function openPhoto(m, label, onClose) {
 }
 $('memory-keep').addEventListener('click', () => { const close = closePhoto; closePhoto = null; close?.(); });
 
+const wipe = makeWipe($('wipe'));
+
 const game = makeGame(mazeScreen, {
   memoryCount: () => content.memories?.length ?? 0,
   onMemories(got, all) {
@@ -166,43 +171,50 @@ const game = makeGame(mazeScreen, {
     sfx('door');
     // Whichever door comes first, the questions are asked in order.
     const n = game.found.filter(Boolean).length, item = content.questions[n];
-    show('question');
-    const pick = await question.ask(door, item, n + 1);
+    let asked;
+    await wipe('circle', () => { show('question'); asked = question.ask(door, item, n + 1); }, { from: game.spot(door) });
+    const pick = await asked;
     answers[n] = pick;
     game.finishDoor(door);
     keep(); // the key is safe even if she leaves now
     await question.reward(pick, item.answers[pick].reply, n + 1);
-    if (n + 1 === 3) { toWheel(); return; }
-    show('maze');
-    game.start();
+    if (n + 1 === 3) { toWheel('snow'); return; }
+    await wipe('circle', () => { show('maze'); game.start(); }, { to: () => game.spot() });
     say(['Two more doors to find ✨', 'Just one door left ⭐'][n]);
   },
 });
 
 const screen = (name) => document.querySelector(`[data-screen="${name}"]`);
 const wheel = makeWheel(screen('wheel')), gift = makeGift(screen('gift')), ending = makeEnding(screen('ending')), tree = makeTree(screen('tree'));
+const opening = makeOpening(screen('opening'));
 
-async function toWheel() {
-  show('wheel');
-  await wheel.play(content.boxes, () => {
+// Shows a screen and starts its scene, behind a scene change when there is one. Resolves with the scene's result.
+async function go(how, name, scene) {
+  let playing;
+  const change = () => { ending.stop(); show(name); playing = scene(); playing?.catch?.(() => {}); };
+  if (how) await wipe(how, change); else change();
+  return playing;
+}
+
+async function toWheel(how) {
+  await go(how, 'wheel', () => wheel.play(content.boxes, () => {
     const box = myBox(() => Math.floor(Math.random() * 6));
     saveStage('box'); // a refresh during the spin still counts as her spin
     return box;
-  });
-  toGift(false);
+  }));
+  toGift(false, 'snow');
 }
 
-async function toGift(already) {
+async function toGift(already, how) {
   const box = myBox() ?? 0;
-  show('gift');
-  await gift.show(box, content.boxes[box], content.gift, already, () => saveStage('open'));
+  await go(how, 'gift', () => gift.show(box, content.boxes[box], content.gift, already, () => saveStage('open')));
   toTree(false);
 }
 
 async function toTree(revisit) {
   const all = content.memories ?? [];
-  show('tree');
-  const picture = await tree.play(all, myAlbum().filter((i) => i < all.length), (m) => openPhoto(m, 'Back to the tree'), revisit);
+  const found = myAlbum().filter((i) => i < all.length);
+  const picture = await go('snow', 'tree', () => tree.play(all, found, (m) => openPhoto(m, 'Back to the tree'), revisit));
   show('ending');
   ending.show(picture, content.ending, { quick: revisit });
 }
@@ -214,18 +226,23 @@ function playMaze(saved) {
     else toGift(saved.stage === 'open');
     return;
   }
-  show('maze'); // visible first, so the game can measure the screen
   toast.classList.remove('on');
   game.newMaze(saved);
   keep();
-  game.start();
+  if (saved) { show('maze'); game.start(); } else film();
+}
+// A new game begins with the story of how she got here.
+async function film() {
+  if (opening.calm) { show('maze'); game.start(); return; }
+  await go('circle', 'opening', () => opening.play(content.opening));
+  await wipe('circle', () => { opening.stop(); show('maze'); game.start(); }, { from: opening.spot(), to: () => game.spot() });
 }
 const fresh = () => { if (content) { clearProgress(); playMaze(null); } };
 $('start').addEventListener('click', () => { if (content) playMaze(loadProgress()); });
 $('restart').addEventListener('click', fresh);
-$('again').addEventListener('click', () => { ending.stop(); fresh(); });
-$('to-tree').addEventListener('click', () => { ending.stop(); toTree(true); });
-$('peek').addEventListener('click', () => { ending.stop(); toGift(true); });
+$('again').addEventListener('click', fresh);
+$('to-tree').addEventListener('click', () => toTree(true));
+$('peek').addEventListener('click', () => toGift(true, 'snow'));
 
 // Phones can close the page without warning, so save often and whenever it is hidden.
 const keepIfPlaying = () => { if (game.running) keep(); };

@@ -46,7 +46,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
     found = saved ? [...saved.found] : [false, false, false]; atDoor = -1;
     seen = maze.walls.map((row, y) => row.map((_, x) => saved?.seen?.[y * W + x] === '1'));
     Object.assign(state, { maze, girl, found, items });
-    t = 0; tip.hidden = false;
+    t = 0; tip.hidden = false; art = null; // the new maze is drawn once it can be seen
     uncover(); onKeys(found); tellMemories(); resize(true);
   }
   function tellMemories() {
@@ -150,7 +150,7 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
   function resize(force) {
     const w = root.clientWidth, h = root.clientHeight;
     const ratio = Math.min(devicePixelRatio || 1, quality.light ? 1.25 : 2);
-    if (!maze || !w || (!force && w === vw && h === vh && ratio === dpr)) return;
+    if (!maze || !w || (!force && art && w === vw && h === vh && ratio === dpr)) return;
     vw = w; vh = h; dpr = ratio;
     tile = Math.round(Math.min(84, Math.max(46, Math.min(vw / 6.2, vh / 8))));
     canvas.width = vw * dpr; canvas.height = vh * dpr;
@@ -263,6 +263,11 @@ export function makeGame(root, { onDoor, onKeys, onMemory, onMemories, onSay, me
 
   return Object.assign(state, {
     newMaze, finishDoor, step, draw,
+    // Where a door, or Erica, is on the screen.
+    spot(door) {
+      const cam = camera(), e = maze.exits[door];
+      return e ? { x: (e.x + .5) * tile - cam.x, y: (e.y + .25) * tile - cam.y } : { x: girl.x * tile - cam.x, y: (girl.y - .3) * tile - cam.y };
+    },
     save: () => ({ seed: maze.seed, found, x: girl.x, y: girl.y, seen: seen.flat().map(Number).join(''), gone: items.filter((it) => it.gone || it.leaving).map((it) => it.id) }),
     start() {
       if (state.running) return;

@@ -1,7 +1,7 @@
 // The shots of both films, in order, with their lengths in seconds.
 export const OPENING = [['sky', 4], ['station', 3], ['platform', 4.2], ['bridge', 4.3], ['window', 3], ['city', 4.2], ['walk', 2.3]];
 export const HOMEWARD = [
-  ['tree', 3], ['gate', 3.4], ['forest', 3.8], ['minster', 4.2], ['square', 4.2], ['river', 4.8], ['window', 3.4], ['home', 6.6],
+  ['tree', 3], ['gate', 3.4], ['forest', 3.8], ['minster', 4.2], ['square', 4.2], ['river', 4.8], ['home', 6.6],
 ];
 
 export const lengthOf = (shots) => shots.reduce((sum, [, s]) => sum + s, 0);

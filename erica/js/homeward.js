@@ -1,7 +1,6 @@
 // The film before the note: they walk home together, past the places they know.
 import { makeFilm, ease, part, mix, bar } from './film.js';
 import { HOMEWARD, startOf } from './shots.js';
-import { makeRide } from './ride.js';
 import { drawHome, drawHouse, drawCity, drawGate, HOME_WINDOW } from './places.js';
 import { drawMinster, drawTimber, drawTownHall, drawStall, drawBandstand, drawPoplars, drawBareTree, drawDeer, drawSwans, drawFarTree, drawString } from './towns.js';
 import { drawGirl } from './girl.js';
@@ -15,7 +14,7 @@ const cue = (shot, at, ...sound) => [startOf(HOMEWARD, shot) + at, () => sfx(...
 const steps = (shot, from, to) => Array.from({ length: Math.floor((to - from) / .45) + 1 }, (_, i) => cue(shot, from + i * .45, 'step'));
 const CUES = [
   cue('tree', 1, 'sparkle'), ...steps('gate', .3, 3), ...steps('forest', .2, 3.5), ...steps('minster', .2, 3.9), ...steps('square', .2, 3.9), ...steps('river', .2, 4.5),
-  cue('window', 0, 'rumble', 3.4), ...steps('home', .2, 2), cue('home', 2.3, 'door'), cue('home', 3.8, 'magic'),
+  ...steps('home', .2, 2), cue('home', 2.3, 'door'), cue('home', 3.8, 'magic'),
 ].sort((a, b) => a[0] - b[0]);
 const PRINT = 'rgba(92,102,168,.45)';
 
@@ -23,7 +22,7 @@ const PRINT = 'rgba(92,102,168,.45)';
 const bend = (a, b, c, s) => (1 - s) ** 2 * a + 2 * s * (1 - s) * b + s * s * c;
 
 function makeScenes(tools) {
-  const { stage, place, still, sky, moon, snow, ground, pines, title, caption, look } = tools, { window } = makeRide(tools, true);
+  const { stage, place, still, sky, moon, snow, ground, pines, title, caption, look } = tools;
   const gold = (ctx, r, a) => { const g = ctx.createRadialGradient(0, 0, r * .05, 0, 0, r); g.addColorStop(0, `rgba(255,200,104,${a})`); g.addColorStop(1, 'rgba(255,200,104,0)'); ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); };
   // A pool of lantern light on the snow
   const pool = (ctx, r) => { ctx.save(); ctx.scale(1, .34); gold(ctx, r, .6); ctx.restore(); };
@@ -174,7 +173,6 @@ function makeScenes(tools) {
       couple(ctx, x, at + mix(3, 17, s) * u, u * mix(.5, 1.14, s), 'left', p * 42);
       snow(ctx, w, h, 8, .7); caption(ctx, h, u, stops?.[2], told(p));
     },
-    window,
     // Home. They go in, a window lights up, and that is the end.
     home(ctx, w, h, p, u, words) {
       const walk = part(p, .02, .34), open = ease(part(p, .3, .38)) * (1 - ease(part(p, .47, .54))), lit = ease(part(p, .55, .64)), q = ease(part(p, .5, 1));

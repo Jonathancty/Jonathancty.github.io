@@ -1,16 +1,13 @@
-// The two shots on board that both films share: the train on the viaduct, and the seat by the window.
-// home: they sit by the window together.
-import { ease, mix, part } from './film.js';
+// The two shots on board: the train on the viaduct, and the seat by the window.
+import { ease, mix } from './film.js';
 import { drawCathedral, drawHill, drawHouse, drawArches } from './places.js';
 import { drawTrain, windowAt } from './train.js';
 import { drawGirl } from './girl.js';
-import { drawPartner } from './partner.js';
 import { drawLantern } from './lantern.js';
-import { drawHeart } from './art.js';
 
 const HER = { car: 1, seat: 2 }; // the window with a light in it
 
-export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }, home = false) {
+export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }) {
   return {
     // Across the viaduct, the cathedral behind: one window glows
     bridge(ctx, w, h, p, u) {
@@ -46,27 +43,16 @@ export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }
       pines(ctx, [0, 1, 2, 3, 4].map((i) => [left + wide + 60 * k - ((t * 260 + i * 133 * k) % (wide + 120 * k)), cy + 122 * k, k * (.8 + i % 3 * .2)]), '#27446b');
       ridge(cy + 118 * k, 5 * k, 60 * k, 260, '#e6ebfd');
       snow(ctx, w, h, -260, .8);
-      ctx.globalAlpha = home ? 0 : .12; place(cx + 128 * k, cy + 150 * k, k * 2, () => { ctx.scale(-1, 1); drawGirl(ctx, { dir: 'right', walk: 0, moving: false, t }); }); ctx.globalAlpha = 1; // her reflection
+      ctx.globalAlpha = .12; place(cx + 128 * k, cy + 150 * k, k * 2, () => { ctx.scale(-1, 1); drawGirl(ctx, { dir: 'right', walk: 0, moving: false, t }); }); ctx.globalAlpha = 1; // her reflection
       ctx.restore();
       const rock = Math.sin(t * 7) * .9 * k;
-      if (home) {
-        ctx.fillStyle = '#34457f'; ctx.beginPath(); ctx.roundRect(cx - 168 * k, cy + 4 * k, 262 * k, h, 40 * k); ctx.fill(); // one seat for two
-        ctx.fillStyle = '#455a9c'; for (const x of [-158, -32]) { ctx.beginPath(); ctx.roundRect(cx + x * k, cy + 14 * k, 116 * k, h, 32 * k); ctx.fill(); }
-        // Little by little she falls asleep on the shoulder beside her
-        const lean = ease(part(p, .18, .5)), asleep = p > .55;
-        place(cx + 44 * k, cy + 180 * k + rock, k * 2.3, () => drawPartner(ctx, { dir: 'down', walk: 0, moving: false, t }));
-        place(cx + mix(-104, -90, lean) * k, cy + 194 * k + rock, k * 2.3, () => { ctx.rotate(lean * .2); drawGirl(ctx, { dir: 'down', walk: 0, moving: false, t: asleep ? 0 : 1 + t % 2 }); });
-        const up = part(p, .6, 1); // a small heart
-        if (up > 0) { ctx.globalAlpha = Math.min(1, up * 5) * Math.min(1, (1 - up) * 4); place(cx - 14 * k, cy - (72 + up * 34) * k, k * .8, () => drawHeart(ctx)); ctx.globalAlpha = 1; }
-      } else {
-        ctx.fillStyle = '#34457f'; ctx.beginPath(); ctx.roundRect(cx - 215 * k, cy - 40 * k, 96 * k, h, 34 * k); ctx.fill(); // her seat
-        ctx.fillStyle = '#455a9c'; ctx.beginPath(); ctx.roundRect(cx - 208 * k, cy - 32 * k, 70 * k, h, 28 * k); ctx.fill();
-        place(cx - 66 * k, cy + 178 * k + rock, k * 2.6, () => drawGirl(ctx, { dir: 'right', walk: 0, moving: false, t }));
-      }
-      const table = cy + 152 * k, lamp = home ? 146 : 92;
+      ctx.fillStyle = '#34457f'; ctx.beginPath(); ctx.roundRect(cx - 215 * k, cy - 40 * k, 96 * k, h, 34 * k); ctx.fill(); // her seat
+      ctx.fillStyle = '#455a9c'; ctx.beginPath(); ctx.roundRect(cx - 208 * k, cy - 32 * k, 70 * k, h, 28 * k); ctx.fill();
+      place(cx - 66 * k, cy + 178 * k + rock, k * 2.6, () => drawGirl(ctx, { dir: 'right', walk: 0, moving: false, t }));
+      const table = cy + 152 * k;
       ctx.fillStyle = '#8a5a41'; ctx.fillRect(0, table, w, h); ctx.fillStyle = '#b47c59'; ctx.fillRect(0, table, w, 9 * k);
-      place(cx + lamp * k, table - 78 * k + rock, k * 2.9, () => drawLantern(ctx, t * .5));
-      const g = ctx.createRadialGradient(cx + lamp * k, table - 30 * k, 8, cx + lamp * k, table - 30 * k, 300 * k);
+      place(cx + 92 * k, table - 78 * k + rock, k * 2.9, () => drawLantern(ctx, t * .5));
+      const g = ctx.createRadialGradient(cx + 92 * k, table - 30 * k, 8, cx + 92 * k, table - 30 * k, 300 * k);
       g.addColorStop(0, 'rgba(255,190,90,.4)'); g.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       const dim = ctx.createLinearGradient(0, table, 0, h); dim.addColorStop(0, 'rgba(10,10,34,0)'); dim.addColorStop(1, 'rgba(10,10,34,.7)'); ctx.fillStyle = dim; ctx.fillRect(0, table, w, h - table);
     },

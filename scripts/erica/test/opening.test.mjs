@@ -20,9 +20,9 @@ test('the shots follow each other and end', () => {
   assert.deepEqual({ ...shotAt(OPENING, 25) }, { name: 'walk', p: 1, seconds: 2.3 });
   assert.equal(shotAt(OPENING, 99).p, 1);
 });
-test('the way home passes every place and ends at the house, in about 33 seconds', () => {
-  assert.deepEqual(HOMEWARD.map(([n]) => n), ['tree', 'gate', 'forest', 'minster', 'square', 'river', 'window', 'home']);
-  assert.ok(Math.abs(lengthOf(HOMEWARD) - 33) < 1);
+test('the way home passes every place and ends at the house, in about 30 seconds', () => {
+  assert.deepEqual(HOMEWARD.map(([n]) => n), ['tree', 'gate', 'forest', 'minster', 'square', 'river', 'home']);
+  assert.ok(Math.abs(lengthOf(HOMEWARD) - 30) < 1);
   assert.deepEqual([shotAt(HOMEWARD, 0).name, shotAt(HOMEWARD, 99).name, shotAt(HOMEWARD, 99).p], ['tree', 'home', 1]);
 });
 test('the closing line may be left out, but not blank', () => {

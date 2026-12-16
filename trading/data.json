@@ -1,99 +1,51 @@
 {
-  "updated_at": "2026-12-15T10:33:34.681036+00:00",
+  "updated_at": "2026-12-16T06:20:04.850295+00:00",
   "top_trending": {
-    "ticker": "U",
-    "name": "Unity Software Inc.",
+    "ticker": "XERS",
+    "name": "Xeris Biopharma Holdings, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 37355,
-    "price": 49.65,
-    "change_pct": "-5.77%",
+    "tweet_volume": 11029,
+    "price": 20.24,
+    "change_pct": "+5.53%",
     "key_topics": [
       "AI",
-      "Buyout",
-      "Market"
+      "Revenue",
+      "Buyout"
     ]
   },
   "trending_list": [
     {
-      "ticker": "IMMX",
-      "name": "Immix Biopharma, Inc.",
+      "ticker": "TRLV",
+      "name": "Trulieve Cannabis Corp. Subordi",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 4748,
-      "price": 6.6,
-      "change_pct": "-6.78%",
-      "key_topics": [
-        "Guidance",
-        "Trial",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "CCL",
-      "name": "Carnival Corporation Ltd.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 89381,
-      "price": 28.42,
-      "change_pct": "-3.53%",
-      "key_topics": [
-        "Earnings",
-        "Update",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "VKTX",
-      "name": "Viking Therapeutics, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 40893,
-      "price": 39.69,
-      "change_pct": "+4.04%",
-      "key_topics": [
-        "Buyout",
-        "Acquisition",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "NCLH",
-      "name": "Norwegian Cruise Line Holdings ",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 39620,
-      "price": 18.19,
-      "change_pct": "-4.71%",
-      "key_topics": [
-        "Guidance",
-        "Earnings",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "KODK",
-      "name": "Eastman Kodak Company",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 37362,
-      "price": 9.17,
-      "change_pct": "+11.42%",
+      "tweet_volume": 7851,
+      "price": 10.71,
+      "change_pct": "+4.08%",
       "key_topics": [
         "AI",
-        "Squeeze",
+        "Market",
+        "Revenue"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "name": "Boeing Company (The)",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 198306,
+      "price": 150.17,
+      "change_pct": "-0.66%",
+      "key_topics": [
+        "CEO",
+        "AI",
         "Market"
       ]
     },
@@ -104,77 +56,122 @@
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 59599,
-      "price": 278.1,
-      "change_pct": "+4.94%",
+      "tweet_volume": 59592,
+      "price": 281.93,
+      "change_pct": "+1.38%",
       "key_topics": [
-        "Chips",
-        "Trial",
-        "Price Target"
+        "Mindsetmike",
+        "Breakout"
       ]
     },
     {
-      "ticker": "ABCL",
-      "name": "AbCellera Biologics Inc.",
-      "sentiment_delta": 0.9,
-      "current_sentiment": 0.9,
+      "ticker": "CBRS",
+      "name": "Cerebras Systems Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 95,
-      "tweet_volume": 9863,
-      "price": 10.82,
-      "change_pct": "+2.85%",
+      "bullish_pct": 100,
+      "tweet_volume": 16966,
+      "price": 108.97,
+      "change_pct": "+6.80%",
       "key_topics": [
-        "Biotech",
-        "Drugdiscovery",
-        "Smallcapstocks"
+        "Launch"
       ]
     },
     {
-      "ticker": "TRLV",
-      "name": "Trulieve Cannabis Corp. Subordi",
-      "sentiment_delta": 0.882,
-      "current_sentiment": 0.882,
+      "ticker": "BZAI",
+      "name": "Blaize Holdings, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 7853,
-      "price": 10.29,
-      "change_pct": "+11.85%",
+      "bullish_pct": 100,
+      "tweet_volume": 3225,
+      "price": 0.21,
+      "change_pct": "+155.97%",
       "key_topics": [
-        "Guidance",
         "AI",
+        "Squeeze",
         "Market"
       ]
     },
     {
-      "ticker": "TDOC",
-      "name": "Teladoc Health, Inc.",
-      "sentiment_delta": 0.875,
-      "current_sentiment": 0.875,
+      "ticker": "BE",
+      "name": "Bloom Energy Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 40153,
-      "price": 7.53,
-      "change_pct": "-1.18%",
+      "bullish_pct": 100,
+      "tweet_volume": 40887,
+      "price": 178.16,
+      "change_pct": "+0.85%",
       "key_topics": [
-        "Buyout",
         "AI",
-        "Revenue"
+        "Market",
+        "Demand"
+      ]
+    },
+    {
+      "ticker": "GIS",
+      "name": "General Mills, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 7996,
+      "price": 30.68,
+      "change_pct": "-2.36%",
+      "key_topics": [
+        "AI",
+        "Earnings",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "SNDK",
+      "name": "Sandisk Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 44700,
+      "price": 82.25,
+      "change_pct": "-4.58%",
+      "key_topics": [
+        "AI",
+        "Chips",
+        "Market"
       ]
     },
     {
       "ticker": "ASTS",
       "name": "AST SpaceMobile, Inc.",
-      "sentiment_delta": 0.8,
-      "current_sentiment": 0.8,
+      "sentiment_delta": 0.818,
+      "current_sentiment": 0.818,
       "sentiment_label": "Bullish",
-      "bullish_pct": 90,
-      "tweet_volume": 72876,
-      "price": 23.43,
-      "change_pct": "-2.01%",
+      "bullish_pct": 91,
+      "tweet_volume": 72874,
+      "price": 22.98,
+      "change_pct": "-1.92%",
       "key_topics": [
-        "Crypto",
-        "Update",
-        "AI"
+        "AI",
+        "Market",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "LEU",
+      "name": "Centrus Energy Corp.",
+      "sentiment_delta": 0.75,
+      "current_sentiment": 0.75,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 88,
+      "tweet_volume": 9135,
+      "price": 69.77,
+      "change_pct": "-2.47%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "Revenue"
       ]
     }
   ]

@@ -11,6 +11,9 @@
     "from": "Northtown",
     "to": "Southtown"
   },
+  "closing": {
+    "line": "The End"
+  },
   "questions": [
     {
       "question": "Santa is checking his list. Have you been naughty or nice?",

@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkOpening } from './opening-check.mjs';
+import { checkOpening, checkClosing } from './opening-check.mjs';
 import { deriveKey, normalise, unlock } from '../../erica/js/vault.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -47,8 +47,8 @@ content.questions.forEach((q, i) => {
   if (!q.answers.every((a) => filled(a?.text) && filled(a?.reply))) fail(`${n}: every answer needs "text" and "reply".`);
 });
 
-const openingFault = checkOpening(content.opening);
-if (openingFault) fail(openingFault);
+const filmFault = checkOpening(content.opening) ?? checkClosing(content.closing);
+if (filmFault) fail(filmFault);
 
 if (!Array.isArray(content.boxes) || content.boxes.length !== 6 || !content.boxes.every(filled)) fail('there must be exactly 6 box names.');
 if (!filled(content.gift?.name)) fail('gift.name is empty.');

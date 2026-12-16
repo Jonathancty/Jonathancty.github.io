@@ -146,3 +146,9 @@ export function drawDoor(ctx, i, found, t, reach = 105) {
   } else star(ctx, 0, -56 + Math.sin(t * 2.5 + i) * 3, 19, '#fff6d8');
   ctx.restore();
 }
+
+// A heart about 56 wide, its point at (0, 16).
+export function drawHeart(c, fill = '#e0505a') {
+  c.fillStyle = fill; c.beginPath(); c.moveTo(0, 16);
+  c.bezierCurveTo(-40, -10, -22, -40, 0, -18); c.bezierCurveTo(22, -40, 40, -10, 0, 16); c.fill();
+}

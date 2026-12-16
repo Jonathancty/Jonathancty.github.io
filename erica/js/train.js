@@ -1,10 +1,11 @@
 // The train, side on. Wheels stand on (0, 0). It travels to the right.
 import { drawGirl } from './girl.js';
+import { drawPartner } from './partner.js';
 
 const LONG = 210, TALL = 58;
 export const CARRIAGE = LONG + 4;
 
-function carriage(c, { t, girl, bright, front }) {
+function carriage(c, { t, girl, both, bright, front }) {
   const body = c.createLinearGradient(0, -TALL, 0, 0);
   body.addColorStop(0, '#3a4f8f'); body.addColorStop(.5, '#27376c'); body.addColorStop(1, '#1a2449');
   c.fillStyle = '#0f1530'; for (const x of [34, 56, LONG - 56, LONG - 34]) { c.beginPath(); c.arc(x, -5, 6.5, 0, 7); c.fill(); }
@@ -15,10 +16,10 @@ function carriage(c, { t, girl, bright, front }) {
   c.strokeStyle = '#f1f4ff'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(8, -TALL - .5); c.lineTo(LONG - (front ? 46 : 7), -TALL - .5); c.stroke();
   const seats = front ? 4 : 5;
   for (let i = 0; i < seats; i++) {
-    const x = 34 + i * 30, hers = girl === i;
+    const x = 34 + i * 30, his = both && girl !== null && girl + 1 === i, hers = girl === i || his;
     c.save(); c.beginPath(); c.roundRect(x, -48, 23, 22, 4); c.clip();
     c.fillStyle = hers ? '#ffd27a' : bright ? '#8f8a8c' : '#44527f'; c.fillRect(x, -48, 23, 22);
-    if (hers) { c.save(); c.translate(x + 10, -12); c.scale(.34, .34); drawGirl(c, { dir: 'right', walk: 0, moving: false, t, lantern: true }); c.restore(); }
+    if (hers) { c.save(); c.translate(x + 10, -12); c.scale(.34, .34); if (his) drawPartner(c, { dir: 'left', walk: 0, moving: false, t }); else drawGirl(c, { dir: 'right', walk: 0, moving: false, t, lantern: true }); c.restore(); }
     c.restore();
     if (hers) { const g = c.createRadialGradient(x + 11, -37, 4, x + 11, -37, 52); g.addColorStop(0, 'rgba(255,205,110,.5)'); g.addColorStop(1, 'rgba(255,205,110,0)'); c.fillStyle = g; c.fillRect(x - 42, -90, 106, 106); }
   }
@@ -29,12 +30,12 @@ function carriage(c, { t, girl, bright, front }) {
   }
 }
 
-// nose: where its front is, in units to the right of (0, 0). her: the window with the light in it, or null.
+// nose: where its front is, in units to the right of (0, 0). her: the window with the light in it, or null. her.both: someone sits across from her.
 export function drawTrain(c, { nose, cars = 4, her = null, bright = false, t }) {
   c.fillStyle = '#10162f'; c.fillRect(nose - cars * CARRIAGE + 20, -48, cars * CARRIAGE - 80, 38); // the joins between carriages
   for (let i = cars - 1; i >= 0; i--) {
     c.save(); c.translate(nose - LONG - i * CARRIAGE, 0);
-    carriage(c, { t, front: i === 0, bright, girl: her?.car === i ? her.seat : null }); c.restore();
+    carriage(c, { t, front: i === 0, bright, girl: her?.car === i ? her.seat : null, both: her?.both }); c.restore();
   }
   // Headlight beam
   const g = c.createLinearGradient(nose, 0, nose + 230, 0);

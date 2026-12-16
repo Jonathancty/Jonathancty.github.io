@@ -4,7 +4,7 @@ import { makeStage } from './stage.js';
 import { drawGirl } from './girl.js';
 import { drawPartner, drawCouple } from './partner.js';
 import { drawBall, drawSnowOn, drawSnowErica, drawBubble } from './snowfight.js';
-import { star } from './art.js';
+import { star, drawHeart } from './art.js';
 import { rng } from './maze.js';
 import { sfx } from './audio.js';
 import { makeHold } from './hold.js';
@@ -107,10 +107,7 @@ export function makeTree(root) {
     snowballs(ctx, L, dt);
     if (heart > 0) {
       ctx.globalAlpha = Math.min(1, (1 - heart) * 3);
-      stage.place(L.mid, L.feet - (118 + heart * 46) * k, k * (.6 + Math.min(1, heart * 5) * .5), () => {
-        ctx.fillStyle = '#e0505a'; ctx.beginPath(); ctx.moveTo(0, 16);
-        ctx.bezierCurveTo(-40, -10, -22, -40, 0, -18); ctx.bezierCurveTo(22, -40, 40, -10, 0, 16); ctx.fill();
-      });
+      stage.place(L.mid, L.feet - (118 + heart * 46) * k, k * (.6 + Math.min(1, heart * 5) * .5), () => drawHeart(ctx));
       ctx.globalAlpha = 1;
     }
     // Gentle snowfall
@@ -326,7 +323,7 @@ export function makeTree(root) {
       ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, x - d / 2, y - d / 2, d, d); ctx.restore();
     });
     // feet and focus: how far below the middle the couple stand, and where the tree's middle is
-    return { canvas, r, x: L.mid, y: cy, k, gap: GAP, feet: L.feet - cy, focus: (L.top + L.feet) / 2 - cy, tall: L.feet - L.top };
+    return { canvas, r, w: L.w, h: L.h, x: L.mid, y: cy, k, gap: GAP, feet: L.feet - cy, focus: (L.top + L.feet) / 2 - cy, tall: L.feet - L.top };
   }
 
   function placeOrnaments() {
@@ -359,8 +356,8 @@ export function makeTree(root) {
 
   return {
     // memories: all photos. found: which she has. revisit: straight to the tree.
-    // Resolves when she goes on, with the picture for the snow globe.
-    async play(memories, found, openPhoto, revisit) {
+    // onward: the words on the last button. Resolves when she goes on, with the picture for the snow globe.
+    async play(memories, found, openPhoto, revisit, onward = 'Read my note') {
       count = memories.length; press = null;
       const all = count > 0 && found.length === count;
       button.hidden = true; hang.replaceChildren(); hang.hidden = true;
@@ -417,7 +414,7 @@ export function makeTree(root) {
         : all ? 'You found them all, so the star shines for you!' : !found.length ? 'Your photos are still hiding in the maze!' : `You found ${found.length} of ${count}. Tap one to see it!`;
       await stage.pause(.4);
       dir = 'down'; // they turn round and smile
-      button.textContent = 'Read my note'; button.hidden = false;
+      button.textContent = onward; button.hidden = false;
       await new Promise((resolve) => { press = resolve; });
       const scene = picture();
       stage.stop(); hang.hidden = true;

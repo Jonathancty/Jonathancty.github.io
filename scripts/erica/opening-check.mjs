@@ -7,3 +7,8 @@ export function checkOpening(opening) {
   }
   return null;
 }
+// The optional "closing" part: the words at the end of the film on the way home.
+export function checkClosing(closing) {
+  if (closing === undefined) return null;
+  return typeof closing?.line === 'string' && closing.line.trim() ? null : 'closing.line is empty.';
+}

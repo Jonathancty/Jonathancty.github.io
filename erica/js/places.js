@@ -234,3 +234,41 @@ export function drawArches(c, from, to, tall, seed = 40) {
   }
   rect(c, '#7b697a', from, -3, to - from, 8); rect(c, '#f1f4ff', from, -6, to - from, 4);
 }
+
+// A small house in the snow, 190 wide. lit: 0 dark to 1 glowing. door: 0 shut to 1 open. The round window is at HOME_WINDOW.
+export const HOME_WINDOW = { x: 52, y: -52 };
+export function drawHome(c, { lit, door, t }) {
+  rect(c, '#513a44', 44, -186, 22, 60); rect(c, '#f3f5ff', 41, -191, 28, 8); // chimney
+  rect(c, '#7b4b45', -92, -96, 184, 96);
+  c.strokeStyle = 'rgba(60,30,36,.35)'; c.lineWidth = 1.5; for (let y = -84; y < 0; y += 12) { c.beginPath(); c.moveTo(-92, y); c.lineTo(92, y); c.stroke(); }
+  poly(c, '#7b4b45', [-92, -95], [0, -164], [92, -95]);
+  const glow = (a) => `rgba(255,206,112,${a * lit})`;
+  const pane = (x, y, w, h) => { // a window with a snowy sill
+    rect(c, '#f1e3cf', x - w / 2 - 4, y - h / 2 - 4, w + 8, h + 8); rect(c, '#1c2650', x - w / 2, y - h / 2, w, h); rect(c, glow(1), x - w / 2, y - h / 2, w, h);
+    rect(c, '#f1e3cf', x - 1.5, y - h / 2, 3, h); rect(c, '#f1e3cf', x - w / 2, y - 1.5, w, 3);
+    c.fillStyle = '#f5f7ff'; c.beginPath(); c.roundRect(x - w / 2 - 8, y + h / 2 + 2, w + 16, 7, 3.5); c.fill();
+  };
+  pane(-54, -52, 40, 42); pane(0, -124, 24, 24);
+  pane(HOME_WINDOW.x, HOME_WINDOW.y, 40, 42);
+  if (lit > 0) { // something round on the windowsill, with snow in it
+    c.globalAlpha = lit; rect(c, '#8a4038', 45, -36, 14, 6); c.fillStyle = '#9fc4ee'; c.beginPath(); c.arc(52, -43, 8.5, 0, 7); c.fill();
+    poly(c, '#2c7a63', [52, -51], [57, -38], [47, -38]); c.fillStyle = '#fff'; c.beginPath(); c.arc(52, -43, 8.5, .5, Math.PI - .5); c.fill(); c.globalAlpha = 1;
+  }
+  // The door, and the light behind it
+  rect(c, '#f1e3cf', -20, -66, 40, 66); rect(c, '#ffdf9a', -16, -62, 32, 62);
+  const shut = 32 * (1 - door * .86); rect(c, '#2f7d68', -16, -62, shut, 62);
+  if (door < .5) {
+    c.strokeStyle = '#1f5a45'; c.lineWidth = 5; c.beginPath(); c.arc(-16 + shut / 2, -42, 7.5, 0, 7); c.stroke();
+    c.fillStyle = '#e0505a'; for (const a of [0, 1.6, 3.1, 4.7]) { c.beginPath(); c.arc(-16 + shut / 2 + Math.cos(a) * 7.5, -42 + Math.sin(a) * 7.5, 1.8, 0, 7); c.fill(); }
+    c.fillStyle = '#e9b64f'; c.beginPath(); c.arc(-16 + shut - 6, -27, 2.2, 0, 7); c.fill();
+  }
+  // Snow on the roof, with lights along its edge
+  c.strokeStyle = '#4b3340'; c.lineWidth = 12; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(-104, -88); c.lineTo(0, -167); c.lineTo(104, -88); c.stroke();
+  snowline(c, 13, [-104, -97], [0, -176], [104, -97]);
+  for (let i = 0; i <= 16; i++) {
+    const s = i / 8 - 1;
+    c.globalAlpha = .75 + Math.sin(t * 3 + i * 1.7) * .25; c.fillStyle = ['#ff6b6b', '#ffcf70', '#8fc7ff', '#ff9fc6'][i % 4];
+    c.beginPath(); c.arc(s * 100, -158 + Math.abs(s) * 76 + (i % 2) * 3, 3.2, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+}

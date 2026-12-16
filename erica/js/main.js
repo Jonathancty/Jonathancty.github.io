@@ -10,6 +10,7 @@ import { makeEnding } from './ending.js';
 import { makeTree } from './tree.js';
 import { makeWipe } from './wipe.js';
 import { makeOpening } from './opening.js';
+import { makeHomeward } from './homeward.js';
 import { loadProgress, saveProgress, saveStage, myBox, myAlbum, addToAlbum, clearProgress, rememberWord, recallWord, forgetWord } from './progress.js';
 
 // Older phones draw square corners instead of failing.
@@ -26,14 +27,14 @@ const WRONG = [
   'Peek at the hint again, you can do it ❤️',
 ];
 
-const TUNES = { gate: 'deck', welcome: 'deck', opening: 'silent', maze: 'jingle', question: 'wish', wheel: 'jingle', gift: 'wish', tree: 'silent', ending: 'silent' };
+const TUNES = { gate: 'deck', welcome: 'deck', opening: 'silent', maze: 'jingle', question: 'wish', wheel: 'jingle', gift: 'wish', tree: 'silent', homeward: 'silent', ending: 'silent' };
 
 function show(name) {
   music(TUNES[name]);
   document.querySelectorAll('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
   document.body.classList.toggle('in-maze', name === 'maze');
   document.body.classList.toggle('in-room', name === 'question');
-  document.body.classList.toggle('in-film', name === 'opening');
+  document.body.classList.toggle('in-film', name === 'opening' || name === 'homeward');
   document.querySelector('main').scrollTop = 0;
   document.querySelector(`[data-screen="${name}"] h1[tabindex]`)?.focus({ preventScroll: true });
 }
@@ -186,7 +187,7 @@ const game = makeGame(mazeScreen, {
 
 const screen = (name) => document.querySelector(`[data-screen="${name}"]`);
 const wheel = makeWheel(screen('wheel')), gift = makeGift(screen('gift')), ending = makeEnding(screen('ending')), tree = makeTree(screen('tree'));
-const opening = makeOpening(screen('opening'));
+const opening = makeOpening(screen('opening')), homeward = makeHomeward(screen('homeward'));
 
 // Shows a screen and starts its scene, behind a scene change when there is one. Resolves with the scene's result.
 async function go(how, name, scene) {
@@ -205,22 +206,25 @@ async function toWheel(how) {
   toGift(false, 'snow');
 }
 
-// Once she has read the note, the way back to it is short.
-const sawNote = () => loadProgress()?.stage === 'note';
+// Once she has lit the tree (stage 'home') or read the note, the way back is short.
+const sawNote = () => loadProgress()?.stage === 'note', litTree = () => sawNote() || loadProgress()?.stage === 'home';
 
 async function toGift(already, how) {
   const box = myBox() ?? 0;
-  await go(how, 'gift', () => gift.show(box, content.boxes[box], content.gift, already, () => { if (!sawNote()) saveStage('open'); }));
-  toTree(sawNote());
+  await go(how, 'gift', () => gift.show(box, content.boxes[box], content.gift, already, () => { if (!litTree()) saveStage('open'); }));
+  toTree(litTree());
 }
 
 async function toTree(revisit) {
-  const all = content.memories ?? [];
+  const all = content.memories ?? [], travel = !sawNote() && !homeward.calm;
   const found = myAlbum().filter((i) => i < all.length);
-  const picture = await go('snow', 'tree', () => tree.play(all, found, (m) => openPhoto(m, 'Back to the tree'), revisit));
-  show('ending');
-  saveStage('note');
-  ending.show(picture, content.ending, { quick: revisit });
+  const picture = await go('snow', 'tree', () => tree.play(all, found, (m) => openPhoto(m, 'Back to the tree'), revisit, travel ? "Let's go home" : undefined));
+  const note = () => { homeward.stop(); show('ending'); saveStage('note'); ending.show(picture, content.ending, { quick: revisit && !travel }); };
+  if (!travel) { note(); return; }
+  saveStage('home');
+  // The journey back, together. It ends at the window where the snow globe stands.
+  await go('circle', 'homeward', () => homeward.play({ line: content.closing?.line ?? 'The End', tree: picture }));
+  await wipe('circle', note, { from: homeward.spot() });
 }
 
 function playMaze(saved) {

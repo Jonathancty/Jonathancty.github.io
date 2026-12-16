@@ -113,8 +113,8 @@ function face(c, t, eyes, mouthX) {
   c.beginPath(); c.moveTo(mouthX - wide, -50); c.quadraticCurveTo(mouthX, -46, mouthX + wide, -51.5); c.stroke();
 }
 
-// Both of them, hand in hand. She stands at (-gap/2, 0) and the partner at (gap/2, 0).
-export function drawCouple(c, { dir, walk, moving, t, gap = 62, hold = 1 }) {
+// Both of them, hand in hand. lantern: she carries hers. She stands at (-gap/2, 0) and the partner at (gap/2, 0).
+export function drawCouple(c, { dir, walk, moving, t, gap = 62, hold = 1, lantern = false }) {
   const side = dir === 'left' || dir === 'right';
   const lift = moving ? Math.abs(Math.cos(walk)) * 3 : 0;
   const hands = () => {
@@ -127,7 +127,7 @@ export function drawCouple(c, { dir, walk, moving, t, gap = 62, hold = 1 }) {
     c.globalAlpha = 1;
   };
   if (side) hands();
-  c.save(); c.translate(-gap / 2, 0); drawGirl(c, { dir, walk, moving, t }); c.restore();
+  c.save(); c.translate(-gap / 2, 0); drawGirl(c, { dir, walk, moving, t, lantern }); c.restore();
   c.save(); c.translate(gap / 2, 0); drawPartner(c, { dir, walk: walk + .6, moving, t }); c.restore();
   if (!side) hands();
 }

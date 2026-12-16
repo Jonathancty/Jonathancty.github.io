@@ -2,9 +2,9 @@
 import { rng } from './maze.js';
 
 const STONE = ['#a98a5f', '#b99a6b', '#97794f', '#8a7054', '#c2a678'];
-const poly = (c, fill, ...pts) => { c.fillStyle = fill; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.fill(); };
-const rect = (c, fill, x, y, w, h) => { c.fillStyle = fill; c.fillRect(x, y, w, h); };
-const snowline = (c, width, ...pts) => { c.strokeStyle = '#f3f5ff'; c.lineWidth = width; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.stroke(); };
+export const poly = (c, fill, ...pts) => { c.fillStyle = fill; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.fill(); };
+export const rect = (c, fill, x, y, w, h) => { c.fillStyle = fill; c.fillRect(x, y, w, h); };
+export const snowline = (c, width, ...pts) => { c.strokeStyle = '#f3f5ff'; c.lineWidth = width; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.stroke(); };
 
 // Uneven blocks of sandstone inside the current clip.
 function blocks(c, x, y, w, h, seed, bw = 13, bh = 6) {
@@ -23,7 +23,7 @@ function stoneShape(c, seed, ...pts) {
   c.restore();
 }
 // A pointed or round-topped window, lit from inside.
-function arch(c, fill, x, y, w, h) {
+export function arch(c, fill, x, y, w, h) {
   c.fillStyle = fill; c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w / 2, y - h + w * .6);
   c.quadraticCurveTo(x - w / 2, y - h + w * .15, x, y - h); c.quadraticCurveTo(x + w / 2, y - h + w * .15, x + w / 2, y - h + w * .6); c.lineTo(x + w / 2, y); c.fill();
 }
@@ -271,4 +271,17 @@ export function drawHome(c, { lit, door, t }) {
     c.beginPath(); c.arc(s * 100, -158 + Math.abs(s) * 76 + (i % 2) * 3, 3.2, 0, 7); c.fill();
   }
   c.globalAlpha = 1;
+}
+
+// The way into the maze, and out: a candy cane arch in a hedge full of lights. far: how far the hedge goes each way.
+export function drawGate(c, far, t) {
+  const glow = c.createRadialGradient(0, -40, 5, 0, -40, 130); glow.addColorStop(0, 'rgba(255,220,140,.85)'); glow.addColorStop(1, 'rgba(255,220,140,0)'); c.fillStyle = glow; c.fillRect(-130, -170, 260, 260);
+  for (const s of [-1, 1]) {
+    c.fillStyle = '#235249'; c.beginPath(); c.roundRect(s > 0 ? 28 : -28 - far, -62, far, 62, 10); c.fill();
+    c.fillStyle = '#3a7d68'; c.beginPath(); c.roundRect(s > 0 ? 28 : -28 - far, -78, far, 40, 14); c.fill();
+    c.fillStyle = '#f5f7ff'; for (let i = 0; i < far / 42; i++) { c.beginPath(); c.ellipse(s * (48 + i * 42), -76, 23, 8, 0, 0, 7); c.fill(); }
+    for (let i = 0; i < far / 18 - .5; i++) { c.fillStyle = ['#ff6b6b', '#ffcf70', '#8fc7ff', '#ff9fc6'][i % 4]; c.globalAlpha = .75 + Math.sin(t * 3 + i) * .25; c.beginPath(); c.arc(s * (36 + i * 18), -26 + (i % 2) * 5, 3.4, 0, 7); c.fill(); } c.globalAlpha = 1;
+  }
+  c.lineWidth = 13; const bow = () => { c.beginPath(); c.moveTo(-32, 0); c.lineTo(-32, -76); c.arc(0, -76, 32, Math.PI, 0); c.lineTo(32, 0); c.stroke(); };
+  c.lineCap = 'butt'; c.strokeStyle = '#fff'; bow(); c.strokeStyle = '#d23b47'; c.setLineDash([11, 12]); bow(); c.setLineDash([]);
 }

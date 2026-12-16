@@ -89,8 +89,16 @@ export function makeFilm(root, { shots, cues, makeScenes }) {
     ctx.fillStyle = '#ffcf70'; for (const s of [-1, 1]) ctx.fillRect(x + (s > 0 ? 14 : -74), y + 30 * u, 60, 1.5);
     ctx.beginPath(); ctx.arc(x, y + 30.7 * u, 2.6, 0, 7); ctx.fill(); ctx.restore();
   }
+  // Where we are, small in the corner
+  function caption(ctx, h, u, text, alpha) {
+    if (!text || alpha <= 0) return;
+    const v = Math.max(u, .8), y = h - bar(h) - 22 * v;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `600 ${21 * v}px Fredoka, system-ui, sans-serif`;
+    ctx.shadowColor = 'rgba(8,12,44,.9)'; ctx.shadowBlur = 9;
+    ctx.fillStyle = '#ffcf70'; ctx.fillRect(20, y - 12 * v, 3, 24 * v); ctx.fillStyle = '#fff6e0'; ctx.fillText(text, 32, y + 1); ctx.restore();
+  }
   const look = (x, y) => { spot = { x, y }; };
-  const scenes = makeScenes({ stage, place, still, sky, moon, snow, ground, erica, pines, title, look });
+  const scenes = makeScenes({ stage, place, still, sky, moon, snow, ground, erica, pines, title, caption, look });
 
   function draw(ctx, { w, h }) {
     const { name, p, seconds } = shotAt(shots, at);

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkOpening, checkClosing } from '../opening-check.mjs';
-import { shotAt, lengthOf, OPENING, HOMEWARD } from '../../../erica/js/shots.js';
+import { shotAt, startOf, lengthOf, OPENING, HOMEWARD } from '../../../erica/js/shots.js';
 
 const good = { line: 'A story', from: 'Northtown', to: 'Southtown' };
 test('no opening words is fine', () => assert.equal(checkOpening(undefined), null));
@@ -20,13 +20,23 @@ test('the shots follow each other and end', () => {
   assert.deepEqual({ ...shotAt(OPENING, 25) }, { name: 'walk', p: 1, seconds: 2.3 });
   assert.equal(shotAt(OPENING, 99).p, 1);
 });
-test('the way home ends at the house, in about 22 seconds', () => {
-  assert.deepEqual(HOMEWARD.map(([n]) => n), ['tree', 'hill', 'bridge', 'window', 'home']);
-  assert.ok(Math.abs(lengthOf(HOMEWARD) - 22) < 1);
+test('the way home passes every place and ends at the house, in about 33 seconds', () => {
+  assert.deepEqual(HOMEWARD.map(([n]) => n), ['tree', 'gate', 'forest', 'minster', 'square', 'river', 'window', 'home']);
+  assert.ok(Math.abs(lengthOf(HOMEWARD) - 33) < 1);
   assert.deepEqual([shotAt(HOMEWARD, 0).name, shotAt(HOMEWARD, 99).name, shotAt(HOMEWARD, 99).p], ['tree', 'home', 1]);
 });
 test('the closing line may be left out, but not blank', () => {
   assert.equal(checkClosing(undefined), null);
   assert.equal(checkClosing({ line: 'The End' }), null);
   for (const line of ['', ' ', 3, undefined]) assert.match(checkClosing({ line }), /closing\.line/);
+});
+test('a shot knows when it starts', () => {
+  assert.equal(startOf(OPENING, 'sky'), 0);
+  assert.ok(Math.abs(startOf(OPENING, 'bridge') - 11.2) < 1e-9);
+  for (const [name] of HOMEWARD) assert.equal(shotAt(HOMEWARD, startOf(HOMEWARD, name) + 1e-6).name, name);
+});
+test('the stops on the way home are four short names, or left out', () => {
+  const stops = ['Oldtown', 'Midtown', 'Riverside', 'Hometown'];
+  assert.equal(checkClosing({ line: 'x', stops }), null);
+  for (const bad of [[], stops.slice(1), [...stops.slice(1), ' '], 'Oldtown', [...stops.slice(1), 'A name that is far too long']]) assert.match(checkClosing({ line: 'x', stops: bad }), /closing\.stops/);
 });

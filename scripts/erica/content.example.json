@@ -12,7 +12,8 @@
     "to": "Southtown"
   },
   "closing": {
-    "line": "The End"
+    "line": "The End",
+    "stops": ["Oldtown", "Midtown", "Riverside", "Hometown"]
   },
   "questions": [
     {

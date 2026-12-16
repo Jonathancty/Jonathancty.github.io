@@ -1,5 +1,5 @@
 // The two shots on board that both films share: the train on the viaduct, and the seat by the window.
-// home: they are both on it, going back the other way.
+// home: they sit by the window together.
 import { ease, mix, part } from './film.js';
 import { drawCathedral, drawHill, drawHouse, drawArches } from './places.js';
 import { drawTrain, windowAt } from './train.js';
@@ -13,8 +13,7 @@ const HER = { car: 1, seat: 2 }; // the window with a light in it
 export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }, home = false) {
   return {
     // Across the viaduct, the cathedral behind: one window glows
-    bridge(ctx, w, h, played, u) {
-      const p = home ? 1 - played : played, way = home ? -1 : 1; // the way home is the same view, the other way round
+    bridge(ctx, w, h, p, u) {
       const deck = h * .6, k = u * .74, x = mix(w * .04, w * .86, p);
       sky(ctx, w, h, { y: h * .72, shift: -p * 16 }); moon(ctx, w * .82 - p * 10, h * .2, 21 * u);
       place(w * .4 - p * 26 * u, deck - 40 * u, u * .8, () => {
@@ -25,13 +24,13 @@ export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }
       ground(ctx, w, h, deck + 6 * u, '#8f9bd0', '#c9d2f3');
       for (let i = 0; i < 12; i++) place(((i * 97 - p * 44) * u + w * 2) % (w + 130 * u) - 60 * u, deck + (74 + (i % 4) * 17) * u, u * .8, () => drawHouse(ctx, i + 10));
       place(w / 2 - p * 60 * u, deck, u, () => still(ctx, 'arches', u, [-w / u, -30, w * 2 / u, h * .5 / u + 30], (c) => drawArches(c, -w / u, w / u, h * .5 / u)));
-      place(x, deck - 5 * u, k, () => { ctx.scale(way, 1); drawTrain(ctx, { nose: -windowAt(HER), cars: 5, her: { ...HER, both: home }, t: stage.t }); });
+      place(x, deck - 5 * u, k, () => drawTrain(ctx, { nose: -windowAt(HER), cars: 5, her: HER, t: stage.t }));
       ctx.fillStyle = '#fff'; // snow kicked up behind the wheels
-      for (let i = 0; i < 26; i++) { const a = (stage.t * 1.6 + i * .618) % 1; ctx.globalAlpha = (1 - a) * .6; ctx.beginPath(); ctx.arc(x - way * ((i * 31 % 420) * k + a * 40 * u), deck - 8 * u - a * 14 * u, (1 + a * 4) * u, 0, 7); ctx.fill(); }
+      for (let i = 0; i < 26; i++) { const a = (stage.t * 1.6 + i * .618) % 1; ctx.globalAlpha = (1 - a) * .6; ctx.beginPath(); ctx.arc(x - (i * 31 % 420) * k - a * 40 * u, deck - 8 * u - a * 14 * u, (1 + a * 4) * u, 0, 7); ctx.fill(); }
       ctx.globalAlpha = 1;
       for (let i = 0; i < 7; i++) place(((i * 128 - p * 190) * u + w * 3) % (w + 220 * u) - 100 * u, h * .93 + (i % 2) * 24 * u, u * (1.8 + (i % 3) * .3), () => drawHouse(ctx, i + 30));
       pines(ctx, [0, 1, 2, 3].map((i) => [((i * 190 + 60 - p * 260) * u + w * 3) % (w + 240 * u) - 110 * u, h * 1.0, u * 1.5]), '#1d3559');
-      snow(ctx, w, h, -60 * way);
+      snow(ctx, w, h, -60);
     },
     // Close to: she watches the night go by
     window(ctx, w, h, p, u) {

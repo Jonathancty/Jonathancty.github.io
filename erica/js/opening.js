@@ -2,7 +2,7 @@
 import { makeFilm, ease, part, mix } from './film.js';
 import { OPENING } from './shots.js';
 import { makeRide } from './ride.js';
-import { drawCathedral, drawHill, drawHouse, drawStationFront, drawPlatform, drawSign, drawCity } from './places.js';
+import { drawCathedral, drawHill, drawHouse, drawStationFront, drawPlatform, drawSign, drawCity, drawGate } from './places.js';
 import { drawTrain } from './train.js';
 import { sfx } from './audio.js';
 
@@ -92,17 +92,7 @@ function makeScenes(tools) {
       ground(ctx, w, h, y - 2, '#d9e1fa', '#8793c9');
       const path = ctx.createLinearGradient(0, y, 0, h); path.addColorStop(0, 'rgba(255,222,150,.75)'); path.addColorStop(1, 'rgba(255,246,225,.15)');
       ctx.fillStyle = path; ctx.beginPath(); ctx.moveTo(w / 2 - 22 * k, y); ctx.lineTo(w / 2 + 22 * k, y); ctx.quadraticCurveTo(w / 2 + 40 * k, h * .75, w / 2 + 120 * k, h); ctx.lineTo(w / 2 - 120 * k, h); ctx.quadraticCurveTo(w / 2 - 40 * k, h * .75, w / 2 - 22 * k, y); ctx.fill();
-      place(w / 2, y + 8 * k, k, () => {
-        const glow = ctx.createRadialGradient(0, -40, 5, 0, -40, 130); glow.addColorStop(0, 'rgba(255,220,140,.85)'); glow.addColorStop(1, 'rgba(255,220,140,0)'); ctx.fillStyle = glow; ctx.fillRect(-130, -170, 260, 260);
-        for (const s of [-1, 1]) {
-          ctx.fillStyle = '#235249'; ctx.beginPath(); ctx.roundRect(s > 0 ? 28 : -28 - far, -62, far, 62, 10); ctx.fill();
-          ctx.fillStyle = '#3a7d68'; ctx.beginPath(); ctx.roundRect(s > 0 ? 28 : -28 - far, -78, far, 40, 14); ctx.fill();
-          ctx.fillStyle = '#f5f7ff'; for (let i = 0; i < far / 42; i++) { ctx.beginPath(); ctx.ellipse(s * (48 + i * 42), -76, 23, 8, 0, 0, 7); ctx.fill(); }
-          for (let i = 0; i < far / 18 - .5; i++) { ctx.fillStyle = ['#ff6b6b', '#ffcf70', '#8fc7ff', '#ff9fc6'][i % 4]; ctx.globalAlpha = .75 + Math.sin(stage.t * 3 + i) * .25; ctx.beginPath(); ctx.arc(s * (36 + i * 18), -26 + (i % 2) * 5, 3.4, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
-        }
-        ctx.lineWidth = 13; const bow = () => { ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(-32, -76); ctx.arc(0, -76, 32, Math.PI, 0); ctx.lineTo(32, 0); ctx.stroke(); };
-        ctx.lineCap = 'butt'; ctx.strokeStyle = '#fff'; bow(); ctx.strokeStyle = '#d23b47'; ctx.setLineDash([11, 12]); bow(); ctx.setLineDash([]);
-      });
+      place(w / 2, y + 8 * k, k, () => drawGate(ctx, far, stage.t));
       ctx.fillStyle = 'rgba(100,110,175,.45)'; // the footprints she leaves
       for (let i = 0; i < 14; i++) { const f = i / 14; if (f > q) break; const fy = mix(h * .9, y + 26 * k, f), s = mix(1.15, .5, f) * k; ctx.beginPath(); ctx.ellipse(w / 2 + (i % 2 ? 7 : -7) * s, fy, 4.5 * s, 3 * s, 0, 0, 7); ctx.fill(); }
       erica(ctx, w / 2, mix(h * .9, y + 24 * k, q), mix(1.15, .5, q) * k, { dir: 'up', moving: true, walk: p * 26 });

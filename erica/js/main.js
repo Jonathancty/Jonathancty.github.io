@@ -223,7 +223,7 @@ async function toTree(revisit, travel = !sawNote() && !homeward.calm) {
   if (!travel) { note(); return; }
   saveStage('home');
   // The journey back, together. It ends at the window where the snow globe stands.
-  await go('circle', 'homeward', () => homeward.play({ line: content.closing?.line ?? 'The End', tree: picture }));
+  await go('circle', 'homeward', () => homeward.play({ line: 'The End', ...content.closing, tree: picture }));
   await wipe('circle', note, { from: homeward.spot() });
 }
 

@@ -215,8 +215,8 @@ async function toGift(already, how) {
   toTree(litTree());
 }
 
-async function toTree(revisit) {
-  const all = content.memories ?? [], travel = !sawNote() && !homeward.calm;
+async function toTree(revisit, travel = !sawNote() && !homeward.calm) {
+  const all = content.memories ?? [];
   const found = myAlbum().filter((i) => i < all.length);
   const picture = await go('snow', 'tree', () => tree.play(all, found, (m) => openPhoto(m, 'Back to the tree'), revisit, travel ? "Let's go home" : undefined));
   const note = () => { homeward.stop(); show('ending'); saveStage('note'); ending.show(picture, content.ending, { quick: revisit && !travel }); };
@@ -249,7 +249,7 @@ const fresh = () => { if (content) { clearProgress(); playMaze(null); } };
 $('start').addEventListener('click', () => { if (content) playMaze(loadProgress()); });
 $('restart').addEventListener('click', fresh);
 $('again').addEventListener('click', fresh);
-$('to-tree').addEventListener('click', () => toTree(true));
+$('to-tree').addEventListener('click', () => toTree(true, false));
 $('peek').addEventListener('click', () => toGift(true, 'snow'));
 
 // Phones can close the page without warning, so save often and whenever it is hidden.

@@ -1,178 +1,176 @@
 {
-  "updated_at": "2026-12-16T21:31:07.202958+00:00",
+  "updated_at": "2026-12-17T18:13:16.071855+00:00",
   "top_trending": {
-    "ticker": "ZETA",
-    "name": "Zeta Global Holdings Corp.",
+    "ticker": "WOLF",
+    "name": "Wolfspeed, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 15596,
-    "price": 34.32,
-    "change_pct": "+2.39%",
+    "tweet_volume": 20602,
+    "price": 28.89,
+    "change_pct": "+33.50%",
     "key_topics": [
-      "Price Target",
-      "AI",
-      "Revenue"
+      "Revenue",
+      "Squeeze",
+      "Chips"
     ]
   },
   "trending_list": [
     {
-      "ticker": "AXSM",
-      "name": "Axsome Therapeutics, Inc.",
+      "ticker": "KYTX",
+      "name": "Kyverna Therapeutics, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 12119,
-      "price": 135.61,
-      "change_pct": "-9.79%",
+      "tweet_volume": 1683,
+      "price": 6.02,
+      "change_pct": "+21.27%",
       "key_topics": [
-        "FDA",
-        "Price Target",
+        "Market",
+        "Squeeze",
+        "Buyout"
+      ]
+    },
+    {
+      "ticker": "INOD",
+      "name": "Innodata Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 11941,
+      "price": 32.16,
+      "change_pct": "+8.12%",
+      "key_topics": [
+        "Market",
+        "Earnings",
+        "Buyout"
+      ]
+    },
+    {
+      "ticker": "GIS",
+      "name": "General Mills, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 8026,
+      "price": 30.39,
+      "change_pct": "+0.35%",
+      "key_topics": [
+        "Usa"
+      ]
+    },
+    {
+      "ticker": "LPTH",
+      "name": "LightPath Technologies, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 8814,
+      "price": 6.84,
+      "change_pct": "+9.44%",
+      "key_topics": [
+        "Market",
+        "Earnings",
+        "CEO"
+      ]
+    },
+    {
+      "ticker": "TEM",
+      "name": "Tempus AI, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 22090,
+      "price": 64.54,
+      "change_pct": "+10.57%",
+      "key_topics": [
+        "Revenue",
+        "AI",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "MGNI",
+      "name": "Magnite, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 12084,
+      "price": 32.06,
+      "change_pct": "+2.69%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "CMPS",
+      "name": "COMPASS Pathways Plc - American",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 10373,
+      "price": 10.62,
+      "change_pct": "+10.51%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "FDA"
+      ]
+    },
+    {
+      "ticker": "ZETA",
+      "name": "Zeta Global Holdings Corp.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 15611,
+      "price": 37.38,
+      "change_pct": "+8.92%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "Update"
+      ]
+    },
+    {
+      "ticker": "BSX",
+      "name": "Boston Scientific Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 9204,
+      "price": 45.55,
+      "change_pct": "-0.36%",
+      "key_topics": [
+        "Catish"
+      ]
+    },
+    {
+      "ticker": "TE",
+      "name": "T1 Energy Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 17415,
+      "price": 0.77,
+      "change_pct": "-29.08%",
+      "key_topics": [
+        "AI",
+        "Market",
         "Growth"
-      ]
-    },
-    {
-      "ticker": "BCRX",
-      "name": "BioCryst Pharmaceuticals, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 37024,
-      "price": 7.16,
-      "change_pct": "-1.24%",
-      "key_topics": [
-        "Update",
-        "Growth",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "LSCC",
-      "name": "Lattice Semiconductor Corporati",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 3792,
-      "price": 170.5,
-      "change_pct": "+8.47%",
-      "key_topics": [
-        "Growth",
-        "AI",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "SHAZ",
-      "name": "SharonAI Holdings, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2289,
-      "price": 27.97,
-      "change_pct": "+16.49%",
-      "key_topics": [
-        "Squeeze",
-        "AI",
-        "Revenue"
-      ]
-    },
-    {
-      "ticker": "CORT",
-      "name": "Corcept Therapeutics Incorporat",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 4541,
-      "price": 76.68,
-      "change_pct": "+0.89%",
-      "key_topics": [
-        "Trial",
-        "FDA",
-        "Growth"
-      ]
-    },
-    {
-      "ticker": "FRVO",
-      "name": "Fervo Energy Company",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2329,
-      "price": 16.55,
-      "change_pct": "+22.59%",
-      "key_topics": [
-        "Trial",
-        "Squeeze",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "OKLO",
-      "name": "Oklo Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 40757,
-      "price": 18.6,
-      "change_pct": "+2.03%",
-      "key_topics": [
-        "Trial",
-        "Price Target",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "AG",
-      "name": "First Majestic Silver Corp.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 20030,
-      "price": 10.48,
-      "change_pct": "-10.96%",
-      "key_topics": [
-        "Firstmajestic",
-        "Silver"
-      ]
-    },
-    {
-      "ticker": "APLD",
-      "name": "Applied Digital Corporation",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 49004,
-      "price": 11.0,
-      "change_pct": "+6.08%",
-      "key_topics": [
-        "AI",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "NVAX",
-      "name": "Novavax, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 108228,
-      "price": 6.94,
-      "change_pct": "-3.48%",
-      "key_topics": [
-        "CEO",
-        "Squeeze",
-        "Price Target"
       ]
     }
   ]

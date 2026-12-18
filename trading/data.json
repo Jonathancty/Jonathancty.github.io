@@ -1,176 +1,175 @@
 {
-  "updated_at": "2026-12-17T18:13:16.071855+00:00",
+  "updated_at": "2026-12-18T17:59:01.370470+00:00",
   "top_trending": {
-    "ticker": "WOLF",
-    "name": "Wolfspeed, Inc.",
+    "ticker": "BB",
+    "name": "BlackBerry Limited",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 20602,
-    "price": 28.89,
-    "change_pct": "+33.50%",
+    "tweet_volume": 152432,
+    "price": 12.79,
+    "change_pct": "+9.23%",
     "key_topics": [
-      "Revenue",
-      "Squeeze",
-      "Chips"
+      "AI",
+      "Market",
+      "Guidance"
     ]
   },
   "trending_list": [
     {
-      "ticker": "KYTX",
-      "name": "Kyverna Therapeutics, Inc.",
+      "ticker": "CCL",
+      "name": "Carnival Corporation Ltd.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 1683,
-      "price": 6.02,
-      "change_pct": "+21.27%",
+      "tweet_volume": 89428,
+      "price": 31.45,
+      "change_pct": "+7.17%",
+      "key_topics": [
+        "AI",
+        "Market",
+        "Guidance"
+      ]
+    },
+    {
+      "ticker": "LEGN",
+      "name": "Legend Biotech Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 1612,
+      "price": 20.24,
+      "change_pct": "+12.01%",
+      "key_topics": [
+        "Demand",
+        "AI",
+        "Update"
+      ]
+    },
+    {
+      "ticker": "PSQL",
+      "name": "Pasqal Holding SA",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 1589,
+      "price": 7.94,
+      "change_pct": "+13.43%",
+      "key_topics": [
+        "AI"
+      ]
+    },
+    {
+      "ticker": "AGLT",
+      "name": "Agility Robotics, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 15107,
+      "price": 13.42,
+      "change_pct": "+5.42%",
+      "key_topics": [
+        "Launch",
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "CELH",
+      "name": "Celsius Holdings, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 31116,
+      "price": 35.96,
+      "change_pct": "+3.99%",
       "key_topics": [
         "Market",
-        "Squeeze",
-        "Buyout"
+        "Price Target",
+        "AI"
       ]
     },
     {
-      "ticker": "INOD",
-      "name": "Innodata Inc.",
+      "ticker": "FEIM",
+      "name": "Frequency Electronics, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 11941,
-      "price": 32.16,
-      "change_pct": "+8.12%",
+      "tweet_volume": 1160,
+      "price": 101.64,
+      "change_pct": "+6.23%",
       "key_topics": [
-        "Market",
-        "Earnings",
-        "Buyout"
+        "Feim"
       ]
     },
     {
-      "ticker": "GIS",
-      "name": "General Mills, Inc.",
+      "ticker": "HYMC",
+      "name": "Hycroft Mining Holding Corporat",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 8026,
-      "price": 30.39,
-      "change_pct": "+0.35%",
+      "tweet_volume": 20645,
+      "price": 16.88,
+      "change_pct": "-3.76%",
       "key_topics": [
-        "Usa"
+        "Hymc",
+        "Gold",
+        "Silver"
       ]
     },
     {
-      "ticker": "LPTH",
-      "name": "LightPath Technologies, Inc.",
+      "ticker": "FTNT",
+      "name": "Fortinet, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 8814,
-      "price": 6.84,
-      "change_pct": "+9.44%",
+      "tweet_volume": 13927,
+      "price": 188.97,
+      "change_pct": "+5.28%",
       "key_topics": [
-        "Market",
-        "Earnings",
-        "CEO"
+        "Chips",
+        "AI",
+        "Growth"
       ]
     },
     {
-      "ticker": "TEM",
-      "name": "Tempus AI, Inc.",
+      "ticker": "BBAI",
+      "name": "BigBear.ai, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 22090,
-      "price": 64.54,
-      "change_pct": "+10.57%",
+      "tweet_volume": 54522,
+      "price": 1.75,
+      "change_pct": "+9.17%",
       "key_topics": [
-        "Revenue",
         "AI",
         "Earnings"
       ]
     },
     {
-      "ticker": "MGNI",
-      "name": "Magnite, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "RGTI",
+      "name": "Rigetti Computing, Inc.",
+      "sentiment_delta": 0.867,
+      "current_sentiment": 0.867,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 12084,
-      "price": 32.06,
-      "change_pct": "+2.69%",
+      "bullish_pct": 93,
+      "tweet_volume": 52611,
+      "price": 12.63,
+      "change_pct": "+12.31%",
       "key_topics": [
         "AI",
-        "Market",
-        "Squeeze"
-      ]
-    },
-    {
-      "ticker": "CMPS",
-      "name": "COMPASS Pathways Plc - American",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 10373,
-      "price": 10.62,
-      "change_pct": "+10.51%",
-      "key_topics": [
-        "AI",
-        "Market",
-        "FDA"
-      ]
-    },
-    {
-      "ticker": "ZETA",
-      "name": "Zeta Global Holdings Corp.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 15611,
-      "price": 37.38,
-      "change_pct": "+8.92%",
-      "key_topics": [
-        "AI",
-        "Market",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "BSX",
-      "name": "Boston Scientific Corporation",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 9204,
-      "price": 45.55,
-      "change_pct": "-0.36%",
-      "key_topics": [
-        "Catish"
-      ]
-    },
-    {
-      "ticker": "TE",
-      "name": "T1 Energy Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 17415,
-      "price": 0.77,
-      "change_pct": "-29.08%",
-      "key_topics": [
-        "AI",
-        "Market",
-        "Growth"
+        "Growth",
+        "Market"
       ]
     }
   ]

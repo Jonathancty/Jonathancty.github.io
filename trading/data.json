@@ -1,160 +1,116 @@
 {
-  "updated_at": "2026-12-19T17:28:02.511143+00:00",
+  "updated_at": "2026-12-20T17:36:56.395199+00:00",
   "top_trending": {
-    "ticker": "TRLV",
-    "name": "Trulieve Cannabis Corp. Subordi",
+    "ticker": "XLE",
+    "name": "State Street Energy Select Sect",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 7908,
-    "price": 8.85,
-    "change_pct": "-19.33%",
+    "tweet_volume": 24933,
+    "price": 60.05,
+    "change_pct": "+2.32%",
     "key_topics": [
-      "Market",
-      "AI",
-      "FDA"
+      "Sectorbreadth",
+      "Tech",
+      "Ibdpartner"
     ]
   },
   "trending_list": [
     {
-      "ticker": "CDE",
-      "name": "Coeur Mining, Inc.",
+      "ticker": "NTLA",
+      "name": "Intellia Therapeutics, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 6936,
-      "price": 12.6,
-      "change_pct": "+1.45%",
+      "tweet_volume": 15341,
+      "price": 9.7,
+      "change_pct": "-3.19%",
       "key_topics": [
-        "Market",
-        "Price Target",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "VST",
-      "name": "Vistra Corp.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 18878,
-      "price": 139.86,
-      "change_pct": "+3.22%",
-      "key_topics": [
-        "Market",
+        "Growth",
         "AI",
-        "Guidance"
+        "Market"
       ]
     },
     {
-      "ticker": "INOD",
-      "name": "Innodata Inc.",
+      "ticker": "AGEN",
+      "name": "Agenus Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 11952,
-      "price": 33.18,
-      "change_pct": "+6.65%",
+      "tweet_volume": 12982,
+      "price": 6.91,
+      "change_pct": "-8.60%",
       "key_topics": [
-        "AI"
-      ]
-    },
-    {
-      "ticker": "IBIT",
-      "name": "iShares Bitcoin Trust ETF",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 21005,
-      "price": 25.82,
-      "change_pct": "-0.88%",
-      "key_topics": [
-        "Market",
-        "Crypto",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "JBL",
-      "name": "Jabil Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 4015,
-      "price": 312.96,
-      "change_pct": "+1.61%",
-      "key_topics": [
-        "Jbl",
-        "Elliottwave",
-        "Stocks"
-      ]
-    },
-    {
-      "ticker": "MGNI",
-      "name": "Magnite, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 12086,
-      "price": 32.88,
-      "change_pct": "-0.27%",
-      "key_topics": [
-        "Market",
+        "Buyout",
         "AI",
-        "Update"
+        "Market"
       ]
     },
     {
-      "ticker": "HIMX",
-      "name": "Himax Technologies, Inc.",
+      "ticker": "RIGL",
+      "name": "Rigel Pharmaceuticals, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 18631,
-      "price": 7.96,
-      "change_pct": "+0.89%",
+      "tweet_volume": 12495,
+      "price": 38.11,
+      "change_pct": "-2.88%",
       "key_topics": [
-        "Market",
+        "Growth",
         "AI",
-        "Growth"
+        "Market"
       ]
     },
     {
-      "ticker": "AGLT",
-      "name": "Agility Robotics, Inc.",
+      "ticker": "SNDX",
+      "name": "Syndax Pharmaceuticals, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 15118,
-      "price": 13.49,
-      "change_pct": "+5.97%",
+      "tweet_volume": 3877,
+      "price": 8.18,
+      "change_pct": "-2.85%",
       "key_topics": [
-        "Market",
-        "Price Target",
-        "AI"
+        "Growth",
+        "AI",
+        "Acquisition"
       ]
     },
     {
-      "ticker": "FXAIX",
-      "name": "Fidelity 500 Index Fund",
+      "ticker": "LU",
+      "name": "Lufax Holding Ltd",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 705,
-      "price": 253.47,
-      "change_pct": "+1.12%",
+      "tweet_volume": 1520,
+      "price": 7.79,
+      "change_pct": "-1.02%",
       "key_topics": [
-        "Trump"
+        "AI",
+        "Update",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "TEM",
+      "name": "Tempus AI, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 22107,
+      "price": 67.71,
+      "change_pct": "+2.92%",
+      "key_topics": [
+        "Growth",
+        "AI",
+        "Chips"
       ]
     },
     {
@@ -164,13 +120,59 @@
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 37561,
+      "tweet_volume": 37587,
       "price": 10.2,
       "change_pct": "+3.55%",
       "key_topics": [
-        "Market",
         "AI",
-        "Demand"
+        "Demand",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "CL",
+      "name": "Colgate-Palmolive Company",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 4529,
+      "price": 95.2,
+      "change_pct": "+1.01%",
+      "key_topics": [
+        "Trading",
+        "Elliottwave"
+      ]
+    },
+    {
+      "ticker": "VIG",
+      "name": "Vanguard Div Appreciation ETF",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 4994,
+      "price": 241.9,
+      "change_pct": "+1.25%",
+      "key_topics": [
+        "Growth",
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "PSQL",
+      "name": "Pasqal Holding SA",
+      "sentiment_delta": 0.867,
+      "current_sentiment": 0.867,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 1643,
+      "price": 7.41,
+      "change_pct": "+5.86%",
+      "key_topics": [
+        "AI",
+        "Market"
       ]
     }
   ]

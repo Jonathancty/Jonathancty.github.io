@@ -1,178 +1,176 @@
 {
-  "updated_at": "2026-12-21T21:26:50.368188+00:00",
+  "updated_at": "2026-12-22T19:48:54.391514+00:00",
   "top_trending": {
-    "ticker": "BBWI",
-    "name": "Bath & Body Works, Inc.",
+    "ticker": "USAR",
+    "name": "USA Rare Earth, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 1874,
-    "price": 13.92,
-    "change_pct": "-7.32%",
+    "tweet_volume": 21334,
+    "price": 5.65,
+    "change_pct": "+8.65%",
     "key_topics": [
-      "AI",
-      "Market"
+      "Market",
+      "FDA",
+      "AI"
     ]
   },
   "trending_list": [
     {
-      "ticker": "VST",
-      "name": "Vistra Corp.",
+      "ticker": "UUUU",
+      "name": "Energy Fuels Inc",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 18971,
-      "price": 148.9,
-      "change_pct": "+6.46%",
+      "tweet_volume": 23668,
+      "price": 6.13,
+      "change_pct": "+5.41%",
       "key_topics": [
-        "Price Target",
+        "Market",
+        "Squeeze",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "BHC",
+      "name": "Bausch Health Companies Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 41696,
+      "price": 8.77,
+      "change_pct": "+1.33%",
+      "key_topics": [
+        "Market",
+        "AI",
+        "FDA"
+      ]
+    },
+    {
+      "ticker": "OMER",
+      "name": "Omeros Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 11875,
+      "price": 15.28,
+      "change_pct": "+5.64%",
+      "key_topics": [
+        "Market",
+        "AI",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "AMKR",
+      "name": "Amkor Technology, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 6565,
+      "price": 30.19,
+      "change_pct": "-6.85%",
+      "key_topics": [
         "Chips",
-        "Trial"
+        "AI",
+        "Earnings"
       ]
     },
     {
-      "ticker": "BA",
-      "name": "Boeing Company (The)",
+      "ticker": "XLE",
+      "name": "State Street Energy Select Sect",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 198307,
-      "price": 161.18,
-      "change_pct": "+3.10%",
+      "tweet_volume": 24940,
+      "price": 61.49,
+      "change_pct": "+1.56%",
       "key_topics": [
-        "Optionstrading",
-        "Stockmarket",
-        "Cmqc"
+        "Sectorbreadth"
       ]
     },
     {
-      "ticker": "BB",
-      "name": "BlackBerry Limited",
+      "ticker": "RVMD",
+      "name": "Revolution Medicines, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 152625,
-      "price": 13.39,
-      "change_pct": "+5.27%",
+      "tweet_volume": 3590,
+      "price": 174.69,
+      "change_pct": "+0.34%",
       "key_topics": [
-        "Blackberry",
-        "Qnx",
-        "Stocks"
+        "Market",
+        "AI",
+        "FDA"
       ]
     },
     {
-      "ticker": "TGTX",
-      "name": "TG Therapeutics, Inc.",
+      "ticker": "CLF",
+      "name": "Cleveland-Cliffs Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 22017,
-      "price": 65.22,
-      "change_pct": "+0.32%",
+      "tweet_volume": 32922,
+      "price": 12.84,
+      "change_pct": "+2.72%",
       "key_topics": [
-        "Buyout",
-        "Squeeze",
+        "Market",
+        "AI",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "CEG",
+      "name": "Constellation Energy Corporatio",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 13113,
+      "price": 278.68,
+      "change_pct": "-0.73%",
+      "key_topics": [
+        "Recession"
+      ]
+    },
+    {
+      "ticker": "TRLV",
+      "name": "Trulieve Cannabis Corp. Subordi",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 7929,
+      "price": 8.02,
+      "change_pct": "-5.71%",
+      "key_topics": [
+        "Market",
+        "AI",
         "Growth"
       ]
     },
     {
-      "ticker": "XE",
-      "name": "X-Energy, Inc.",
+      "ticker": "AUPH",
+      "name": "Aurinia Pharmaceuticals Inc",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 4603,
-      "price": 10.39,
-      "change_pct": "+9.25%",
+      "tweet_volume": 46375,
+      "price": 14.96,
+      "change_pct": "+2.89%",
       "key_topics": [
-        "Nuclearenergy",
-        "Datacenters",
-        "Energy"
-      ]
-    },
-    {
-      "ticker": "PGY",
-      "name": "Pagaya Technologies Ltd.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 8788,
-      "price": 14.94,
-      "change_pct": "-5.38%",
-      "key_topics": [
-        "Guidance",
-        "Revenue",
+        "Market",
+        "AI",
         "Growth"
-      ]
-    },
-    {
-      "ticker": "CRMD",
-      "name": "CorMedix Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 23865,
-      "price": 5.95,
-      "change_pct": "+7.01%",
-      "key_topics": [
-        "Launch",
-        "Market",
-        "Trial"
-      ]
-    },
-    {
-      "ticker": "XRX",
-      "name": "Xerox Holdings Corporation",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 4321,
-      "price": 1.07,
-      "change_pct": "+42.67%",
-      "key_topics": [
-        "AI",
-        "Squeeze",
-        "Buyout"
-      ]
-    },
-    {
-      "ticker": "RIVN",
-      "name": "Rivian Automotive, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 88670,
-      "price": 13.86,
-      "change_pct": "+10.26%",
-      "key_topics": [
-        "AI",
-        "Squeeze"
-      ]
-    },
-    {
-      "ticker": "HAWK",
-      "name": "HawkEye 360, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 1162,
-      "price": 23.0,
-      "change_pct": "+12.69%",
-      "key_topics": [
-        "Market",
-        "Price Target",
-        "Revenue"
       ]
     }
   ]

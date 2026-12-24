@@ -11,6 +11,7 @@ import { makeTree } from './tree.js';
 import { makeWipe } from './wipe.js';
 import { makeOpening } from './opening.js';
 import { makeHomeward } from './homeward.js';
+import { makeBoss } from './boss.js';
 import { loadProgress, saveProgress, saveStage, myBox, myAlbum, addToAlbum, clearProgress, rememberWord, recallWord, forgetWord } from './progress.js';
 
 // Older phones draw square corners instead of failing.
@@ -27,14 +28,14 @@ const WRONG = [
   'Peek at the hint again, you can do it ❤️',
 ];
 
-const TUNES = { gate: 'deck', welcome: 'deck', opening: 'quest', maze: 'jingle', question: 'wish', wheel: 'bells', gift: 'joy', tree: 'tannenbaum', homeward: 'stroll', ending: 'silent' };
+const TUNES = { gate: 'deck', welcome: 'deck', opening: 'quest', maze: 'jingle', question: 'wish', boss: 'hall', wheel: 'bells', gift: 'joy', tree: 'tannenbaum', homeward: 'stroll', ending: 'silent' };
 
 function show(name) {
   music(TUNES[name]);
   document.querySelectorAll('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
   document.body.classList.toggle('in-maze', name === 'maze');
   document.body.classList.toggle('in-room', name === 'question');
-  document.body.classList.toggle('in-film', name === 'opening' || name === 'homeward');
+  document.body.classList.toggle('in-film', ['opening', 'homeward', 'boss'].includes(name));
   document.querySelector('main').scrollTop = 0;
   document.querySelector(`[data-screen="${name}"] h1[tabindex]`)?.focus({ preventScroll: true });
 }
@@ -171,9 +172,15 @@ const game = makeGame(mazeScreen, {
     game.stop();
     sfx('door');
     // Whichever door comes first, the questions are asked in order.
-    const n = game.found.filter(Boolean).length, item = content.questions[n];
-    let asked;
-    await wipe('circle', () => { show('question'); asked = question.ask(door, item, n + 1); }, { from: game.spot(door) });
+    const n = game.found.filter(Boolean).length, item = content.questions[n], final = n === 2;
+    let asked, from = game.spot(door);
+    if (final && !boss.calm) { // the last door has a film of its own
+      let playing;
+      await wipe('circle', () => { show('boss'); playing = boss.play({ door }); }, { from });
+      await playing;
+      from = boss.spot();
+    }
+    await wipe('circle', () => { boss.stop(); show('question'); if (final) music(TUNES.boss); asked = question.ask(door, item, n + 1, final); }, { from });
     const pick = await asked;
     answers[n] = pick;
     game.finishDoor(door);
@@ -187,7 +194,7 @@ const game = makeGame(mazeScreen, {
 
 const screen = (name) => document.querySelector(`[data-screen="${name}"]`);
 const wheel = makeWheel(screen('wheel')), gift = makeGift(screen('gift')), ending = makeEnding(screen('ending')), tree = makeTree(screen('tree'));
-const opening = makeOpening(screen('opening')), homeward = makeHomeward(screen('homeward'));
+const opening = makeOpening(screen('opening')), homeward = makeHomeward(screen('homeward')), boss = makeBoss(screen('boss'));
 
 // Shows a screen and starts its scene, behind a scene change when there is one. Resolves with the scene's result.
 async function go(how, name, scene) {

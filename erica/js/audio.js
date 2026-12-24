@@ -46,6 +46,13 @@ export const TRACKS = {
       B4:1 C5:1 D5:1 E5:1 B4:1 A4:1 G4:1 F#4:1 E4:4`,
     chords: 'Em Em Em C B Em Em C B Am G Em D G B Em D G B Em',
   },
+  // In the Hall of the Mountain King
+  hall: {
+    tempo: 152, bar: 4, feel: 'bold',
+    tune: `${[3, 4].map((o) => `A${o}:.5 B${o}:.5 C${o + 1}:.5 D${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:1 D#${o + 1}:.5 B${o}:.5 D#${o + 1}:1 D${o + 1}:.5 A#${o}:.5 D${o + 1}:1
+      A${o}:.5 B${o}:.5 C${o + 1}:.5 D${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:.5 A${o + 1}:.5 G${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:.5 G${o + 1}:2`).join(' ')}`,
+    chords: 'A5 A5 A5 C A5 A5 A5 C',
+  },
   // Jesu, Joy of Man's Desiring
   stroll: {
     tempo: 148, bar: 3, feel: 'soft',
@@ -81,7 +88,7 @@ export const TRACKS = {
   },
 };
 const CHORDS = { C: ['C3', 'E4', 'G4'], F: ['F3', 'A4', 'C4'], G: ['G3', 'B3', 'D4'], D: ['D3', 'F#4', 'A4'],
-  A: ['A2', 'E4', 'C#4'], B: ['B2', 'D#4', 'F#4'], E: ['E3', 'G#3', 'B3'], Am: ['A2', 'C4', 'E4'], Bm: ['B2', 'D4', 'F#4'], Em: ['E3', 'G3', 'B3'], 'F#m': ['F#2', 'A3', 'C#4'] };
+  A5: ['A2', 'E3', 'A3'], A: ['A2', 'E4', 'C#4'], B: ['B2', 'D#4', 'F#4'], E: ['E3', 'G#3', 'B3'], Am: ['A2', 'C4', 'E4'], Bm: ['B2', 'D4', 'F#4'], Em: ['E3', 'G3', 'B3'], 'F#m': ['F#2', 'A3', 'C#4'] };
 const STEPS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const hertz = (n) => 440 * 2 ** ((STEPS[n[0]] + (n[1] === '#' ? 1 : 0) + (Number(n.at(-1)) - 4) * 12 - 9) / 12);
 
@@ -251,6 +258,10 @@ const SOUNDS = {
   glass: () => { chime(['E6', 'B6', 'E7'], .05, .2); tone('sine', 2637, 2600, 1.1, .04); },
   swirl: () => { hiss(1100, .9, .12); hiss(2600, 1.1, .08, .15); chime(['G6', 'E6', 'C6'], .12, .1); },
   horn: () => { for (const [f, d] of [[370, 0], [466, 0], [311, .42], [392, .42]]) { tone('sawtooth', f, f * .99, .42, .035, d); tone('triangle', f, f * .99, .5, .1, d); } },
+  slam: () => { tone('sine', 150, 38, .5, .5); hiss(300, .3, .4); hiss(2400, .12, .12); },
+  thunder: () => { hiss(2600, .16, .2); hiss(240, 1.3, .6, .05); tone('sine', 85, 34, 1.1, .3, .05); },
+  roar: () => { for (const f of [92, 97, 139]) tone('sawtooth', f, f * .55, 1.1, .09); hiss(420, 1, .2); },
+  zap: () => { tone('sawtooth', 300, 1500, .7, .05); tone('sine', 500, 1900, .7, .1); hiss(3800, .7, .08); },
   // Wheels on the rails. Returns a function that stops it early.
   rumble: (seconds) => {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), at = ctx.currentTime;

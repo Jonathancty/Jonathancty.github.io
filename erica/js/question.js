@@ -1,9 +1,10 @@
 // The room behind each door. Erica walks in, the choices hang on the wall, and when one
-// is picked she walks to the wish machine and presses its button. The reply pops out.
+// is picked she walks to the wish machine and presses its button. If it is right, the reply pops out.
 import { drawDoor, DOOR_COLOURS } from './art.js';
 import { drawGirl } from './girl.js';
 import { makeStage } from './stage.js';
-import { sfx } from './audio.js';
+import { sfx, music } from './audio.js';
+import { drawBoss } from './boss.js';
 import { drawRoom, drawProp, drawMachine, drawCapsule, buttonX, OPTION_COLOURS } from './room.js';
 
 const KEY_NAMES = ['red', 'gold', 'blue'];
@@ -21,6 +22,9 @@ export function splitAnswer(text) {
   return { picture: last, caption: parts.slice(0, -1).join('').trim() };
 }
 
+// Answers marked right open the door. When none is marked, they all do.
+export const isRight = (item, i) => item.answers[i].right === true || !item.answers.some((a) => a.right === true);
+
 export function makeQuestion(root) {
   const ask = root.querySelector('.ask'), title = ask.querySelector('h1'), step = ask.querySelector('.step');
   const wall = root.querySelector('.wall'), pop = root.querySelector('.pop');
@@ -29,7 +33,7 @@ export function makeQuestion(root) {
 
   let door = 0, options = 3, next = null, entering = null;
   let k = 1;
-  let girl, machine, capsule;
+  let girl, machine, capsule, boss = null, frames = [];
 
   // Where things stand, in pixels. Recalculated each frame so rotating the phone is fine.
   function layout() {
@@ -63,8 +67,18 @@ export function makeQuestion(root) {
     const L = layout();
     drawRoom(ctx, door, L);
     place(L.doorX, L.backY, k, () => drawDoor(ctx, door, false, t, 90));
-    place(L.mid, L.backY, k, () => drawProp(ctx, door, t));
+    if (!boss) place(L.mid, L.backY, k, () => drawProp(ctx, door, t));
+    else {
+      ctx.fillStyle = `rgba(14,10,46,${.62 * boss.dark})`; ctx.fillRect(0, 0, stage.w, h);
+      if (boss.size > 0) place(L.mid, L.backY + 6 * k, k * .92 * boss.size, () => drawBoss(ctx, { t, hurt: boss.hurt, rim: DOOR_COLOURS[door] }));
+    }
     place(L.machineX, L.backY + 6 * k, k, () => drawMachine(ctx, { options, t, ...machine }));
+    if (boss?.beam > 0) { // light from the machine's globe
+      const x = L.machineX, y = L.backY - 106 * k, tx = L.mid, ty = L.backY - 92 * k;
+      ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = boss.beam;
+      for (const [c, wide] of [['rgba(255,196,96,.35)', 30], ['rgba(255,222,140,.7)', 16], ['#fffbe8', 7]]) { ctx.strokeStyle = c; ctx.lineWidth = (wide + Math.sin(t * 40) * 3) * k; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); }
+      ctx.restore();
+    }
     const hop = girl.happy ? Math.abs(Math.sin(t * 6)) * 10 * k : 0;
     const spot = girlSpot(L);
     place(spot.x, spot.y - hop, k, () => drawGirl(ctx, { ...girl, t }));
@@ -85,6 +99,48 @@ export function makeQuestion(root) {
     }
   }
 
+  // She walks to the machine and presses the button. It thinks about it.
+  async function press(pick) {
+    await entering;
+    girl.target = pick;
+    await pause(.45);
+    await walkTo(1);
+    girl.dir = 'right';
+    await tween(.28, (p) => { girl.reach = p; });
+    machine.pressed = pick; sfx('click');
+    await pause(.2);
+    await tween(.25, (p) => { girl.reach = 1 - p; });
+    sfx('whirr');
+    await tween(1.3, (p) => { machine.power = Math.min(1, p * 4); });
+    machine.power = 0;
+  }
+  // A wrong answer: a buzz, a cheeky line, and she tries again.
+  async function miss(pick, reply) {
+    await press(pick);
+    machine.no = true; machine.pressed = -1; sfx('nope');
+    step.textContent = reply; ask.classList.add('no');
+    frames[pick].classList.add('wrong'); frames[pick].classList.remove('picked');
+    girl.dir = 'down';
+    await pause(.9);
+    machine.no = false;
+    await walkTo(.5);
+    girl.dir = 'up'; girl.target = -1;
+    wall.classList.remove('done');
+    frames.forEach((f) => { f.disabled = f.classList.contains('wrong'); });
+  }
+  // The last answer: light hits the boss, and he bursts into snow and stars.
+  async function beat() {
+    girl.dir = 'left'; sfx('zap');
+    await tween(.9, (p) => { boss.beam = Math.min(1, p * 5); boss.hurt = p; });
+    sfx('roar');
+    await tween(.6, (p) => { boss.size = 1 - p * p; boss.beam = 1 - p; });
+    boss.size = boss.beam = 0;
+    const L = layout();
+    sfx('slam'); sfx('fanfare'); music('joy');
+    for (const n of [420, 260]) stage.burst(L.mid, L.backY - 70 * k, 70, n);
+    await tween(.8, (p) => { boss.dark = 1 - p; });
+  }
+
   go.addEventListener('click', () => {
     if (!next) return;
     const done = next;
@@ -93,12 +149,15 @@ export function makeQuestion(root) {
   });
 
   return {
-    // Resolves with the index of the picture she picked, as soon as it is picked.
-    ask(whichDoor, item, number) {
+    // Resolves with the index of the right picture, as soon as it is picked.
+    // final: the boss is waiting in this room.
+    ask(whichDoor, item, number, final = false) {
       door = whichDoor; options = item.answers.length;
       girl = { at: 0, dir: 'down', walk: 0, moving: false, happy: false, reach: 0, target: -1 };
       machine = { pressed: -1, power: 0 }; capsule = null;
-      step.textContent = `Question ${number} of 3`;
+      boss = final ? { size: 1, hurt: 0, beam: 0, dark: 1 } : null;
+      ask.classList.remove('no');
+      step.textContent = final ? 'The Final Question' : `Question ${number} of 3`;
       title.textContent = item.question;
       ask.hidden = wall.hidden = false; pop.hidden = true;
       wall.className = `wall of-${options}`;
@@ -109,7 +168,7 @@ export function makeQuestion(root) {
         girl.dir = 'up'; // she looks up at the wall
       })();
       return new Promise((resolve) => {
-        const frames = item.answers.map((a, i) => {
+        frames = item.answers.map((a, i) => {
           const { picture, caption } = splitAnswer(a.text);
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'frame';
@@ -123,7 +182,7 @@ export function makeQuestion(root) {
             sfx('click');
             wall.classList.add('done'); b.classList.add('picked');
             frames.forEach((f) => { f.disabled = true; });
-            resolve(i);
+            if (isRight(item, i)) resolve(i); else entering = miss(i, a.reply);
           });
           return b;
         });
@@ -134,18 +193,8 @@ export function makeQuestion(root) {
     // She walks over, presses the button, and the reply pops out with her key.
     // Resolves when she taps to go on.
     async reward(pick, reply, total) {
-      await entering;
-      girl.target = pick;
-      await pause(.45);
-      await walkTo(1);
-      girl.dir = 'right';
-      await tween(.28, (p) => { girl.reach = p; });
-      machine.pressed = pick; sfx('click');
-      await pause(.2);
-      await tween(.25, (p) => { girl.reach = 1 - p; });
-      sfx('whirr');
-      await tween(1.3, (p) => { machine.power = Math.min(1, p * 4); });
-      machine.power = 0;
+      await press(pick);
+      if (boss) await beat();
       sfx('pop');
       capsule = { p: 0, colour: OPTION_COLOURS[pick] };
       girl.dir = 'down'; girl.happy = true;

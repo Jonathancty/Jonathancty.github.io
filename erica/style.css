@@ -87,6 +87,7 @@ noscript { position: fixed; bottom: 20px; left: 0; right: 0; text-align: center;
 .ask { width: 100%; max-width: 480px; padding: 12px 18px 14px; border-radius: 22px; background: var(--cream); box-shadow: 0 5px 0 #e2c9bd; text-align: center; }
 .ask h1 { margin: 0; font-size: 22px; }
 .step { color: var(--soft); font-size: 15px; }
+.ask.no .step { color: var(--berry); font-size: 17px; font-weight: 600; animation: pop .4s ease-out; }
 .wall { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 480px; margin-top: 34px; }
 .wall.of-2 { --n: 2; max-width: 320px; }
 .wall.of-4 { --n: 2; max-width: 340px; row-gap: 36px; }
@@ -103,6 +104,8 @@ noscript { position: fixed; bottom: 20px; left: 0; right: 0; text-align: center;
 .pic { display: grid; place-items: center; height: 74px; border-radius: 9px 9px 0 0; background: #fffdf8; font-size: 40px; line-height: 1; color: var(--c); }
 .cap { flex: 1; display: grid; place-items: center; padding: 4px 4px 8px; border-radius: 0 0 9px 9px; background: #fffdf8; font-size: 15.5px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
 .frame:disabled { opacity: 1; }
+.frame.wrong { opacity: .45; filter: grayscale(1); }
+.frame.wrong::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; color: #b5323f; font-size: 64px; font-weight: 700; line-height: 1; }
 .wall.done .frame:not(.picked) { opacity: .4; filter: grayscale(.7); }
 .wall.done .picked { transform: scale(1.07); box-shadow: 0 0 0 4px #fffdf8, 0 0 30px 8px var(--c); }
 @keyframes hang { 0% { transform: translateY(-40px) rotate(-12deg); opacity: 0; } 45% { transform: rotate(7deg); opacity: 1; } 75% { transform: rotate(-3deg); } }

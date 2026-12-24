@@ -83,14 +83,15 @@ export const buttonX = (i, options) => (i - (options - 1) / 2) * (72 / options);
 
 // The wish machine. options: how many buttons. pressed: button index or -1.
 // power: 0 (resting) to 1 (whirring at full speed).
-export function drawMachine(c, { options, pressed, power, t }) {
+// no: true just after a wrong answer.
+export function drawMachine(c, { options, pressed, power, no, t }) {
   c.save();
   oval(c, 0, 0, 56, 9, 'rgba(60,30,40,.25)');
   c.translate(Math.sin(t * 62) * 2.2 * power, 0);
   c.rotate(Math.sin(t * 47) * .018 * power);
   // Snow globe on top
   const globe = c.createRadialGradient(-10, -122, 4, 0, -112, 38);
-  globe.addColorStop(0, '#ffffff'); globe.addColorStop(1, power > .1 ? '#ffe49a' : '#bcd6f5');
+  globe.addColorStop(0, '#ffffff'); globe.addColorStop(1, no ? '#ff8f8f' : power > .1 ? '#ffe49a' : '#bcd6f5');
   oval(c, 0, -112, 34, 34, globe);
   c.save(); c.beginPath(); c.arc(0, -112, 32, 0, 7); c.clip();
   oval(c, 0, -84, 30, 12, '#fff');

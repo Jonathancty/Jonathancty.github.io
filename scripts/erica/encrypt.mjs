@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkOpening, checkClosing } from './opening-check.mjs';
+import { checkQuestions, checkOpening, checkClosing } from './opening-check.mjs';
 import { deriveKey, normalise, unlock } from '../../erica/js/vault.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -39,15 +39,7 @@ else if (normalise(secretWord).length < 8) console.warn('Note: a short word is e
 
 const filled = (s) => typeof s === 'string' && s.trim() !== '';
 for (const k of ['title', 'text', 'button']) if (!filled(content.welcome?.[k])) fail(`welcome.${k} is empty.`);
-if (!Array.isArray(content.questions) || content.questions.length !== 3) fail('there must be exactly 3 questions.');
-content.questions.forEach((q, i) => {
-  const n = `question ${i + 1}`;
-  if (!filled(q?.question)) fail(`${n} has no text.`);
-  if (!Array.isArray(q.answers) || q.answers.length < 2 || q.answers.length > 4) fail(`${n} needs 2 to 4 answers.`);
-  if (!q.answers.every((a) => filled(a?.text) && filled(a?.reply))) fail(`${n}: every answer needs "text" and "reply".`);
-});
-
-const filmFault = checkOpening(content.opening) ?? checkClosing(content.closing);
+const filmFault = checkQuestions(content.questions) ?? checkOpening(content.opening) ?? checkClosing(content.closing);
 if (filmFault) fail(filmFault);
 
 if (!Array.isArray(content.boxes) || content.boxes.length !== 6 || !content.boxes.every(filled)) fail('there must be exactly 6 box names.');

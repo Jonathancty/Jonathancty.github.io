@@ -16,7 +16,7 @@ for (const name of Object.keys(TRACKS)) test(`${name}: the tune and its chords e
 test('every screen has a tune that exists', () => {
   const line = readFileSync(new URL('../../../erica/js/main.js', import.meta.url), 'utf8').match(/const TUNES = \{(.*)\};/)[1];
   const used = [...line.matchAll(/'(\w+)'/g)].map((m) => m[1]);
-  assert.equal(used.length, 10);
+  assert.equal(used.length, 11);
   for (const t of used) assert.ok(TRACKS[t], t);
 });
 const seconds = (name) => arrange(name).beats * 60 / TRACKS[name].tempo;

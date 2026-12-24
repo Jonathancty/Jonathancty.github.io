@@ -20,5 +20,5 @@ test('every screen has a tune that exists', () => {
   for (const t of used) assert.ok(TRACKS[t], t);
 });
 const seconds = (name) => arrange(name).beats * 60 / TRACKS[name].tempo;
-test('the walk home ends as its tune comes to rest', () => { assert.ok(Math.abs(seconds('canon') + .25 - lengthOf(HOMEWARD)) < 1.2); });
+test('the walk home ends as its tune comes to rest', () => { assert.ok(Math.abs(seconds('stroll') + .25 - lengthOf(HOMEWARD)) < 1.2); });
 test('the opening tune lasts about as long as the film', () => { assert.ok(Math.abs(seconds('quest') - lengthOf(OPENING)) < 5, `${seconds('quest')} ${lengthOf(OPENING)}`); });

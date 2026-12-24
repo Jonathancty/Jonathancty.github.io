@@ -46,12 +46,14 @@ export const TRACKS = {
       B4:1 C5:1 D5:1 E5:1 B4:1 A4:1 G4:1 F#4:1 E4:4`,
     chords: 'Em Em Em C B Em Em C B Am G Em D G B Em D G B Em',
   },
-  // Pachelbel's Canon
-  canon: {
-    tempo: 66, bar: 2, feel: 'soft',
-    tune: `F#5:2 E5:2 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2
-      D5:1 F#5:1 A5:1 G5:1 F#5:1 D5:1 F#5:1 E5:1 D5:1 B4:1 D5:1 A5:1 G5:1 B5:1 A5:1 G5:1`,
-    chords: 'D A Bm F#m G D G A D A Bm F#m G D G A',
+  // Jesu, Joy of Man's Desiring
+  stroll: {
+    tempo: 148, bar: 3, feel: 'soft',
+    tune: `r:1 G4:1 A4:1 B4:1 D5:1 C5:1 C5:1 E5:1 D5:1 D5:1 G5:1 F#5:1 G5:1 D5:1 B4:1 G4:1 A4:1 B4:1
+      C5:1 D5:1 E5:1 D5:1 C5:1 B4:1 A4:1 B4:1 G4:1 F#4:1 G4:1 A4:1 D4:1 F#4:1 A4:1 C5:1 B4:1 A4:1
+      B4:1 G4:1 A4:1 B4:1 D5:1 C5:1 C5:1 E5:1 D5:1 D5:1 G5:1 F#5:1 G5:1 D5:1 B4:1 G4:1 A4:1 B4:1
+      E4:1 D5:1 C5:1 B4:1 A4:1 G4:1 D4:1 G4:1 F#4:1 G4:1 B4:1 D5:1 G5:1 D5:1 B4:1 G4:3`,
+    chords: 'G G C G Em G C G Am D D D G G C G Em G C G D G G G',
   },
   // Carol of the Bells
   bells: {
@@ -106,7 +108,7 @@ export function arrange(name) {
       }
       for (const n of [a, b]) add(t, n, bar, .2, 'strings');
     } else if (feel === 'soft') { // a slow harp over held notes
-      [bass, b, a, b].forEach((n, k) => add(t + k * .5, n, 1.5, k ? .22 : .5));
+      [bass, a, b].forEach((n, k) => add(t + k, n, 2.5, k ? .18 : .5));
       for (const n of [bass, a, b]) add(t, n, bar, .2, 'warm');
     } else {
       add(t, bass, bar, .7);

@@ -1,179 +1,180 @@
 {
-  "updated_at": "2026-12-23T19:28:05.642295+00:00",
+  "updated_at": "2026-12-24T19:23:39.066173+00:00",
   "top_trending": {
-    "ticker": "UUUU",
-    "name": "Energy Fuels Inc",
+    "ticker": "USAR",
+    "name": "USA Rare Earth, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 23760,
-    "price": 6.88,
-    "change_pct": "+12.89%",
+    "tweet_volume": 21942,
+    "price": 6.09,
+    "change_pct": "+4.73%",
     "key_topics": [
-      "Squeeze",
-      "Revenue",
-      "Market"
+      "Demand",
+      "AI",
+      "Chips"
     ]
   },
   "trending_list": [
     {
-      "ticker": "ABCL",
-      "name": "AbCellera Biologics Inc.",
+      "ticker": "ONDS",
+      "name": "Ondas Inc",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 9863,
-      "price": 11.1,
-      "change_pct": "-1.33%",
+      "tweet_volume": 38231,
+      "price": 5.17,
+      "change_pct": "+10.00%",
       "key_topics": [
-        "Trial",
-        "Market",
-        "Growth"
+        "AI",
+        "Growth",
+        "Revenue"
       ]
     },
     {
-      "ticker": "XLE",
-      "name": "State Street Energy Select Sect",
+      "ticker": "HL",
+      "name": "Hecla Mining Company",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 24946,
-      "price": 61.67,
-      "change_pct": "+1.84%",
+      "tweet_volume": 9913,
+      "price": 11.69,
+      "change_pct": "-0.43%",
       "key_topics": [
-        "FDA",
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "AMTM",
-      "name": "Amentum Holdings, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2075,
-      "price": 24.8,
-      "change_pct": "-2.30%",
-      "key_topics": [
-        "Revenue",
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "GPRO",
-      "name": "GoPro, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 97397,
-      "price": 0.66,
-      "change_pct": "+41.02%",
-      "key_topics": [
-        "Squeeze",
-        "Acquisition"
-      ]
-    },
-    {
-      "ticker": "ALM",
-      "name": "Almonty Industries Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 1491,
-      "price": 9.52,
-      "change_pct": "+14.01%",
-      "key_topics": [
-        "Squeeze",
-        "Market",
-        "Earnings"
-      ]
-    },
-    {
-      "ticker": "TDOC",
-      "name": "Teladoc Health, Inc.",
-      "sentiment_delta": 0.895,
-      "current_sentiment": 0.895,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 95,
-      "tweet_volume": 40165,
-      "price": 8.49,
-      "change_pct": "+0.41%",
-      "key_topics": [
-        "Revenue",
-        "Market",
-        "AI"
+        "Earnings",
+        "AI",
+        "Price Target"
       ]
     },
     {
       "ticker": "NUAI",
       "name": "New Era Energy & Digital, Inc.",
-      "sentiment_delta": 0.882,
-      "current_sentiment": 0.882,
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 10800,
-      "price": 5.64,
-      "change_pct": "+10.45%",
+      "bullish_pct": 100,
+      "tweet_volume": 10899,
+      "price": 5.63,
+      "change_pct": "-1.57%",
       "key_topics": [
-        "Squeeze",
+        "AI",
+        "Price Target",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "CGEM",
+      "name": "Cullinan Therapeutics, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 686,
+      "price": 7.58,
+      "change_pct": "+2.16%",
+      "key_topics": [
+        "Update",
+        "AI",
+        "Price Target"
+      ]
+    },
+    {
+      "ticker": "ALAB",
+      "name": "Astera Labs, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 13910,
+      "price": 207.05,
+      "change_pct": "-2.32%",
+      "key_topics": [
+        "Growth",
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "ENVX",
+      "name": "Enovix Corporation",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 14257,
+      "price": 1.39,
+      "change_pct": "+16.81%",
+      "key_topics": [
+        "Demand",
+        "AI",
+        "Squeeze"
+      ]
+    },
+    {
+      "ticker": "BMNR",
+      "name": "BitMine Immersion Technologies,",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 29612,
+      "price": 13.7,
+      "change_pct": "+3.40%",
+      "key_topics": [
+        "Demand",
+        "AI",
+        "Crypto"
+      ]
+    },
+    {
+      "ticker": "GNRC",
+      "name": "Generac Holdlings Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 6424,
+      "price": 239.55,
+      "change_pct": "+6.41%",
+      "key_topics": [
+        "AI",
         "Revenue",
         "Market"
       ]
     },
     {
-      "ticker": "STX",
-      "name": "Seagate Technology Holdings PLC",
-      "sentiment_delta": 0.846,
-      "current_sentiment": 0.846,
+      "ticker": "MAAS",
+      "name": "Maase Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 15378,
-      "price": 601.83,
-      "change_pct": "+2.32%",
+      "bullish_pct": 100,
+      "tweet_volume": 1138,
+      "price": 24.3,
+      "change_pct": "+18.94%",
       "key_topics": [
-        "Revenue",
-        "Market",
-        "Earnings"
-      ]
-    },
-    {
-      "ticker": "CRML",
-      "name": "Critical Metals Corp.",
-      "sentiment_delta": 0.846,
-      "current_sentiment": 0.846,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 15299,
-      "price": 3.48,
-      "change_pct": "+37.90%",
-      "key_topics": [
-        "Market",
+        "Update",
         "AI",
-        "Acquisition"
+        "Growth"
       ]
     },
     {
-      "ticker": "UPST",
-      "name": "Upstart Holdings, Inc.",
-      "sentiment_delta": 0.833,
-      "current_sentiment": 0.833,
+      "ticker": "UUUU",
+      "name": "Energy Fuels Inc",
+      "sentiment_delta": 0.913,
+      "current_sentiment": 0.913,
       "sentiment_label": "Bullish",
-      "bullish_pct": 92,
-      "tweet_volume": 47410,
-      "price": 18.39,
-      "change_pct": "+0.93%",
+      "bullish_pct": 96,
+      "tweet_volume": 23803,
+      "price": 6.75,
+      "change_pct": "+3.05%",
       "key_topics": [
-        "Squeeze",
-        "Revenue",
-        "Earnings"
+        "AI",
+        "CEO",
+        "Chips"
       ]
     }
   ]

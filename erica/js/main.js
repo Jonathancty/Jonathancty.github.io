@@ -27,7 +27,7 @@ const WRONG = [
   'Peek at the hint again, you can do it ❤️',
 ];
 
-const TUNES = { gate: 'deck', welcome: 'deck', opening: 'silent', maze: 'jingle', question: 'wish', wheel: 'jingle', gift: 'wish', tree: 'silent', homeward: 'silent', ending: 'silent' };
+const TUNES = { gate: 'deck', welcome: 'deck', opening: 'quest', maze: 'jingle', question: 'wish', wheel: 'bells', gift: 'joy', tree: 'tannenbaum', homeward: 'canon', ending: 'silent' };
 
 function show(name) {
   music(TUNES[name]);

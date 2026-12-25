@@ -1,180 +1,173 @@
 {
-  "updated_at": "2026-12-24T19:23:39.066173+00:00",
+  "updated_at": "2026-12-25T19:12:13.647903+00:00",
   "top_trending": {
-    "ticker": "USAR",
-    "name": "USA Rare Earth, Inc.",
+    "ticker": "UPS",
+    "name": "United Parcel Service, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 21942,
-    "price": 6.09,
-    "change_pct": "+4.73%",
+    "tweet_volume": 29568,
+    "price": 115.13,
+    "change_pct": "+1.01%",
     "key_topics": [
-      "Demand",
-      "AI",
-      "Chips"
+      "Wallstreet"
     ]
   },
   "trending_list": [
     {
-      "ticker": "ONDS",
-      "name": "Ondas Inc",
+      "ticker": "FLY",
+      "name": "Firefly Aerospace Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 38231,
-      "price": 5.17,
-      "change_pct": "+10.00%",
+      "tweet_volume": 10124,
+      "price": 19.97,
+      "change_pct": "-2.39%",
       "key_topics": [
-        "AI",
-        "Growth",
-        "Revenue"
+        "Launch",
+        "Market",
+        "AI"
       ]
     },
     {
-      "ticker": "HL",
-      "name": "Hecla Mining Company",
+      "ticker": "FPS",
+      "name": "Forgent Power Solutions, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 9913,
-      "price": 11.69,
-      "change_pct": "-0.43%",
-      "key_topics": [
-        "Earnings",
-        "AI",
-        "Price Target"
-      ]
-    },
-    {
-      "ticker": "NUAI",
-      "name": "New Era Energy & Digital, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 10899,
-      "price": 5.63,
-      "change_pct": "-1.57%",
-      "key_topics": [
-        "AI",
-        "Price Target",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "CGEM",
-      "name": "Cullinan Therapeutics, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 686,
-      "price": 7.58,
-      "change_pct": "+2.16%",
-      "key_topics": [
-        "Update",
-        "AI",
-        "Price Target"
-      ]
-    },
-    {
-      "ticker": "ALAB",
-      "name": "Astera Labs, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 13910,
-      "price": 207.05,
-      "change_pct": "-2.32%",
-      "key_topics": [
-        "Growth",
-        "AI",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "ENVX",
-      "name": "Enovix Corporation",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 14257,
-      "price": 1.39,
-      "change_pct": "+16.81%",
+      "tweet_volume": 3827,
+      "price": 23.7,
+      "change_pct": "-1.58%",
       "key_topics": [
         "Demand",
-        "AI",
-        "Squeeze"
+        "Chips",
+        "Launch"
       ]
     },
     {
-      "ticker": "BMNR",
-      "name": "BitMine Immersion Technologies,",
+      "ticker": "CMG",
+      "name": "Chipotle Mexican Grill, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 29612,
-      "price": 13.7,
-      "change_pct": "+3.40%",
+      "tweet_volume": 62372,
+      "price": 37.17,
+      "change_pct": "+0.35%",
       "key_topics": [
-        "Demand",
-        "AI",
-        "Crypto"
+        "Chipotle",
+        "Ibdpartner"
       ]
     },
     {
-      "ticker": "GNRC",
-      "name": "Generac Holdlings Inc.",
+      "ticker": "LEU",
+      "name": "Centrus Energy Corp.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 6424,
-      "price": 239.55,
-      "change_pct": "+6.41%",
+      "tweet_volume": 9166,
+      "price": 79.67,
+      "change_pct": "+0.23%",
       "key_topics": [
-        "AI",
-        "Revenue",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "MAAS",
-      "name": "Maase Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 1138,
-      "price": 24.3,
-      "change_pct": "+18.94%",
-      "key_topics": [
-        "Update",
-        "AI",
-        "Growth"
+        "Leu"
       ]
     },
     {
       "ticker": "UUUU",
       "name": "Energy Fuels Inc",
-      "sentiment_delta": 0.913,
-      "current_sentiment": 0.913,
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
-      "bullish_pct": 96,
-      "tweet_volume": 23803,
+      "bullish_pct": 100,
+      "tweet_volume": 23838,
       "price": 6.75,
       "change_pct": "+3.05%",
       "key_topics": [
-        "AI",
-        "CEO",
-        "Chips"
+        "Chips",
+        "Market",
+        "Acquisition"
+      ]
+    },
+    {
+      "ticker": "SCHD",
+      "name": "Schwab US Dividend Equity ETF",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 25487,
+      "price": 34.82,
+      "change_pct": "+0.90%",
+      "key_topics": [
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "MGNI",
+      "name": "Magnite, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 12093,
+      "price": 33.27,
+      "change_pct": "+5.62%",
+      "key_topics": [
+        "Chef",
+        "Kiss"
+      ]
+    },
+    {
+      "ticker": "MDT",
+      "name": "Medtronic plc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 11115,
+      "price": 94.26,
+      "change_pct": "+0.99%",
+      "key_topics": [
+        "Market",
+        "Acquisition",
+        "Trial"
+      ]
+    },
+    {
+      "ticker": "TEM",
+      "name": "Tempus AI, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 22147,
+      "price": 66.57,
+      "change_pct": "-0.91%",
+      "key_topics": [
+        "Demand",
+        "Chips",
+        "Price Target"
+      ]
+    },
+    {
+      "ticker": "RKT",
+      "name": "Rocket Companies, Inc.",
+      "sentiment_delta": 0.846,
+      "current_sentiment": 0.846,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 92,
+      "tweet_volume": 58223,
+      "price": 15.64,
+      "change_pct": "+1.82%",
+      "key_topics": [
+        "Demand",
+        "Market",
+        "AI"
       ]
     }
   ]

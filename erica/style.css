@@ -80,6 +80,8 @@ noscript { position: fixed; bottom: 20px; left: 0; right: 0; text-align: center;
 .room { position: absolute; inset: 0; overflow: hidden; background: #b8835f; }
 .stage { position: absolute; inset: 0; overflow: hidden; }
 .room canvas, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .light { pointer-events: none; }
+.stage .light[hidden] { display: none; }
 .front {
   position: absolute; inset: 0; overflow: hidden auto; display: flex; flex-direction: column; align-items: center;
   padding: calc(84px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));

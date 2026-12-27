@@ -22,7 +22,7 @@ const PRINT = 'rgba(92,102,168,.45)';
 const bend = (a, b, c, s) => (1 - s) ** 2 * a + 2 * s * (1 - s) * b + s * s * c;
 
 function makeScenes(tools) {
-  const { stage, place, still, sky, moon, snow, ground, pines, title, caption, look } = tools;
+  const { stage, place, still, sky, moon, snow, ground, pines, title, caption, look, light, kept } = tools;
   const gold = (ctx, r, a) => { const g = ctx.createRadialGradient(0, 0, r * .05, 0, 0, r); g.addColorStop(0, `rgba(255,200,104,${a})`); g.addColorStop(1, 'rgba(255,200,104,0)'); ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); };
   // A pool of lantern light on the snow
   const pool = (ctx, r) => { ctx.save(); ctx.scale(1, .34); gold(ctx, r, .6); ctx.restore(); };
@@ -32,6 +32,9 @@ function makeScenes(tools) {
     ctx.translate(at, 0); pool(ctx, 125); ctx.translate(-at, 0);
     drawCouple(ctx, { dir, walk, moving: true, t: stage.t, lantern: true });
   });
+  // The two of them in the light layer, and where her lantern hangs
+  const pair = (x, y, k, dir, walk, how) => light.person(x, y, k, (c) => drawCouple(c, { dir, walk, moving: true, t: stage.t, gap: how?.gap, lantern: dir === 'left' }), how);
+  const lamp = (x, y, k, dir, power = .8) => [x + { left: -56, down: -56, up: -6 }[dir] * k, y - 6 * k, power];
   // Two footprints side by side
   const prints = (ctx, x, y, k) => { for (const [dx, dy] of [[0, 0], [7, 6]]) { ctx.beginPath(); ctx.ellipse(x + dx * k, y + dy * k, 4.4 * k, 2.1 * k, 0, 0, 7); ctx.fill(); } };
   const told = (p) => Math.min(part(p, .08, .2), 1 - part(p, .86, .96)); // how clearly a place name shows
@@ -49,7 +52,15 @@ function makeScenes(tools) {
       drawGirl(ctx, { dir: 'right', walk: 0, moving: false, t: stage.t }); ctx.translate(near, 0);
       const up = part(p, .34, 1);
       if (up > 0) { ctx.globalAlpha = Math.min(1, (1 - up) * 5); place(0, -112 - up * 30, .5 + Math.min(1, up * 5) * .4, () => drawHeart(ctx)); ctx.globalAlpha = 1; }
-      ctx.restore(); snow(ctx, w, h);
+      ctx.restore();
+      if (light.on) {
+        const K = s * tree.k, fy = y + (tree.feet - at) * s, still = { walk: 0, moving: false, t: stage.t };
+        light.shot({ hy: fy - 26 * K, k: K, size: K, moon: [w * .5, -h * .3], lamp: [w / 2, fy - 104 * K, .8], beam: [w / 2, h * .2], bump: .3, ray: .3, mist: .15, tint: [.4, .3, .3], skin: [.9, .84, .9], rim: .35 });
+        light.snow((c) => c.rect(0, fy - 12 * K, w, h));
+        light.person(w / 2 + near * K, fy, K, (c) => drawPartner(c, { dir: 'left', ...still }), { lean: -.15, long: .45, reach: 62 });
+        light.person(w / 2 - near * K, fy, K, (c) => drawGirl(c, { dir: 'right', ...still }), { lean: .15, long: .45, reach: 62 });
+      }
+      snow(ctx, w, h);
     },
     // Out through the maze gate, with the tree still shining behind the hedge
     gate(ctx, w, h, p, u) {
@@ -65,6 +76,12 @@ function makeScenes(tools) {
       ctx.fillStyle = PRINT;
       for (let i = 0; i < 12 && i / 12 < q; i++) for (const side of [-1, 1]) prints(ctx, w / 2 + (side * 30 + (i % 2 ? 5 : -9)) * size(i / 12), mix(from, to, i / 12), size(i / 12) * .8);
       couple(ctx, w / 2, mix(from, to, q), size(q), 'down', p * 30);
+      if (light.on) {
+        const fy = mix(from, to, q), S = size(q);
+        light.shot({ hy: y, k, size: S, moon: [w * .22, h * .2], lamp: lamp(w / 2, fy, S, 'down'), door: [w / 2, y + 2 * k, .3], ray: .5, mist: .35, dark: .95 });
+        light.snow((c) => c.rect(0, y, w, h)); light.hedges(w / 2, y + 8 * k, k, far); pair(w / 2, fy, S, 'down', p * 30, { long: .7 });
+        light.sparks(ctx, w / 2 - 56 * S, fy, S);
+      }
       snow(ctx, w, h);
     },
     // Through the trees, past a very big moon. A deer watches them go by
@@ -83,6 +100,14 @@ function makeScenes(tools) {
       ctx.fillStyle = PRINT;
       for (let at = x + 44 * u + (run * 1.05) % (17 * u); at < w + 10; at += 17 * u) { prints(ctx, at, fy - 3 * u, u * .8); prints(ctx, at + 8 * u, fy + 5 * u, u * .8); }
       couple(ctx, x, fy, u * 1.05, 'left', p * 32);
+      if (light.on) {
+        light.shot({ hy: y, k: u, size: u * 1.05, moon: [w * .46, y - 190 * u], moonR: 100, lamp: lamp(x, fy, u * 1.05, 'left'), ray: .5, mist: .75, tint: [.24, .28, .52] });
+        light.snow((c) => c.rect(0, y, w, h));
+        const step = 112 * u, n = Math.ceil(w / step) + 3; // long shadows of the nearer trees
+        for (let i = 0; i < n; i++) { const tx = (i * step + run * .55) % (n * step) - step * 1.4, s = 2 * u * (.85 + (i * .618 % 1) * .4); light.shade(.75, (c) => { c.moveTo(tx - 26 * s, y + 18 * u); c.lineTo(tx + 26 * s, y + 18 * u); c.lineTo(tx + (tx - w * .46) * .35, y + 18 * u + 74 * s); }); }
+        light.cast(w * .2 + run * .55, y + 24 * u, u * .95, (c) => drawDeer(c, stage.t), { lean: 0, long: .7 });
+        pair(x, fy, u * 1.05, 'left', p * 32, { lean: .1 }); light.sparks(ctx, x - 56 * u, fy, u);
+      }
       ctx.fillStyle = '#ffe39a'; // little lights in the air
       for (let i = 0; i < 16; i++) { const a = i * .618 % 1, b = i * .414 % 1; ctx.globalAlpha = .3 + .6 * Math.abs(Math.sin(stage.t * 1.5 + i * 2)); ctx.beginPath(); ctx.arc((a * w + run * .8) % w, y - (b * 130 - 30) * u + Math.sin(stage.t + i) * 7, 1.8 * u, 0, 7); ctx.fill(); }
       ctx.globalAlpha = 1;
@@ -107,6 +132,16 @@ function makeScenes(tools) {
       ctx.fillStyle = PRINT;
       for (let i = 0; i < 10 && i / 10 < p; i++) for (const side of [-1, 1]) prints(ctx, w / 2 + (side * 30 + (i % 2 ? 5 : -9)) * size(i / 10), mix(from, to, i / 10), size(i / 10) * .75);
       couple(ctx, w / 2, mix(from, to, p), size(p), 'up', p * 36);
+      if (light.on) {
+        const fy = mix(from, to, p), S = size(p);
+        light.shot({ kind: 'stone', hy: y, k, size: S, moon: [w * .3, h * .02], lamp: lamp(w / 2, fy, S, 'up'), door: [w / 2, y + 6 * k, .35], beam: [w / 2, y - 120 * k], ray: .35, mist: .4 });
+        light.snow((c) => c.rect(0, y, w, h)); light.building(kept('minster'), [w / 2 - 112 * k, y - 266 * k, 224 * k, 272 * k]);
+        for (const [dx, dy, size, n] of wide ? [[225, 10, 1, 2], [300, 22, 1.2, 3], [400, 44, 1.5, 1], [530, 50, 1.6, 2]] : [[158, 8, .86, 2], [196, 52, 1.5, 1]]) for (const side of [-1, 1]) {
+          const z = size * s, hx = w / 2 + side * dx * s, hy = y + dy * s;
+          light.shade(.7, (c) => c.ellipse(hx - side * 20 * z, hy + 2 * z, 58 * z, 12 * z, 0, 0, 7)); light.building(kept(`timber${n}${side}${size}`), [hx - 72 * z, hy - 192 * z, 144 * z, 200 * z], false);
+        }
+        pair(w / 2, fy, S, 'up', p * 36, { lean: .4, long: .7 }); light.sparks(ctx, w / 2 - 6 * S, fy, S);
+      }
       snow(ctx, w, h); caption(ctx, h, u, stops?.[0], told(p));
     },
     // Second stop: the market in front of the town hall
@@ -126,6 +161,12 @@ function makeScenes(tools) {
       ctx.fillStyle = PRINT;
       for (let at = w + 10; at > x + 46 * u; at -= 17 * u) { prints(ctx, at, fy - 2 * u, u * .85); prints(ctx, at + 8 * u, fy + 6 * u, u * .85); }
       couple(ctx, x, fy, u * 1.12, 'left', p * 38);
+      if (light.on) {
+        light.shot({ kind: 'stone', hy: y + 3 * k, wl: y, k, size: u * 1.12, moon: [w * .3, h * .02], moonC: [1.05, .97, 1.1], lamp: lamp(x, fy, u * 1.12, 'left'), door: [w / 2 + slide * .5, y + 14 * k, .4], beam: [w / 2, y - 200 * k], ray: .35, mist: .35, tint: [.42, .28, .42], skin: [.84, .78, .95] });
+        light.snow((c) => c.rect(0, y + 3 * k, w, h)); light.building(kept('townhall'), [w / 2 + slide * .5 - 160 * k, y - 330 * k, 320 * k, 338 * k]);
+        for (const [dx, n] of wide ? [[-470, 2], [-340, 1], [-215, 5], [215, 3], [340, 4], [470, 1]] : [[-142, 1], [140, 3]]) { const at = [w / 2 + dx * u + slide, y + 52 * u, 1.15 * u, (c) => drawStall(c, n, stage.t)]; light.cast(...at, { lean: .4, long: .45, reach: 80, name: `stall${n}` }); light.leave(...at, 80, `stall${n}`); }
+        pair(x, fy, u * 1.12, 'left', p * 38, { long: .45 }); light.sparks(ctx, x - 56 * u, fy, u);
+      }
       snow(ctx, w, h); caption(ctx, h, u, stops?.[1], told(p));
     },
     // Third stop: the path beside the river, in the last of the light
@@ -153,13 +194,13 @@ function makeScenes(tools) {
       const water = ctx.createLinearGradient(0, y + 30 * u, 0, h); water.addColorStop(0, '#d79aa0'); water.addColorStop(.28, '#7a6ba8'); water.addColorStop(1, '#26336e');
       ctx.save(); ctx.beginPath(); for (let s = 0; s <= 1.01; s += .04) ctx.lineTo(...bank(s)); ctx.lineTo(w * .74, h + 5); ctx.lineTo(-5, h + 5); ctx.closePath();
       ctx.fillStyle = water; ctx.fill(); ctx.clip();
-      for (let i = 0; i < (quality.light ? 22 : 46); i++) {
+      if (!light.on) for (let i = 0; i < (quality.light ? 22 : 46); i++) { // the light layer has real reflections
         const b = (i * .754 % 1) ** 1.3, long = (10 + b * 46) * u;
         ctx.globalAlpha = .12 + .2 * Math.abs(Math.sin(t * 1.4 + i * 2)); ctx.fillStyle = i % 3 ? '#fff' : '#ffd9b0';
         ctx.fillRect((i * .618 % 1) * w * .8 - long / 2 + Math.sin(t * .7 + i) * 6, y + 40 * u + b * (h - y), long, (1 + b * 1.4) * u);
       }
       ctx.fillStyle = '#fff3d6';
-      for (let i = 0; i < 13; i++) { const long = (13 + i * 1.6 + Math.sin(t * 2.4 + i * 1.7) * 7) * u; ctx.globalAlpha = .55 - i * .034; ctx.fillRect(w * .2 - long / 2 + Math.sin(t * 1.8 + i) * 4 * u, y + (52 + i * 17) * u, long, 3 * u); }
+      if (!light.on) for (let i = 0; i < 13; i++) { const long = (13 + i * 1.6 + Math.sin(t * 2.4 + i * 1.7) * 7) * u; ctx.globalAlpha = .55 - i * .034; ctx.fillRect(w * .2 - long / 2 + Math.sin(t * 1.8 + i) * 4 * u, y + (52 + i * 17) * u, long, 3 * u); }
       ctx.restore();
       place(w * (wide ? .36 : .3), mix(y, h - bar(h), .62), u * 1.05, () => drawSwans(ctx, t));
       // The snowy bank with its dry grass, and steps down to the water
@@ -170,7 +211,18 @@ function makeScenes(tools) {
       place(w * (wide ? .93 : .97), y + 66 * u, u * 1.12, () => still(ctx, 'bare', u * 1.12, [-140, -215, 280, 225], drawBareTree));
       const s = mix(.8, .46, p), [x, at] = path(s);
       ctx.fillStyle = PRINT; for (let f = s + .05; f < 1; f += .028) { const [px, py] = path(f); prints(ctx, px, py + mix(2, 16, f) * u, mix(.4, .9, f) * u); }
-      couple(ctx, x, at + mix(3, 17, s) * u, u * mix(.5, 1.14, s), 'left', p * 42);
+      const fy = at + mix(3, 17, s) * u, S = u * mix(.5, 1.14, s);
+      couple(ctx, x, fy, S, 'left', p * 42);
+      if (light.on) {
+        light.shot({ kind: 'water', hy: y, wl: y + 30 * u, k: u, size: S, moon: [w * .2, h * .2], moonC: [1.2, .98, .92], moonR: 20, lamp: lamp(x, fy, S, 'left'), ray: .5, mist: .4, tint: [.62, .36, .42], skin: [.86, .74, .86], dark: .85 });
+        const shore = (c) => { for (let q = 0; q <= 1.01; q += .04) c.lineTo(...bank(q)); };
+        light.snow((c) => { shore(c); c.lineTo(w * .74, h + 5); c.lineTo(w, h + 5); c.lineTo(w, y); c.lineTo(0, y); });
+        light.water((c) => { shore(c); c.lineTo(w * .74, h + 5); c.lineTo(-5, h + 5); });
+        light.cast(w * (wide ? .93 : .97), y + 66 * u, u * 1.12, drawBareTree, { long: .6, reach: 140, name: 'bare' });
+        light.cast(w * .2, y + 26 * u, u * 1.05, (c) => drawBandstand(c, t), { long: .4, name: 'band' }); light.leave(w * .2, y + 26 * u, u * 1.05, (c) => drawBandstand(c, t), 110, 'band');
+        light.leave(w * (wide ? .36 : .3), mix(y, h - bar(h), .62) + 21 * u, u * 1.05, (c) => { c.translate(0, -20); drawSwans(c, t); }, 80);
+        pair(x, fy, S, 'left', p * 42, { lean: .55, long: .8 }); light.sparks(ctx, x - 56 * S, fy, S);
+      }
       snow(ctx, w, h, 8, .7); caption(ctx, h, u, stops?.[2], told(p));
     },
     // Home. They go in, a window lights up, and that is the end.
@@ -195,6 +247,12 @@ function makeScenes(tools) {
         const inside = part(p, .37, .46), size = mix(1, .56, on);
         if (inside < 1) { ctx.save(); if (inside > 0) { ctx.beginPath(); ctx.rect(-16, -62, 32, 66); ctx.clip(); } ctx.globalAlpha = 1 - part(inside, .5, 1); ctx.translate(0, mix(104, 5, on) - inside * 3); ctx.scale(size, size); pool(ctx, 110); drawCouple(ctx, { dir: 'up', walk: p * 60, moving: walk < 1 || inside > 0, t: stage.t, gap: mix(62, 34, inside), lantern: true }); ctx.restore(); }
       });
+      if (light.on) {
+        const on = ease(walk), inside = part(p, .37, .46), S = mix(1, .56, on) * k, fy = y + (mix(104, 5, on) - inside * 3) * k, here = 1 - part(inside, .5, 1);
+        light.shot({ hy: y, k, size: S, moon: [w * (w > h ? .84 : .18), h * (w > h ? .26 : .2)], moonR: 20, lamp: lamp(mid, fy, S, 'up', .8 * here * S / k), door: [mid + lit * 20 * k, y + 14 * k, .55 * open + .4 * lit], beam: lit > 0 ? [mid, y - 50 * k] : undefined, ray: .5, mist: .35 });
+        light.snow((c) => c.rect(0, y, w, h));
+        if (here > 0) pair(mid, fy, S, 'up', p * 60, { gap: mix(62, 34, inside), long: .7 * (1 - inside), alpha: here });
+      }
       look(mid + HOME_WINDOW.x * k, y + HOME_WINDOW.y * k);
       snow(ctx, w, h);
       // Over the roof, or beside the house when the phone is sideways
@@ -205,4 +263,4 @@ function makeScenes(tools) {
   };
 }
 
-export const makeHomeward = (root) => makeFilm(root, { shots: HOMEWARD, cues: CUES, makeScenes });
+export const makeHomeward = (root) => makeFilm(root, { shots: HOMEWARD, cues: CUES, makeScenes, lit: true });

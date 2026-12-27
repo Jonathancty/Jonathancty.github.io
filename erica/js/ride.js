@@ -7,7 +7,7 @@ import { drawLantern } from './lantern.js';
 
 const HER = { car: 1, seat: 2 }; // the window with a light in it
 
-export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }) {
+export function makeRide({ stage, place, still, sky, moon, snow, ground, pines, light, kept }) {
   return {
     // Across the viaduct, the cathedral behind: one window glows
     bridge(ctx, w, h, p, u) {
@@ -25,6 +25,14 @@ export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }
       ctx.fillStyle = '#fff'; // snow kicked up behind the wheels
       for (let i = 0; i < 26; i++) { const a = (stage.t * 1.6 + i * .618) % 1; ctx.globalAlpha = (1 - a) * .6; ctx.beginPath(); ctx.arc(x - (i * 31 % 420) * k - a * 40 * u, deck - 8 * u - a * 14 * u, (1 + a * 4) * u, 0, 7); ctx.fill(); }
       ctx.globalAlpha = 1;
+      if (light.on) {
+        const half = Math.max(330, w / u), cx = w * .4 - p * 26 * u, cy = deck - 40 * u;
+        light.shot({ kind: 'stone', hy: deck + 20 * u, wl: cy, k: u * .8, moon: [w * .82 - p * 10, h * .2], moonR: 27, ray: .6, mist: .6, dark: .8 });
+        light.snow((c) => c.rect(0, deck + 6 * u, w, h));
+        light.building(kept('hill2'), [cx - half * .96 * u, cy - 160 * u, half * 1.92 * u, 224 * u]);
+        light.building(kept('arches'), [w / 2 - p * 60 * u - w, deck - 30 * u, w * 2, h * .5 + 30 * u]);
+        light.clear((c) => c.rect(0, deck - 42 * u, w, 40 * u)); // the train keeps its own light
+      }
       for (let i = 0; i < 7; i++) place(((i * 128 - p * 190) * u + w * 3) % (w + 220 * u) - 100 * u, h * .93 + (i % 2) * 24 * u, u * (1.8 + (i % 3) * .3), () => drawHouse(ctx, i + 30));
       pines(ctx, [0, 1, 2, 3].map((i) => [((i * 190 + 60 - p * 260) * u + w * 3) % (w + 240 * u) - 110 * u, h * 1.0, u * 1.5]), '#1d3559');
       snow(ctx, w, h, -60);
@@ -55,6 +63,12 @@ export function makeRide({ stage, place, still, sky, moon, snow, ground, pines }
       const g = ctx.createRadialGradient(cx + 92 * k, table - 30 * k, 8, cx + 92 * k, table - 30 * k, 300 * k);
       g.addColorStop(0, 'rgba(255,190,90,.4)'); g.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       const dim = ctx.createLinearGradient(0, table, 0, h); dim.addColorStop(0, 'rgba(10,10,34,0)'); dim.addColorStop(1, 'rgba(10,10,34,.7)'); ctx.fillStyle = dim; ctx.fillRect(0, table, w, h - table);
+      if (light.on) {
+        const size = k * 2.6, lx = cx + 92 * k, ly = table - 30 * k;
+        light.shot({ hy: h * 2, k, size, moon: [left + wide * .58, top + tall * .17], moonR: 18, lamp: [lx, ly, 1], beam: [lx, ly], ray: .1, mist: 0, skin: [.8, .78, .9], rim: .7 });
+        light.person(cx - 66 * k, cy + 178 * k + rock, size, (c) => drawGirl(c, { dir: 'right', walk: 0, moving: false, t }), { long: 0, reach: 62 });
+        light.clear((c) => c.rect(0, table, w, h));
+      }
     },
   };
 }

@@ -4,6 +4,7 @@ import { shotAt, lengthOf } from './shots.js';
 import { drawGirl } from './girl.js';
 import { rng } from './maze.js';
 import { quality } from './quality.js';
+import { makeLight } from './light.js';
 
 export const ease = (p) => p * p * (3 - 2 * p);
 export const part = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -13,8 +14,10 @@ const STARS = Array.from({ length: 70 }, (_, i) => { const r = rng(i + 71); retu
 
 // shots: [name, seconds]. cues: [second, what to play]. makeScenes(tools) gives one function per shot:
 // (ctx, w, h, p, u, words), where p runs 0 to 1 and u is the size of one drawing unit.
-export function makeFilm(root, { shots, cues, makeScenes }) {
-  const stage = makeStage(root, draw), { place } = stage, skip = root.querySelector('.skip'), length = lengthOf(shots);
+// lit: true for a film whose shots describe their light.
+export function makeFilm(root, { shots, cues, makeScenes, lit = false }) {
+  const light = makeLight(root.querySelector('canvas'), lit ? undefined : false);
+  const stage = makeStage(root, draw, (dt) => { if (!light.watch(dt)) quality.frame(dt); }, () => light.finest), { place } = stage, skip = root.querySelector('.skip'), length = lengthOf(shots);
   let at = 0, words = {}, spot = null, finish = null, quiet = [];
 
   // Buildings have thousands of stones but never move: paint each one once, then reuse the picture.
@@ -44,7 +47,7 @@ export function makeFilm(root, { shots, cues, makeScenes }) {
       ctx.globalAlpha = (.35 + .4 * Math.abs(Math.sin(stage.t * 1.3 + s.s * 30))) * Math.min(1, (y - sy) / (h * .5));
       ctx.beginPath(); ctx.arc(((s.x * w + shift) % w + w) % w, sy, .8 + s.s * 1.3, 0, 7); ctx.fill();
     }
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = 1; light.clouds(ctx, w, h, y, shift);
   }
   function moon(ctx, x, y, r) {
     const g = ctx.createRadialGradient(x, y, r * .5, x, y, r * 5);
@@ -85,7 +88,7 @@ export function makeFilm(root, { shots, cues, makeScenes }) {
     const u = Math.min(w / 375, stage.h / 560);
     ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     let size = 30 * u; do { ctx.font = `600 ${size}px Fredoka, system-ui, sans-serif`; size -= 1; } while (ctx.measureText(text).width > Math.min(x, w - x) * 2 - 50 && size > 12);
-    ctx.shadowColor = '#ffb84d'; ctx.shadowBlur = 22; ctx.fillStyle = '#ffe9b8'; ctx.fillText(text, x, y); ctx.shadowBlur = 0;
+    ctx.shadowColor = '#ffb84d'; ctx.shadowBlur = 22; ctx.fillStyle = '#ffe9b8'; ctx.fillText(text, x, y); ctx.shadowBlur = 0; light.words(ctx.font, 'center', text, x, y, alpha);
     ctx.fillStyle = '#ffcf70'; for (const s of [-1, 1]) ctx.fillRect(x + (s > 0 ? 14 : -74), y + 30 * u, 60, 1.5);
     ctx.beginPath(); ctx.arc(x, y + 30.7 * u, 2.6, 0, 7); ctx.fill(); ctx.restore();
   }
@@ -95,21 +98,22 @@ export function makeFilm(root, { shots, cues, makeScenes }) {
     const v = Math.max(u, .8), y = h - bar(h) - 22 * v;
     ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `600 ${21 * v}px Fredoka, system-ui, sans-serif`;
     ctx.shadowColor = 'rgba(8,12,44,.9)'; ctx.shadowBlur = 9;
-    ctx.fillStyle = '#ffcf70'; ctx.fillRect(20, y - 12 * v, 3, 24 * v); ctx.fillStyle = '#fff6e0'; ctx.fillText(text, 32, y + 1); ctx.restore();
+    ctx.fillStyle = '#ffcf70'; ctx.fillRect(20, y - 12 * v, 3, 24 * v); ctx.fillStyle = '#fff6e0'; ctx.fillText(text, 32, y + 1); light.words(ctx.font, 'left', text, 32, y + 1, alpha); if (alpha > .5) light.mark((c) => c.rect(20, y - 12 * v, 3, 24 * v)); ctx.restore();
   }
   const look = (x, y) => { spot = { x, y }; };
-  const scenes = makeScenes({ stage, place, still, sky, moon, snow, ground, erica, pines, title, caption, look });
+  const scenes = makeScenes({ stage, place, still, sky, moon, snow, ground, erica, pines, title, caption, look, light, kept: (name) => kept.get(name)?.canvas });
 
   function draw(ctx, { w, h }) {
     const { name, p, seconds } = shotAt(shots, at);
-    spot = null;
+    spot = null; light.begin(w, h, stage.t);
     ctx.save(); scenes[name](ctx, w, h, p, Math.min(w / 375, h / 560), words); ctx.restore();
+    const dip = Math.min(1, p * seconds / (name === shots[0][0] ? .9 : .3), name === shots.at(-1)[0] ? 1 : (1 - p) * seconds / .3), deep = bar(h);
+    if (light.render(w, h, deep, dip)) return; // it adds the same edges, dips and bars
     // Darker edges, a dip to black between shots, and the black bars of a film
     const edge = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .45, w / 2, h / 2, Math.hypot(w, h) * .56);
     edge.addColorStop(0, 'rgba(4,6,22,0)'); edge.addColorStop(1, 'rgba(4,6,22,.5)'); ctx.fillStyle = edge; ctx.fillRect(0, 0, w, h);
-    const dip = Math.min(1, p * seconds / (name === shots[0][0] ? .9 : .3), name === shots.at(-1)[0] ? 1 : (1 - p) * seconds / .3);
     if (dip < 1) { ctx.globalAlpha = 1 - dip; ctx.fillStyle = '#05070f'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; }
-    const deep = bar(h); ctx.fillStyle = '#05070f'; ctx.fillRect(0, 0, w, deep); ctx.fillRect(0, h - deep, w, deep);
+    ctx.fillStyle = '#05070f'; ctx.fillRect(0, 0, w, deep); ctx.fillRect(0, h - deep, w, deep);
   }
 
   skip.addEventListener('click', () => finish?.());
@@ -120,7 +124,7 @@ export function makeFilm(root, { shots, cues, makeScenes }) {
     play(given) {
       words = given ?? {}; at = 0; drop(); quiet = [];
       let cue = 0;
-      stage.start();
+      light.start(); stage.start();
       return new Promise((resolve) => {
         finish = () => { finish = null; for (const hush of quiet) hush?.(); resolve(); };
         stage.tween(length, (p) => {
@@ -132,6 +136,6 @@ export function makeFilm(root, { shots, cues, makeScenes }) {
     },
     // Where to look on the screen, for the closing circle.
     spot: () => spot ?? { x: stage.w / 2, y: stage.h / 2 },
-    stop() { stage.stop(); drop(); words = {}; },
+    stop() { stage.stop(); light.stop(); drop(); words = {}; },
   };
 }

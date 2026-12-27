@@ -3,13 +3,14 @@ import { quality } from './quality.js';
 
 const CONFETTI = ['#e0505a', '#f2b544', '#5b8fe0', '#58a673', '#ff9fc6', '#fff6ee'];
 
-// paint(ctx, { w, h, t }) draws one frame.
-export function makeStage(root, paint) {
+// paint(ctx, { w, h, t }) draws one frame. watch(dt) is told how long the last one took.
+// finest(): the most canvas pixels to a screen pixel.
+export function makeStage(root, paint, watch = (dt) => quality.frame(dt), finest = () => 2) {
   const canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let run = 0, last = 0, t = 0, w = 0, h = 0, tweens = [], bits = [];
 
-  const ratio = () => Math.min(devicePixelRatio || 1, quality.light ? 1.25 : 2);
+  const ratio = () => Math.min(devicePixelRatio || 1, quality.light ? 1.25 : finest());
   function measure() {
     const dpr = ratio();
     w = root.clientWidth; h = root.clientHeight;
@@ -20,7 +21,7 @@ export function makeStage(root, paint) {
 
   function frame(id, now) {
     if (id !== run) return; // stopped, or restarted since
-    quality.frame((now - last) / 1000);
+    watch((now - last) / 1000);
     const dt = Math.min(Math.max(0, now - last) / 1000, .05);
     last = now; t += dt;
     for (const tw of [...tweens]) {

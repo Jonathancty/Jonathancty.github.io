@@ -53,13 +53,12 @@ export const TRACKS = {
       A${o}:.5 B${o}:.5 C${o + 1}:.5 D${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:.5 A${o + 1}:.5 G${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:.5 G${o + 1}:2`).join(' ')}`,
     chords: 'A5 A5 A5 C A5 A5 A5 C',
   },
-  // The walk home: a slow piano waltz written for this game
+  // The walk home: a slow piano ballad written for this game
   promise: {
-    tempo: 144, bar: 3, feel: 'piano',
-    tune: `B4:2 D5:1 F#5:2 D5:1 E5:1.5 D5:.5 C5:1 D5:3 G5:2 F#5:1 E5:1 C5:2 A4:1 C5:1 E5:1 D5:2 A4:1
-      B4:1 D5:1 G5:1 F#5:2 A5:1 G5:1.5 E5:.5 C5:1 D5:2 B4:1 E5:1 G5:1 B5:1 A5:2 G5:1 E5:1 A5:1 G5:1 F#5:3
-      G5:1 B5:2 A5:1 G5:1 E5:1 G5:2 D5:1 F#5:1 E5:1 D5:1 E5:2 C5:1 B4:1 A4:1 D5:1 B4:1 D5:2 G5:3`,
-    chords: 'G Bm C G Em C Am D G Bm C G Em C Am D Em C G D C D G G',
+    tempo: 158, bar: 6, feel: 'piano', once: true, // the film closes on its last chord
+    tune: `G4:3 C5:2 D5:1 E5:4 C5:2 A4:3 C5:2 E5:1 D5:6 G4:3 E5:2 D5:1 B4:3 G5:3 A5:2 G5:1 F5:2 C5:1 D5:3 B4:3
+      C5:2 E5:1 A5:3 G5:2 F5:1 C5:3 E5:3 G5:2 E5:1 D5:4 B4:2 C5:6`,
+    chords: 'C Am F G C Em F G Am F C G C',
   },
   // Carol of the Bells
   bells: {
@@ -88,6 +87,7 @@ export const TRACKS = {
 };
 const CHORDS = { C: ['C3', 'E4', 'G4'], F: ['F3', 'A4', 'C4'], G: ['G3', 'B3', 'D4'], D: ['D3', 'F#4', 'A4'],
   A5: ['A2', 'E3', 'A3'], A: ['A2', 'E4', 'C#4'], B: ['B2', 'D#4', 'F#4'], E: ['E3', 'G#3', 'B3'], Am: ['A2', 'C4', 'E4'], Bm: ['B2', 'D4', 'F#4'], Em: ['E3', 'G3', 'B3'], 'F#m': ['F#2', 'A3', 'C#4'] };
+const ROLLS = { C: ['C3', 'G3', 'C4', 'E4'], Am: ['A2', 'E3', 'A3', 'C4'], F: ['F2', 'C3', 'F3', 'A3'], G: ['G2', 'D3', 'G3', 'B3'], Em: ['E3', 'G3', 'B3', 'E4'] };
 const STEPS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const hertz = (n) => 440 * 2 ** ((STEPS[n[0]] + (n[1] === '#' ? 1 : 0) + (Number(n.at(-1)) - 4) * 12 - 9) / 12);
 
@@ -113,10 +113,9 @@ export function arrange(name) {
         add(t + k, bass, .5, k % 2 ? .35 : .8, 'drum');
       }
       for (const n of [a, b]) add(t, n, bar, .2, 'strings');
-    } else if (feel === 'piano') { // the left hand rolls up the chord and back
-      const low = [a, b].sort((x, y) => hertz(x) - hertz(y));
-      if (i === last) { [bass, ...low].forEach((n, k) => add(t + k * .5, n, bar, .4)); return; }
-      [bass, ...low, low[1], low[0], low[1]].forEach((n, k) => add(t + k * .5, n, k ? 1.5 : bar, k ? .26 : .5));
+    } else if (feel === 'piano') { // the left hand rolls up the chord and back, and lets the last one ring
+      const [one, two, three, four] = ROLLS[c];
+      (i === last ? [one, two, four] : [one, two, three, four, three, two]).forEach((n, k) => add(t + k, n, i === last ? bar - k : 3, k ? .26 : .43));
     } else {
       add(t, bass, bar, .7);
       for (let k = 1; k < bar; k++) for (const n of [a, b]) add(t + k, n, .8, .22);
@@ -125,7 +124,7 @@ export function arrange(name) {
   return { notes: notes.sort((x, y) => x.at - y.at), beats: at, bars: bars.length * bar };
 }
 
-let ctx, master, musicBus, noise, track = null, song = null, songStart = 0, nextNote = 0;
+let ctx, master, musicBus, players, noise, track = null, song = null, songStart = 0, nextNote = 0;
 
 function wake() {
   if (!ctx) {
@@ -194,6 +193,15 @@ function piano(freq, when, length, level, out) {
     o.connect(f); o.start(when); o.stop(end + .02);
   }
 }
+// The room a piano stands in. Returns where to play into.
+function roomy(out) {
+  const c = out.context, from = c.createGain(), dry = c.createGain(), wet = c.createGain(), room = c.createConvolver(), echo = c.createBuffer(2, c.sampleRate * 2, c.sampleRate);
+  for (let q = 0; q < 2; q++) { const d = echo.getChannelData(q); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / c.sampleRate * 3.6); }
+  room.buffer = echo; dry.gain.value = .85; wet.gain.value = .4;
+  from.connect(dry).connect(out); from.connect(room).connect(wet).connect(out);
+  return from;
+}
+export const placeFor = (name, out) => (TRACKS[name]?.feel === 'piano' ? roomy(out) : out);
 function drum(when, level, out) {
   const c = out.context, o = c.createOscillator(), g = c.createGain();
   o.frequency.setValueAtTime(140, when); o.frequency.exponentialRampToValueAtTime(52, when + .14);
@@ -204,7 +212,7 @@ export function playNote(n, when, beat, out) {
   const long = n.length * beat;
   if (n.voice === 'drum') drum(when, n.level, out);
   else if (n.voice === 'box') pluck(hertz(n.note), when, long, n.level, out);
-  else if (n.voice === 'piano') piano(hertz(n.note), when, long, n.level, out);
+  else if (n.voice === 'piano') piano(hertz(n.note), when + Math.random() * .012, long, n.level, out); // no hand is exact
   else bow(hertz(n.note), when, long, n.level, out);
 }
 
@@ -215,6 +223,7 @@ function begin() {
   old.gain.setTargetAtTime(0, ctx.currentTime, .12);
   setTimeout(() => old.disconnect(), 1500);
   musicBus = ctx.createGain(); musicBus.gain.value = .3; musicBus.connect(master);
+  players = placeFor(track, musicBus);
   song = track ? arrange(track) : null;
   songStart = ctx.currentTime + .25; nextNote = 0;
 }
@@ -225,8 +234,8 @@ function schedule() {
   for (;;) {
     const n = song.notes[nextNote], when = songStart + n.at * beat;
     if (when > ctx.currentTime + .4) return;
-    if (when > ctx.currentTime - .1 && !muted) playNote(n, Math.max(when, ctx.currentTime), beat, musicBus);
-    if (++nextNote === song.notes.length) { nextNote = 0; songStart += song.beats * beat; }
+    if (when > ctx.currentTime - .1 && !muted) playNote(n, Math.max(when, ctx.currentTime), beat, players);
+    if (++nextNote === song.notes.length) { if (TRACKS[track].once) { song = null; return; } nextNote = 0; songStart += song.beats * beat; }
   }
 }
 

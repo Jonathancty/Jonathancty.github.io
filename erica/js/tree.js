@@ -26,6 +26,9 @@ export function makeTree(root) {
   const ask = root.querySelector('.ask'), title = ask.querySelector('h1'), text = ask.querySelector('.lead');
   const button = root.querySelector('.low'), hang = root.querySelector('.ornaments');
   const stage = makeStage(root, draw);
+  // The photos are buttons above the picture, so the two of them get a small canvas of their own in front of the photos
+  const front = document.createElement('canvas'), fc = front.getContext('2d');
+  front.className = 'couple'; front.hidden = true; hang.after(front);
   let gx = 0, px = 0, coupleX = 0, hop = 0, snow = 0, frozen = false, laugh = 0, pull = 0, fighting = false, nextThrow = 0, hers = 0, his = 0, balls = [], puffs = [], before = 0;
   let k = 1, scroll = 1, together = false, walk = 0, moving = false, dir = 'down', hold = 0, lit = 0, shining = 0, heart = 0, waiting = 'left';
   let press = null, count = 5, size = 60, lighting = null, aurora = 0, idle = 0;
@@ -86,7 +89,14 @@ export function makeTree(root) {
       const step = 30 * k, phase = ((scroll * L.travel) % step + step) % step, x = L.mid - 70 * k - i * step + phase;
       if (scroll < 1 && x > L.mid - 70 * k - (1 - scroll) * L.travel) { ctx.beginPath(); ctx.ellipse(x, L.feet + (i % 2 ? 2 : -3) * k, 6 * k, 3 * k, 0, 0, 7); ctx.fill(); }
     }
-    if (together) stage.place(L.mid + coupleX * k, L.feet, k, () => drawCouple(ctx, { dir, walk, moving, t, gap: GAP, hold }));
+    front.hidden = hang.hidden;
+    if (together && !front.hidden) {
+      const wide = 220 * k, tall = 160 * k, d = stage.dpr, W = Math.round(wide * d), H = Math.round(tall * d);
+      if (front.width !== W || front.height !== H) { front.width = W; front.height = H; front.style.width = `${wide}px`; front.style.height = `${tall}px`; }
+      front.style.left = `${L.mid + coupleX * k - wide / 2}px`; front.style.top = `${L.feet - 140 * k}px`;
+      fc.setTransform(1, 0, 0, 1, 0, 0); fc.clearRect(0, 0, W, H); fc.setTransform(k * d, 0, 0, k * d, W / 2, 140 * k * d);
+      drawCouple(fc, { dir, walk, moving, t, gap: GAP, hold });
+    } else if (together) stage.place(L.mid + coupleX * k, L.feet, k, () => drawCouple(ctx, { dir, walk, moving, t, gap: GAP, hold }));
     else {
       // Each shakes a little when hit
       const sg = Math.sin(t * 40) * 4 * hers, sp = Math.sin(t * 40) * 4 * his;
@@ -360,7 +370,7 @@ export function makeTree(root) {
     async play(memories, found, openPhoto, revisit, onward = 'Read my note') {
       count = memories.length; press = null;
       const all = count > 0 && found.length === count;
-      button.hidden = true; hang.replaceChildren(); hang.hidden = true;
+      button.hidden = true; hang.replaceChildren(); hang.hidden = front.hidden = true;
       gx = -2000; px = GAP / 2; coupleX = 0; hop = 0; snow = 0; frozen = false; laugh = 0; pull = 0; fighting = false; nextThrow = 0; hers = 0; his = 0; balls = []; puffs = [];
       together = false; walk = 0; hold = 0; lit = 0; shining = 0; heart = 0; scroll = 1; dir = 'right'; waiting = 'left';
       stage.start();
@@ -417,7 +427,7 @@ export function makeTree(root) {
       button.textContent = onward; button.hidden = false;
       await new Promise((resolve) => { press = resolve; });
       const scene = picture();
-      stage.stop(); hang.hidden = true;
+      stage.stop(); hang.hidden = true; // the two of them stay until the scene has closed
       return scene;
     },
   };

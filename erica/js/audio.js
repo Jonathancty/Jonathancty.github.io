@@ -1,11 +1,11 @@
 // Music and sound effects, all made in code. The carols are traditional tunes in the
-// public domain. Nothing plays until the first tap, which browsers require.
+// public domain, and the walk home has a tune of its own. Nothing plays until the first tap, which browsers require.
 const MUTE = 'erica-mute';
 let muted = false;
 try { muted = localStorage.getItem(MUTE) === '1'; } catch { /* not available */ }
 
 // Notes are "name:beats"; r is a rest. Chords are one per bar.
-// feel: how it is played. The usual is a music box; bold has strings and drums, soft has long warm notes.
+// feel: how it is played. The usual is a music box; bold has strings and drums, piano is a quiet piano.
 export const TRACKS = {
   jingle: {
     tempo: 172, bar: 4,
@@ -53,14 +53,13 @@ export const TRACKS = {
       A${o}:.5 B${o}:.5 C${o + 1}:.5 D${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:.5 A${o + 1}:.5 G${o + 1}:.5 E${o + 1}:.5 C${o + 1}:.5 E${o + 1}:.5 G${o + 1}:2`).join(' ')}`,
     chords: 'A5 A5 A5 C A5 A5 A5 C',
   },
-  // Jesu, Joy of Man's Desiring
-  stroll: {
-    tempo: 148, bar: 3, feel: 'soft',
-    tune: `r:1 G4:1 A4:1 B4:1 D5:1 C5:1 C5:1 E5:1 D5:1 D5:1 G5:1 F#5:1 G5:1 D5:1 B4:1 G4:1 A4:1 B4:1
-      C5:1 D5:1 E5:1 D5:1 C5:1 B4:1 A4:1 B4:1 G4:1 F#4:1 G4:1 A4:1 D4:1 F#4:1 A4:1 C5:1 B4:1 A4:1
-      B4:1 G4:1 A4:1 B4:1 D5:1 C5:1 C5:1 E5:1 D5:1 D5:1 G5:1 F#5:1 G5:1 D5:1 B4:1 G4:1 A4:1 B4:1
-      E4:1 D5:1 C5:1 B4:1 A4:1 G4:1 D4:1 G4:1 F#4:1 G4:1 B4:1 D5:1 G5:1 D5:1 B4:1 G4:3`,
-    chords: 'G G C G Em G C G Am D D D G G C G Em G C G D G G G',
+  // The walk home: a slow piano waltz written for this game
+  promise: {
+    tempo: 144, bar: 3, feel: 'piano',
+    tune: `B4:2 D5:1 F#5:2 D5:1 E5:1.5 D5:.5 C5:1 D5:3 G5:2 F#5:1 E5:1 C5:2 A4:1 C5:1 E5:1 D5:2 A4:1
+      B4:1 D5:1 G5:1 F#5:2 A5:1 G5:1.5 E5:.5 C5:1 D5:2 B4:1 E5:1 G5:1 B5:1 A5:2 G5:1 E5:1 A5:1 G5:1 F#5:3
+      G5:1 B5:2 A5:1 G5:1 E5:1 G5:2 D5:1 F#5:1 E5:1 D5:1 E5:2 C5:1 B4:1 A4:1 D5:1 B4:1 D5:2 G5:3`,
+    chords: 'G Bm C G Em C Am D G Bm C G Em C Am D Em C G D C D G G',
   },
   // Carol of the Bells
   bells: {
@@ -95,18 +94,18 @@ const hertz = (n) => 440 * 2 ** ((STEPS[n[0]] + (n[1] === '#' ? 1 : 0) + (Number
 // Every note of a track as { at, note, length, level }, with times in beats.
 export function arrange(name) {
   const { tune, chords, bar, feel } = TRACKS[name], notes = [];
-  const add = (at, note, length, level, voice = 'box') => notes.push({ at, note, length, level, voice });
+  const add = (at, note, length, level, voice = feel === 'piano' ? 'piano' : 'box') => notes.push({ at, note, length, level, voice });
   let at = 0;
   for (const part of tune.trim().split(/\s+/)) {
     const [note, beats] = part.split(':'), long = Number(beats);
     if (note !== 'r') {
-      add(at, note, long, feel ? .8 : 1);
+      add(at, note, long, feel === 'bold' ? .8 : 1);
       if (feel === 'bold') add(at, note, long, .5, 'strings');
-      if (feel === 'soft') add(at, note, long, .3, 'warm');
     }
     at += long;
   }
-  chords.split(' ').forEach((c, i) => {
+  const bars = chords.split(' '), last = bars.length - 1;
+  bars.forEach((c, i) => {
     const [bass, a, b] = CHORDS[c], t = i * bar;
     if (feel === 'bold') { // a gallop: dum, da-da
       for (let k = 0; k < bar; k++) {
@@ -114,15 +113,15 @@ export function arrange(name) {
         add(t + k, bass, .5, k % 2 ? .35 : .8, 'drum');
       }
       for (const n of [a, b]) add(t, n, bar, .2, 'strings');
-    } else if (feel === 'soft') { // a slow harp over held notes
-      [bass, a, b].forEach((n, k) => add(t + k, n, 2.5, k ? .18 : .5));
-      for (const n of [bass, a, b]) add(t, n, bar, .2, 'warm');
+    } else if (feel === 'piano') { // the left hand rolls up the chord and back
+      const low = [a, b].sort((x, y) => hertz(x) - hertz(y));
+      if (i === last) { [bass, ...low].forEach((n, k) => add(t + k * .5, n, bar, .4)); return; }
+      [bass, ...low, low[1], low[0], low[1]].forEach((n, k) => add(t + k * .5, n, k ? 1.5 : bar, k ? .26 : .5));
     } else {
       add(t, bass, bar, .7);
       for (let k = 1; k < bar; k++) for (const n of [a, b]) add(t + k, n, .8, .22);
     }
   });
-  const bars = chords.split(' ');
   return { notes: notes.sort((x, y) => x.at - y.at), beats: at, bars: bars.length * bar };
 }
 
@@ -163,10 +162,10 @@ function pluck(freq, when, length, level, out) {
   }
 }
 
-// Bowed strings: bright for the adventure, warm and slow for the walk home.
-function bow(freq, when, length, level, out, warm) {
-  const c = out.context, g = c.createGain(), f = c.createBiquadFilter(), rise = warm ? .22 : .04, end = when + length + (warm ? .5 : .1);
-  f.type = 'lowpass'; f.frequency.value = warm ? 900 : 2200;
+// Bowed strings
+function bow(freq, when, length, level, out) {
+  const c = out.context, g = c.createGain(), f = c.createBiquadFilter(), rise = .04, end = when + length + .1;
+  f.type = 'lowpass'; f.frequency.value = 2200;
   g.gain.setValueAtTime(0, when);
   g.gain.linearRampToValueAtTime(level * .3, when + rise);
   g.gain.setValueAtTime(level * .3, Math.max(when + rise, when + length * .7));
@@ -175,6 +174,23 @@ function bow(freq, when, length, level, out, warm) {
   for (const off of [-5, 5]) {
     const o = c.createOscillator();
     o.type = 'sawtooth'; o.frequency.value = freq; o.detune.value = off;
+    o.connect(f); o.start(when); o.stop(end + .02);
+  }
+}
+// A piano string: a quick hammer, then a long fade in which the bright part goes first
+const waves = new WeakMap();
+function piano(freq, when, length, level, out) {
+  const c = out.context, g = c.createGain(), f = c.createBiquadFilter(), end = when + Math.max(1.1, length + .9);
+  if (!waves.has(c)) waves.set(c, c.createPeriodicWave(new Float32Array(9), new Float32Array([0, 1, .42, .22, .14, .07, .05, .02, .02])));
+  f.type = 'lowpass';
+  f.frequency.setValueAtTime(Math.min(7000, freq * 4 + 1200), when); f.frequency.exponentialRampToValueAtTime(freq * 1.6 + 200, when + 1.2);
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(level * .26, when + .006);
+  g.gain.exponentialRampToValueAtTime(level * .115, when + .25);
+  g.gain.exponentialRampToValueAtTime(.0008, end);
+  f.connect(g).connect(out);
+  for (const off of [-2, 2]) {
+    const o = c.createOscillator(); o.setPeriodicWave(waves.get(c)); o.frequency.value = freq; o.detune.value = off;
     o.connect(f); o.start(when); o.stop(end + .02);
   }
 }
@@ -188,7 +204,8 @@ export function playNote(n, when, beat, out) {
   const long = n.length * beat;
   if (n.voice === 'drum') drum(when, n.level, out);
   else if (n.voice === 'box') pluck(hertz(n.note), when, long, n.level, out);
-  else bow(hertz(n.note), when, long, n.level, out, n.voice === 'warm');
+  else if (n.voice === 'piano') piano(hertz(n.note), when, long, n.level, out);
+  else bow(hertz(n.note), when, long, n.level, out);
 }
 
 function begin() {

@@ -4,8 +4,8 @@
 import { FULL, LIT, BRIGHT, BLUR, RAYS, OUT } from './light-shaders.js';
 import { makeQuality } from './quality.js';
 
-// For now only for those who ask: add ?light to the address.
-const WANTED = new URLSearchParams(globalThis.location?.search ?? '').has('light');
+// On for everyone. Add ?flat to the address to see the films without it.
+const WANTED = !new URLSearchParams(globalThis.location?.search ?? '').has('flat');
 
 // How fine a lit film is drawn, in canvas pixels to a screen pixel. A slow phone goes down a step, and past the
 // last one the layer is off for the visit.

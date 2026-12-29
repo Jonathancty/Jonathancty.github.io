@@ -1,176 +1,176 @@
 {
-  "updated_at": "2026-12-28T23:12:08.865600+00:00",
+  "updated_at": "2026-12-29T20:37:54.489505+00:00",
   "top_trending": {
-    "ticker": "COHR",
-    "name": "Coherent Corp.",
+    "ticker": "USAR",
+    "name": "USA Rare Earth, Inc.",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 12631,
-    "price": 252.0,
-    "change_pct": "-2.10%",
+    "tweet_volume": 23096,
+    "price": 7.21,
+    "change_pct": "+4.57%",
     "key_topics": [
-      "Earnings",
-      "Revenue",
-      "Growth"
+      "AI",
+      "Market",
+      "Squeeze"
     ]
   },
   "trending_list": [
     {
-      "ticker": "GPCR",
-      "name": "Structure Therapeutics Inc.",
+      "ticker": "S",
+      "name": "SentinelOne, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 2431,
-      "price": 19.49,
-      "change_pct": "-1.17%",
-      "key_topics": [
-        "Buyout",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "USAR",
-      "name": "USA Rare Earth, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 22745,
-      "price": 6.89,
-      "change_pct": "+13.13%",
-      "key_topics": [
-        "Price Target",
-        "Squeeze",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "SCHD",
-      "name": "Schwab US Dividend Equity ETF",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 25531,
-      "price": 34.93,
-      "change_pct": "+0.32%",
+      "tweet_volume": 33075,
+      "price": 36.41,
+      "change_pct": "+4.52%",
       "key_topics": [
         "AI",
+        "CEO"
+      ]
+    },
+    {
+      "ticker": "PRAX",
+      "name": "Praxis Precision Medicines, Inc",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 2042,
+      "price": 323.19,
+      "change_pct": "-2.17%",
+      "key_topics": [
+        "Prax",
+        "Hovdid"
+      ]
+    },
+    {
+      "ticker": "AEHR",
+      "name": "Aehr Test Systems",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 15543,
+      "price": 46.91,
+      "change_pct": "-6.62%",
+      "key_topics": [
+        "AI",
+        "Revenue",
         "Market"
       ]
     },
     {
-      "ticker": "FIRY",
-      "name": "Firy Inc.",
+      "ticker": "ET",
+      "name": "Energy Transfer LP",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 36863,
-      "price": 14.9,
-      "change_pct": "-4.97%",
+      "tweet_volume": 23205,
+      "price": 19.38,
+      "change_pct": "-1.05%",
       "key_topics": [
-        "AI",
-        "Update",
-        "Market"
+        "Earnings",
+        "Demand",
+        "AI"
       ]
     },
     {
-      "ticker": "TTMI",
-      "name": "TTM Technologies, Inc.",
+      "ticker": "APPS",
+      "name": "Digital Turbine, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 2359,
-      "price": 68.48,
-      "change_pct": "-0.38%",
+      "tweet_volume": 25164,
+      "price": 7.76,
+      "change_pct": "-3.66%",
       "key_topics": [
-        "Acquisition",
+        "AI",
+        "Revenue",
+        "Growth"
+      ]
+    },
+    {
+      "ticker": "MAAS",
+      "name": "Maase Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 1147,
+      "price": 12.07,
+      "change_pct": "-40.63%",
+      "key_topics": [
+        "Earnings",
         "AI",
         "Update"
       ]
     },
     {
-      "ticker": "IOVA",
-      "name": "Iovance Biotherapeutics, Inc.",
+      "ticker": "PURR",
+      "name": "Hyperliquid Strategies Inc",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 21593,
-      "price": 6.29,
-      "change_pct": "+0.64%",
+      "tweet_volume": 26565,
+      "price": 7.49,
+      "change_pct": "-8.27%",
       "key_topics": [
-        "Revenue",
-        "FDA",
-        "Growth"
+        "Txs"
       ]
     },
     {
-      "ticker": "NUVB",
-      "name": "Nuvation Bio Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "STRL",
+      "name": "Sterling Infrastructure, Inc.",
+      "sentiment_delta": 0.875,
+      "current_sentiment": 0.875,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 3675,
-      "price": 5.18,
-      "change_pct": "-4.07%",
-      "key_topics": [
-        "Iykyk"
-      ]
-    },
-    {
-      "ticker": "AOMC",
-      "name": "American Ocean Minerals Corpora",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 5977,
-      "price": 13.47,
-      "change_pct": "+24.15%",
-      "key_topics": [
-        "Revenue",
-        "AI",
-        "Market"
-      ]
-    },
-    {
-      "ticker": "REGN",
-      "name": "Regeneron Pharmaceuticals, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 17736,
-      "price": 1040.0,
-      "change_pct": "-0.91%",
-      "key_topics": [
-        "Eyecare",
-        "Merger",
-        "Acquisition"
-      ]
-    },
-    {
-      "ticker": "BSX",
-      "name": "Boston Scientific Corporation",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 9234,
-      "price": 47.04,
-      "change_pct": "-0.02%",
+      "bullish_pct": 94,
+      "tweet_volume": 3742,
+      "price": 282.69,
+      "change_pct": "-2.63%",
       "key_topics": [
         "Earnings",
-        "Guidance",
-        "Growth"
+        "Revenue",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "NMM",
+      "name": "Navios Maritime Partners LP",
+      "sentiment_delta": 0.867,
+      "current_sentiment": 0.867,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 3116,
+      "price": 100.23,
+      "change_pct": "+5.62%",
+      "key_topics": [
+        "Earnings",
+        "Revenue",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "JEPQ",
+      "name": "JPMorgan Nasdaq Equity Premium ",
+      "sentiment_delta": 0.857,
+      "current_sentiment": 0.857,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 93,
+      "tweet_volume": 9891,
+      "price": 55.44,
+      "change_pct": "-0.26%",
+      "key_topics": [
+        "AI",
+        "Earnings",
+        "Market"
       ]
     }
   ]

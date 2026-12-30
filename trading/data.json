@@ -1,175 +1,168 @@
 {
-  "updated_at": "2026-12-29T20:37:54.489505+00:00",
+  "updated_at": "2026-12-30T20:03:17.448793+00:00",
   "top_trending": {
-    "ticker": "USAR",
-    "name": "USA Rare Earth, Inc.",
+    "ticker": "BB",
+    "name": "BlackBerry Limited",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 23096,
-    "price": 7.21,
-    "change_pct": "+4.57%",
+    "tweet_volume": 152962,
+    "price": 14.29,
+    "change_pct": "+10.35%",
     "key_topics": [
-      "AI",
-      "Market",
-      "Squeeze"
+      "AI"
     ]
   },
   "trending_list": [
     {
-      "ticker": "S",
-      "name": "SentinelOne, Inc.",
+      "ticker": "AVPT",
+      "name": "AvePoint, Inc.",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 33075,
-      "price": 36.41,
-      "change_pct": "+4.52%",
+      "tweet_volume": 21298,
+      "price": 21.95,
+      "change_pct": "+13.03%",
       "key_topics": [
         "AI",
-        "CEO"
-      ]
-    },
-    {
-      "ticker": "PRAX",
-      "name": "Praxis Precision Medicines, Inc",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 2042,
-      "price": 323.19,
-      "change_pct": "-2.17%",
-      "key_topics": [
-        "Prax",
-        "Hovdid"
-      ]
-    },
-    {
-      "ticker": "AEHR",
-      "name": "Aehr Test Systems",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 15543,
-      "price": 46.91,
-      "change_pct": "-6.62%",
-      "key_topics": [
-        "AI",
-        "Revenue",
         "Market"
       ]
     },
     {
-      "ticker": "ET",
-      "name": "Energy Transfer LP",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "OKTA",
+      "name": "Okta, Inc.",
+      "sentiment_delta": 0.778,
+      "current_sentiment": 0.778,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 23205,
-      "price": 19.38,
-      "change_pct": "-1.05%",
+      "bullish_pct": 89,
+      "tweet_volume": 26112,
+      "price": 253.17,
+      "change_pct": "+4.40%",
       "key_topics": [
-        "Earnings",
+        "Alro"
+      ]
+    },
+    {
+      "ticker": "TLT",
+      "name": "iShares 20+ Year Treasury Bond ",
+      "sentiment_delta": 0.75,
+      "current_sentiment": 0.75,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 88,
+      "tweet_volume": 31862,
+      "price": 79.29,
+      "change_pct": "-0.21%",
+      "key_topics": [
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "GLXY",
+      "name": "Galaxy Digital Inc.",
+      "sentiment_delta": 0.684,
+      "current_sentiment": 0.684,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 84,
+      "tweet_volume": 18882,
+      "price": 9.39,
+      "change_pct": "-5.91%",
+      "key_topics": [
+        "AI",
+        "Crypto",
+        "CEO"
+      ]
+    },
+    {
+      "ticker": "JLHL",
+      "name": "Julong Holding Limited",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 83,
+      "tweet_volume": 1187,
+      "price": 19.51,
+      "change_pct": "+80.65%",
+      "key_topics": [
+        "AI"
+      ]
+    },
+    {
+      "ticker": "HACK",
+      "name": "Amplify Cybersecurity ETF",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 83,
+      "tweet_volume": 4895,
+      "price": 161.07,
+      "change_pct": "+3.08%",
+      "key_topics": [
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "sentiment_delta": 0.667,
+      "current_sentiment": 0.667,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 83,
+      "tweet_volume": 55338,
+      "price": 669.3,
+      "change_pct": "-1.12%",
+      "key_topics": [
         "Demand",
+        "AI",
+        "Market"
+      ]
+    },
+    {
+      "ticker": "NTSK",
+      "name": "Netskope, Inc.",
+      "sentiment_delta": 0.636,
+      "current_sentiment": 0.636,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 82,
+      "tweet_volume": 2429,
+      "price": 44.38,
+      "change_pct": "+6.95%",
+      "key_topics": [
+        "Demand",
+        "Price Target",
         "AI"
       ]
     },
     {
-      "ticker": "APPS",
-      "name": "Digital Turbine, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "SNAP",
+      "name": "Snap Inc.",
+      "sentiment_delta": 0.6,
+      "current_sentiment": 0.6,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 25164,
-      "price": 7.76,
-      "change_pct": "-3.66%",
+      "bullish_pct": 80,
+      "tweet_volume": 234121,
+      "price": 5.8,
+      "change_pct": "+4.03%",
+      "key_topics": [
+        "Sec",
+        "Legalrisk"
+      ]
+    },
+    {
+      "ticker": "FRMI",
+      "name": "Fermi Inc.",
+      "sentiment_delta": 0.571,
+      "current_sentiment": 0.571,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 79,
+      "tweet_volume": 6127,
+      "price": 1.72,
+      "change_pct": "-17.55%",
       "key_topics": [
         "AI",
-        "Revenue",
-        "Growth"
-      ]
-    },
-    {
-      "ticker": "MAAS",
-      "name": "Maase Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 1147,
-      "price": 12.07,
-      "change_pct": "-40.63%",
-      "key_topics": [
-        "Earnings",
-        "AI",
-        "Update"
-      ]
-    },
-    {
-      "ticker": "PURR",
-      "name": "Hyperliquid Strategies Inc",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 26565,
-      "price": 7.49,
-      "change_pct": "-8.27%",
-      "key_topics": [
-        "Txs"
-      ]
-    },
-    {
-      "ticker": "STRL",
-      "name": "Sterling Infrastructure, Inc.",
-      "sentiment_delta": 0.875,
-      "current_sentiment": 0.875,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 94,
-      "tweet_volume": 3742,
-      "price": 282.69,
-      "change_pct": "-2.63%",
-      "key_topics": [
-        "Earnings",
-        "Revenue",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "NMM",
-      "name": "Navios Maritime Partners LP",
-      "sentiment_delta": 0.867,
-      "current_sentiment": 0.867,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 3116,
-      "price": 100.23,
-      "change_pct": "+5.62%",
-      "key_topics": [
-        "Earnings",
-        "Revenue",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "JEPQ",
-      "name": "JPMorgan Nasdaq Equity Premium ",
-      "sentiment_delta": 0.857,
-      "current_sentiment": 0.857,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 93,
-      "tweet_volume": 9891,
-      "price": 55.44,
-      "change_pct": "-0.26%",
-      "key_topics": [
-        "AI",
-        "Earnings",
         "Market"
       ]
     }

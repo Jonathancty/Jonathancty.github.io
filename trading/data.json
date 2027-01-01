@@ -1,175 +1,175 @@
 {
-  "updated_at": "2026-12-31T20:24:50.934519+00:00",
+  "updated_at": "2027-01-01T20:40:45.827378+00:00",
   "top_trending": {
-    "ticker": "SLS",
-    "name": "SELLAS Life Sciences Group, Inc",
+    "ticker": "IBB",
+    "name": "iShares Biotechnology ETF",
     "sentiment_delta": 1.0,
     "current_sentiment": 1.0,
     "sentiment_label": "Bullish",
     "bullish_pct": 100,
-    "tweet_volume": 66028,
-    "price": 10.38,
-    "change_pct": "+8.91%",
+    "tweet_volume": 23859,
+    "price": 217.15,
+    "change_pct": "-0.49%",
     "key_topics": [
-      "FDA",
-      "Market",
-      "Acquisition"
+      "Technosphere",
+      "2027banneryear",
+      "Advancingpipeline"
     ]
   },
   "trending_list": [
     {
-      "ticker": "FCX",
-      "name": "Freeport-McMoRan, Inc.",
+      "ticker": "LABD",
+      "name": "Direxion Daily S&P Biotech Bear",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 28672,
-      "price": 56.73,
-      "change_pct": "+13.39%",
+      "tweet_volume": 13909,
+      "price": 6.76,
+      "change_pct": "+1.81%",
       "key_topics": [
+        "AI",
+        "Earnings",
+        "Launch"
+      ]
+    },
+    {
+      "ticker": "OUST",
+      "name": "Ouster, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 17932,
+      "price": 26.85,
+      "change_pct": "-2.58%",
+      "key_topics": [
+        "Revenue",
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "CIBR",
+      "name": "First Trust NASDAQ Cybersecurit",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 3329,
+      "price": 122.77,
+      "change_pct": "-1.23%",
+      "key_topics": [
+        "Market",
+        "AI"
+      ]
+    },
+    {
+      "ticker": "ROOT",
+      "name": "Root, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 19406,
+      "price": 36.81,
+      "change_pct": "+0.88%",
+      "key_topics": [
+        "Growth",
+        "AI",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "AXSM",
+      "name": "Axsome Therapeutics, Inc.",
+      "sentiment_delta": 1.0,
+      "current_sentiment": 1.0,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 100,
+      "tweet_volume": 12133,
+      "price": 136.37,
+      "change_pct": "-1.05%",
+      "key_topics": [
+        "Growth",
         "Demand",
-        "Market",
         "AI"
       ]
     },
     {
-      "ticker": "PLAY",
-      "name": "Dave & Buster's Entertainment, ",
+      "ticker": "ADMA",
+      "name": "ADMA Biologics Inc",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 15373,
-      "price": 11.14,
-      "change_pct": "+4.19%",
+      "tweet_volume": 20680,
+      "price": 13.14,
+      "change_pct": "-1.72%",
       "key_topics": [
-        "Market",
-        "AI"
-      ]
-    },
-    {
-      "ticker": "TQQQ",
-      "name": "ProShares UltraPro QQQ",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 45608,
-      "price": 50.17,
-      "change_pct": "-3.19%",
-      "key_topics": [
-        "Price Target",
-        "Market",
-        "Trial"
-      ]
-    },
-    {
-      "ticker": "UNG",
-      "name": "United States Natural Gas Fund ",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 17797,
-      "price": 8.76,
-      "change_pct": "-2.61%",
-      "key_topics": [
-        "Directwire"
-      ]
-    },
-    {
-      "ticker": "DAL",
-      "name": "Delta Air Lines, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 84005,
-      "price": 81.53,
-      "change_pct": "-3.47%",
-      "key_topics": [
-        "Earnings",
-        "Update",
-        "Demand"
-      ]
-    },
-    {
-      "ticker": "AMPX",
-      "name": "Amprius Technologies, Inc.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 9666,
-      "price": 7.89,
-      "change_pct": "+0.06%",
-      "key_topics": [
-        "Update",
-        "Market",
-        "Growth"
-      ]
-    },
-    {
-      "ticker": "TGB",
-      "name": "Trekor Metals Limited",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
-      "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 5536,
-      "price": 7.2,
-      "change_pct": "+24.27%",
-      "key_topics": [
-        "Market",
-        "Earnings",
+        "AI",
+        "Guidance",
         "Revenue"
       ]
     },
     {
-      "ticker": "COPR",
-      "name": "Idaho Copper Corporation",
+      "ticker": "FXAIX",
+      "name": "Fidelity 500 Index Fund",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 309,
-      "price": 1.54,
-      "change_pct": "+152.45%",
+      "tweet_volume": 708,
+      "price": 252.31,
+      "change_pct": "-0.89%",
       "key_topics": [
-        "Update",
-        "Market",
-        "Revenue"
+        "Trump"
       ]
     },
     {
-      "ticker": "SCCO",
-      "name": "Southern Copper Corporation",
+      "ticker": "VYM",
+      "name": "Vanguard High Dividend Yield ET",
       "sentiment_delta": 1.0,
       "current_sentiment": 1.0,
       "sentiment_label": "Bullish",
       "bullish_pct": 100,
-      "tweet_volume": 3705,
-      "price": 146.33,
-      "change_pct": "+4.82%",
+      "tweet_volume": 7422,
+      "price": 158.82,
+      "change_pct": "-0.74%",
       "key_topics": [
-        "Scco"
+        "Growth",
+        "AI",
+        "Launch"
       ]
     },
     {
-      "ticker": "CCL",
-      "name": "Carnival Corporation Ltd.",
-      "sentiment_delta": 1.0,
-      "current_sentiment": 1.0,
+      "ticker": "JACK",
+      "name": "Jack In The Box Inc.",
+      "sentiment_delta": 0.867,
+      "current_sentiment": 0.867,
       "sentiment_label": "Bullish",
-      "bullish_pct": 100,
-      "tweet_volume": 89454,
-      "price": 28.89,
-      "change_pct": "-4.45%",
+      "bullish_pct": 93,
+      "tweet_volume": 3722,
+      "price": 15.12,
+      "change_pct": "-6.20%",
       "key_topics": [
-        "Earnings",
-        "Market",
-        "AI"
+        "Growth",
+        "AI",
+        "Earnings"
+      ]
+    },
+    {
+      "ticker": "FLY",
+      "name": "Firefly Aerospace Inc.",
+      "sentiment_delta": 0.846,
+      "current_sentiment": 0.846,
+      "sentiment_label": "Bullish",
+      "bullish_pct": 92,
+      "tweet_volume": 10127,
+      "price": 18.28,
+      "change_pct": "-1.61%",
+      "key_topics": [
+        "Settore"
       ]
     }
   ]
